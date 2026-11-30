@@ -35,3 +35,6 @@
 ^\(AGENTS\.md\|NOTICE\|README\.md\):[0-9]\+:.*\(formerly\|trước là\|Đổi tên từ\|TsudevEntitlementsApi. →\|compat/tsudev_ui\)
 ^\.github/workflows/ci\.yml:[0-9]\+:.*compat/tsudev_ui
 ^docs/best-practices\.\(json\|md\):[0-9]\+:.*https://tsudev\.com, moving to
+# Gói tương thích tên cũ (bỏ ở TM11) và kế hoạch chuyển đổi (nêu tên cũ có chủ đích).
+^compat/tsudev_ui/
+^docs/PLAN\.md:

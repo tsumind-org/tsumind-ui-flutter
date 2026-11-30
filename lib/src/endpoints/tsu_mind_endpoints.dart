@@ -8,7 +8,7 @@
 /// chạy - bộ quét QR vẫn so khớp tuyệt đối một tên miền duy nhất).
 abstract final class TsuMindEndpoints {
   /// Tên miền đang phục vụ hôm nay. TMNC-EXCEPTION: tên miền cũ giữ tới khi tsumind.com phục vụ (TM4/TM6).
-  static const legacyDomain = 'tsudev.com';
+  static const legacyDomain = 'tsudev.com'; // TMNC-EXCEPTION
 
   /// Tên miền đích sau TM4/TM6 (`NAMING_CONVENTION.md` mục 3.4).
   static const nextDomain = 'tsumind.com';
