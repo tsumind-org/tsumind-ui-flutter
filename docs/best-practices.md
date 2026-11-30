@@ -1,4 +1,4 @@
-# OpenSSF Best Practices - tsudev_ui
+# OpenSSF Best Practices - tsumind_ui
 
 Hồ sơ [16948](https://www.bestpractices.dev/projects/16948) - mức **passing** (100%, nộp 20/11/2026) trên [bestpractices.dev](https://www.bestpractices.dev/). Nguồn sự thật: [`best-practices.json`](best-practices.json) (công cụ `bp.cjs` điền biểu mẫu từ tệp này). Mỗi câu `Met` có bằng chứng trên `main`; sửa repo thì cập nhật cả hai tệp.
 
@@ -6,7 +6,7 @@ Tổng: 63 Met, 3 N/A, 1 Unmet.
 
 | Tiêu chí | Trạng thái | Bằng chứng (English, as submitted) |
 | --- | --- | --- |
-| `description_good` | Met | README.md describes what the package does (shared Flutter package of the TsuDEV apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS verification with JWKS, DPoP and installation id), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md |
+| `description_good` | Met | README.md describes what the package does (shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS verification with JWKS, DPoP and installation id), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md |
 | `interact` | Met | README.md and CONTRIBUTING.md explain how to obtain the source, build and test it, report bugs, request features (issue forms) and contribute: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
 | `contribution` | Met | CONTRIBUTING.md explains the contribution process: pull requests into main (direct pushes are blocked by a ruleset), reviewed and squash-merged: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
 | `contribution_requirements` | Met | CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), pointycastle-only cryptography, CHANGELOG entry: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
@@ -14,8 +14,8 @@ Tổng: 63 Met, 3 N/A, 1 Unmet.
 | `floss_license_osi` | Met | AGPL-3.0 is OSI approved; GitHub detects the license as AGPL-3.0. |
 | `license_location` | Met | The license is in the standard location LICENSE at the repository root: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/LICENSE |
 | `documentation_basics` | Met | README.md (components, installation, usage examples, development), CONTRIBUTING.md (build and test), SECURITY.md (security guarantees), CHANGELOG.md and the design decision docs/adr/0001: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md |
-| `documentation_interface` | Met | The public API is documented: README.md has a usage section for every component (badges, Pro notices, entitlements, DPoP, installation id) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsudev_ui.dart |
-| `sites_https` | Met | The project lives on GitHub (https://github.com/tsumind-org/tsumind-ui-flutter), served over HTTPS only; the TsuDEV endpoints the package calls (https://tsudev.com) are HTTPS only with HSTS, and the package refuses non-https endpoints. |
+| `documentation_interface` | Met | The public API is documented: README.md has a usage section for every component (badges, Pro notices, entitlements, DPoP, installation id) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsumind_ui.dart |
+| `sites_https` | Met | The project lives on GitHub (https://github.com/tsumind-org/tsumind-ui-flutter), served over HTTPS only; the TsuMIND endpoints the package calls (https://tsudev.com, moving to https://tsumind.com) are HTTPS only with HSTS, and the package refuses non-https endpoints. |
 | `discussion` | Met | GitHub Issues and pull requests are public, searchable, URL-addressable and open to anyone with a GitHub account: https://github.com/tsumind-org/tsumind-ui-flutter/issues |
 | `english` | Met | README.md and SECURITY.md have English summaries, CONTRIBUTING.md is in English and issues are accepted in English or Vietnamese: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
 | `maintained` | Met | Actively maintained: two releases (v0.1.0, v0.2.0) and several merged pull requests in November 2026: https://github.com/tsumind-org/tsumind-ui-flutter/pulls?q=is%3Apr+is%3Amerged |
@@ -57,8 +57,8 @@ Tổng: 63 Met, 3 N/A, 1 Unmet.
 | `crypto_keylength` | Met | ECDSA P-256 (128-bit security level, meets NIST minimums through 2030 and beyond); installation ids and DPoP jti values are 128 bits of CSPRNG output. |
 | `crypto_working` | Met | No broken or weak algorithms (MD5, SHA-1, DES, RC4, ECB) are used anywhere; the verifier accepts only ES256. |
 | `crypto_weaknesses` | Met | No security mechanism depends on an algorithm with known serious weaknesses; alg none/HS256 are rejected. |
-| `crypto_pfs` | Met | The package only talks to https endpoints (non-https endpoints are refused) using the platform TLS stack, which negotiates TLS 1.3 (always ephemeral ECDHE, so perfect forward secrecy) with the TsuDEV servers by default (measured 2026-11-20: TLSv1.3 TLS_AES_256_GCM_SHA384). The Cloudflare edge still accepts legacy non-PFS TLS 1.2 cipher suites for old clients only; they are never chosen by a client that offers ECDHE. |
-| `crypto_password_storage` | N/A | The package never handles or stores user passwords. Sign-in is delegated to tsudev.com via OIDC and only short-lived signed entitlement tokens are cached. |
+| `crypto_pfs` | Met | The package only talks to https endpoints (non-https endpoints are refused) using the platform TLS stack, which negotiates TLS 1.3 (always ephemeral ECDHE, so perfect forward secrecy) with the TsuMIND servers by default (measured 2026-11-20: TLSv1.3 TLS_AES_256_GCM_SHA384). The Cloudflare edge still accepts legacy non-PFS TLS 1.2 cipher suites for old clients only; they are never chosen by a client that offers ECDHE. |
+| `crypto_password_storage` | N/A | The package never handles or stores user passwords. Sign-in is delegated to the TsuMIND IdP via OIDC and only short-lived signed entitlement tokens are cached. |
 | `crypto_random` | Met | Installation ids, DPoP keys and DPoP jti values use Random.secure() (a CSPRNG): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/src/installation/installation_id.dart |
 | `delivery_mitm` | Met | The package is delivered as a git dependency over HTTPS from GitHub, pinned to an annotated release tag in the app pubspec.yaml (and locked by commit in pubspec.lock). |
 | `delivery_unsigned` | Met | Hashes are never retrieved over plain HTTP. CI tools fetched at build time are verified: Flutter by pinned commit, gitleaks by pinned SHA-256, GitHub Actions by commit SHA: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/ci.yml |

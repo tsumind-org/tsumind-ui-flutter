@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 Widget host(Widget child, {Locale locale = const Locale('vi')}) => MaterialApp(
   locale: locale,
@@ -14,10 +14,7 @@ Widget host(Widget child, {Locale locale = const Locale('vi')}) => MaterialApp(
 
 /// Đọc nguyên văn một đoạn trích của bộ quy ước nếu có bản sao cạnh repo.
 String? standardsPolicy() {
-  for (final p in [
-    '../tsudev-standards/tsudev-standards/docs/PRODUCT_POLICY.md',
-    '.standards/docs/PRODUCT_POLICY.md',
-  ]) {
+  for (final p in ['.standards/docs/PRODUCT_POLICY.md']) {
     final f = File(p);
     if (f.existsSync()) {
       final t = f.readAsStringSync();

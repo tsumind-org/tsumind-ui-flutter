@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../endpoints/tsu_mind_endpoints.dart';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -13,7 +15,7 @@ import 'tsu_xd_link.dart';
 ///   2. người dùng bấm Cho phép ⇒ app MỞ KHOÁ CỤC BỘ (sinh trắc/PIN - T8) ⇒ [TsuXdApprover.approve] ⇒ mã khớp;
 ///   3. người dùng gõ mã khớp trên máy tính.
 ///
-/// Gọi `POST https://tsudev.com/api/xd/scan|approve|deny` bằng access token OIDC có scope `tsudev.xd` - client OIDC
+/// Gọi `POST <TsuMindEndpoints.origin>/api/xd/scan|approve|deny` bằng access token OIDC có scope `tsudev.xd` (TMNC-EXCEPTION: tên scope do IdP quy định) - client OIDC
 /// của app phải được đăng ký scope này ở IdP. Bí mật QR chỉ gửi lúc `scan`, không lưu.
 class TsuXdApprover {
   TsuXdApprover({
@@ -22,9 +24,9 @@ class TsuXdApprover {
     Uri? base,
     this.timeout = const Duration(seconds: 15),
   }) : _client = client ?? http.Client(),
-       base = base ?? Uri.parse('https://tsudev.com');
+       base = base ?? Uri.parse(TsuMindEndpoints.origin);
 
-  /// Access token OIDC còn hạn (scope `tsudev.xd`); `null` ⇒ chưa đăng nhập.
+  /// Access token OIDC còn hạn (scope `tsudev.xd` - TMNC-EXCEPTION: tên scope do IdP quy định); `null` ⇒ chưa đăng nhập.
   final Future<String?> Function() accessToken;
   final Uri base;
   final Duration timeout;
@@ -144,7 +146,7 @@ class TsuXdStrings {
     required this.denied,
     required this.used,
     required this.countryMismatch,
-    required this.notTsudev,
+    required this.notTsuMind,
     required this.scopeMissing,
     required this.unlockFailed,
     required this.network,
@@ -171,10 +173,10 @@ class TsuXdStrings {
     used: 'Mã QR này đã được dùng. Tạo mã mới trên thiết bị kia.',
     countryMismatch:
         'Không thể xác nhận: hai thiết bị đang ở hai quốc gia khác nhau.',
-    notTsudev: 'Mã QR này không phải của tsudev.',
+    notTsuMind: 'Mã QR này không phải của tsudev.',
     scopeMissing: 'Ứng dụng này chưa được cấp quyền xác nhận đăng nhập. Hãy đăng nhập lại.',
     unlockFailed: 'Chưa mở khoá được. Chưa có gì được cho phép.',
-    network: 'Không kết nối được tsudev.com. Thử lại.',
+    network: 'Không kết nối được ${TsuMindEndpoints.domain}. Thử lại.',
     generic: 'Không xác nhận được. Tạo mã mới trên thiết bị kia.',
     unknown: 'Không rõ',
   );
@@ -199,10 +201,10 @@ class TsuXdStrings {
     used: 'This QR code has already been used. Create a new one on the other device.',
     countryMismatch:
         'Cannot confirm: the two devices are in different countries.',
-    notTsudev: 'This QR code is not from tsudev.',
+    notTsuMind: 'This QR code is not from tsudev.',
     scopeMissing: 'This app is not allowed to confirm sign-ins yet. Please sign in again.',
     unlockFailed: 'Not unlocked. Nothing was allowed.',
-    network: 'Cannot reach tsudev.com. Try again.',
+    network: 'Cannot reach ${TsuMindEndpoints.domain}. Try again.',
     generic: 'Could not confirm. Create a new code on the other device.',
     unknown: 'Unknown',
   );
@@ -222,7 +224,11 @@ class TsuXdStrings {
   final String denied;
   final String used;
   final String countryMismatch;
-  final String notTsudev;
+  final String notTsuMind;
+
+  /// Tên cũ trước TM7. TMNC-EXCEPTION: giữ tới bản MAJOR kế tiếp.
+  @Deprecated('Dùng notTsuMind')
+  String get notTsudev => notTsuMind; // TMNC-EXCEPTION
   final String scopeMissing;
   final String unlockFailed;
   final String network;
@@ -240,7 +246,7 @@ class TsuXdStrings {
   String error(TsuXdException e) => switch (e.code) {
     'used_or_expired' || 'expired' || 'not_found' || 'conflict' => used,
     'country_mismatch' => countryMismatch,
-    'wrong_flow' => notTsudev,
+    'wrong_flow' => notTsuMind,
     'insufficient_scope' ||
     'invalid_token' ||
     'unauthenticated' => scopeMissing,
@@ -438,7 +444,7 @@ class _TsuXdApproveScreenState extends State<TsuXdApproveScreen> {
         : r.country;
     return ListView(
       children: [
-        _row(s.product, 'tsudev.com', t),
+        _row(s.product, TsuMindEndpoints.domain, t),
         _row(s.device, r.label.isEmpty ? s.unknown : r.label, t),
         _row(s.location, country, t),
         _row(

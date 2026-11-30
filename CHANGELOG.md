@@ -4,6 +4,30 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.10.0] - 01/12/2026
+
+Đổi tên TsuDEV → TsuMIND (phiếu `20261130-TM7`, bộ quy ước **v10.7.0**). **Thay đổi phá vỡ** cho app: tên gói.
+
+### Đổi
+
+- Gói `tsudev_ui` → **`tsumind_ui`** (`lib/tsumind_ui.dart`). App đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`.
+  App chưa kịp đổi ghim gói tương thích `compat/tsudev_ui` (chỉ re-export, `path: compat/tsudev_ui`; bỏ ở TM11).
+- `TsudevEntitlementsApi` → `TsuMindEntitlementsApi` (tên cũ còn là `typedef` `@Deprecated`);
+  `TsuXdStrings.notTsudev` → `notTsuMind` (getter cũ `@Deprecated`).
+- Chữ hiển thị không thuộc hợp đồng: TsuDEV → TsuMIND (màn đăng nhập thống nhất). Chữ nguyên văn của bộ quy ước
+  (TsuDEV Pro 3.7.3/7.5/7.6, nhãn huy hiệu 4.2, câu QR/mã khớp CROSS_DEVICE_LOGIN mục 7, thân nhắc đăng nhập 14.4.3)
+  **giữ nguyên** tới khi bộ quy ước trung tâm đổi.
+- Đồng bộ bộ quy ước v7.1.0 → v10.7.0 (`tsumind-org/tsumind-standards`).
+
+### Thêm
+
+- `TsuMindEndpoints`: một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập chéo thiết bị, trang chính
+  sách). Mặc định `tsudev.com` tới khi `tsumind.com` phục vụ; thử trước bằng `--dart-define=TSUMIND_DOMAIN=tsumind.com`.
+- CI: cổng tên `NAMING_LEGACY=full NAMING_STRICT=1 check-naming.sh`, kiểm cú pháp `allowlist-legacy.txt`, phân tích gói
+  tương thích.
+
+Không đổi: khoá lưu cục bộ (`tsu.*`), hành vi, khoá ký.
+
 ## [0.9.0] - 26/11/2026
 
 Dữ liệu chỉ ở thiết bị - bỏ đồng bộ đám mây và Pro Q3 (tsudev-standards **v7.0.0**, `PRODUCT_POLICY` v2.0.0; phiếu

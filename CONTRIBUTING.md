@@ -1,16 +1,16 @@
-# Contributing to tsudev-ui-flutter (`tsudev_ui`)
+# Contributing to tsumind-ui-flutter (`tsumind_ui`)
 
 _Tiếng Việt: mọi đóng góp đều được chào đón. Bạn có thể viết issue và pull request bằng tiếng Việt hoặc tiếng Anh._
 
-`tsudev_ui` is the shared Flutter package of the TsuDEV apps: Pro / Supporter badges, the Pro notices, and the
-client side of TsuDEV entitlements (ES256 JWS + JWKS verification, DPoP, installation id). See [README.md](README.md)
+`tsumind_ui` is the shared Flutter package of the TsuMIND apps: Pro / Supporter badges, the Pro notices, and the
+client side of TsuMIND entitlements (ES256 JWS + JWKS verification, DPoP, installation id). See [README.md](README.md)
 for what each component does and [docs/adr/](docs/adr/) for the design decisions.
 
 ## Reporting bugs and requesting features
 
 - **Bug**: open an issue with the *Bug report* form: <https://github.com/tsumind-org/tsumind-ui-flutter/issues/new/choose>.
   Include the package version (git tag), Flutter version, platform and the steps to reproduce.
-- **Feature**: use the *Feature request* form. Behaviour that is fixed by the TsuDEV product policy (texts, timings of
+- **Feature**: use the *Feature request* form. Behaviour that is fixed by the TsuMIND product policy (texts, timings of
   the Pro notices) is changed in the standards first, then here.
 - **Security vulnerability**: never in a public issue - see [SECURITY.md](SECURITY.md) (private vulnerability
   reporting on the Security tab).
@@ -21,7 +21,7 @@ The package is pure Dart/Flutter; nothing is compiled ahead of the app that depe
 
 ```bash
 git clone https://github.com/tsumind-org/tsumind-ui-flutter.git
-cd tsudev-ui-flutter
+cd tsumind-ui-flutter
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test   # formatting
 flutter analyze --fatal-infos                               # static analysis, every lint is an error
@@ -42,7 +42,7 @@ Every change goes through a pull request into `main` (direct pushes are blocked)
    test that fails without the fix. Changes to the entitlement verifier, DPoP or the installation id also need a
    negative test (tampered or malformed input is rejected).
 3. **CI must be green**: formatting, `flutter analyze --fatal-infos` (strict-casts, strict-inference,
-   strict-raw-types), all tests, gitleaks, and the TsuDEV standards check.
+   strict-raw-types), all tests, gitleaks, and the TsuMIND standards check.
 4. **Cryptography**: use the published algorithms through `pointycastle` only (ECDSA P-256 / SHA-256); never implement
    a primitive yourself, never accept keys from the token header, never log tokens or the installation id.
 5. **Changelog**: user-visible changes get an entry in [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog, SemVer).
@@ -57,4 +57,4 @@ notes are the matching section of [CHANGELOG.md](CHANGELOG.md); apps pin the tag
 
 By contributing you agree that your work is licensed under the [GNU AGPL-3.0-only](LICENSE), like the rest of the
 project. Everyone taking part follows the
-[TsuDEV Code of Conduct](https://github.com/tsumind-org/.github/blob/main/CODE_OF_CONDUCT.md).
+[TsuMIND Code of Conduct](https://github.com/tsumind-org/.github/blob/main/CODE_OF_CONDUCT.md).

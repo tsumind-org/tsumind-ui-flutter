@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'support/jws_fixture.dart';
 
@@ -177,7 +177,7 @@ void main() {
   });
 
   group('serverAuthHeaders', () {
-    final url = Uri.parse('https://sync.tsudev.com/v1/list');
+    final url = Uri.parse('https://sync.${TsuMindEndpoints.domain}/v1/list');
     final key = SoftwareDpopKey.fromPrivateHex(
       'c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721',
     );

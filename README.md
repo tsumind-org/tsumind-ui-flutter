@@ -1,9 +1,9 @@
-# tsudev-ui-flutter - gói `tsudev_ui`
+# tsumind-ui-flutter - gói `tsumind_ui`
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16948/badge)](https://www.bestpractices.dev/projects/16948)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsumind-ui-flutter/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind-ui-flutter)
 
-Thành phần dùng chung của hệ TsuDEV cho Flutter, viết một lần để mọi app Flutter (qulythuchi, tsuscan, sound-db,
+Thành phần dùng chung của hệ TsuMIND cho Flutter, viết một lần để mọi app Flutter (qulythuchi, tsuscan, sound-db,
 app-la-ban, lotus-share) dùng đúng một bản:
 
 | Thành phần | Theo | Việc |
@@ -13,11 +13,12 @@ app-la-ban, lotus-share) dùng đúng một bản:
 | `ProPurchaseSheet`, `showProPurchaseSheet`, `ProBenefit` | PRODUCT_POLICY 3.7.3, 7.5 | Màn mua Pro: câu định vị nguyên văn → quyền lợi đang chạy thật (Q1-Q2) → điều khoản 7.5 + liên kết Chính sách thanh toán / Điều khoản → ô xác nhận KHÔNG chọn sẵn; nút mua vô hiệu tới khi đánh dấu; vi/en |
 | `TsuSignInReminder`, `SignInReminderPolicy`, `SignInReminderConditions` | AUTH_AND_ACCOUNT 14.4 (bộ quy ước v7.1.0) | Modal nổi nhắc đăng nhập khi có internet mà chưa đăng nhập: điều kiện R1-R6 do app truyền (tín hiệu mạng của hệ điều hành, không thăm dò), nhịp 1 lần/phiên → 24 giờ → 3 ngày → 7 ngày + hoãn 30 ngày lưu cục bộ, nguyên văn vi/en, đóng bằng X/Esc/Back/chạm ngoài, không ô nhập mật khẩu; `maybeShow` gộp kiểm + hiện + ghi |
 | `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuDEV Pro"); khung ảnh đại diện chuyển sắc |
-| `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsudevEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
+| `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsuMindEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
 | `DpopSigner`, `DpopKey`, `SoftwareDpopKey` | PRODUCT_POLICY 7.4, RFC 9449/7638 | Bằng chứng DPoP bằng khoá P-256 riêng mỗi cài đặt; thumbprint `cnf.jkt` |
+| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); hôm nay `tsudev.com`, chuyển `tsumind.com` khi tên miền mới phục vụ (TMNC-EXCEPTION) |
 | `InstallationId` | AUTH_AND_ACCOUNT 14.3 | Mã cài đặt ngẫu nhiên 128 bit, base64url 22 ký tự, header `X-Tsu-Installation` |
 
-Giấy phép: **AGPL-3.0-only** (như bộ hệ TsuDEV). Bộ quy ước: `.standards-version` (v4.0.0).
+Giấy phép: **AGPL-3.0-only** (như bộ hệ TsuMIND). Bộ quy ước: `.standards-version`.
 
 ## Cài
 
@@ -25,17 +26,28 @@ Không đăng pub.dev. Ghim tag trong `pubspec.yaml` của app:
 
 ```yaml
 dependencies:
-  tsudev_ui:
+  tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.7.1
+      ref: v0.10.0
+```
+
+**Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
+`TsudevEntitlementsApi` → `TsuMindEntitlementsApi`. App chưa kịp đổi import ghim gói tương thích (chỉ re-export, bỏ ở TM11):
+
+```yaml
+  tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: v0.10.0
+      path: compat/tsudev_ui
 ```
 
 ## Dùng
 
 ```dart
 import 'package:http/http.dart' as http;
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 // 1. Nối kho cài đặt của app (ví dụ shared_preferences) vào TsuKeyValueStore.
 final TsuKeyValueStore store = MyPrefsStore();
@@ -48,9 +60,9 @@ final repo = EntitlementsRepository(
     jwks: DiscoveryJwks(client: client, store: store),
   ),
   store: store,
-  fetchJws: TsudevEntitlementsApi(
+  fetchJws: TsuMindEntitlementsApi(
     client: client,
-    accessToken: () => auth.accessToken(),          // scope tsudev.entitlements
+    accessToken: () => auth.accessToken(),          // scope tsudev.entitlements (TMNC-EXCEPTION: tên scope do IdP quy định)
     installationId: () => InstallationId.getOrCreate(store),
   ).fetch,
 );
@@ -76,8 +88,8 @@ if (await showProPurchaseSheet(
   context,
   benefits: {ProBenefit.badge, ProBenefit.proTheme},   // CHỈ quyền lợi đang chạy thật trong app
   price: isPlayBuild ? playPrice : '490.000 ₫',          // web: giá đã gồm thuế; Play: giá cửa hàng trả về
-  onOpenPaymentPolicy: () => launchUrl(Uri.parse('https://tsudev.com/chinh-sach-thanh-toan')),
-  onOpenTerms: () => launchUrl(Uri.parse('https://tsudev.com/terms')),
+  onOpenPaymentPolicy: () => launchUrl(Uri.parse(TsuMindEndpoints.paymentPolicy)),
+  onOpenTerms: () => launchUrl(Uri.parse(TsuMindEndpoints.terms)),
 )) {
   isPlayBuild ? startPlayBilling('tsudev_pro', 'nam') : launchUrl(proWebUrl('qulythuchi-app'));
 }
@@ -89,11 +101,11 @@ if (await showProPurchaseSheet(
 // Khoá P-256 của cài đặt này. Tốt nhất: cài DpopKey bằng kho khoá phần cứng (Keystore/Secure Enclave);
 // dự phòng: SoftwareDpopKey lưu trong kho BÍ MẬT của hệ điều hành (không phải shared_preferences).
 final dpop = DpopSigner(await SoftwareDpopKey.getOrCreate(secureStore));
-final api = TsudevEntitlementsApi(client: client, accessToken: ..., installationId: ..., dpop: dpop);
+final api = TsuMindEntitlementsApi(client: client, accessToken: ..., installationId: ..., dpop: dpop);
 final repo = EntitlementsRepository(verifier: ..., store: store, fetchJws: api.fetch, dpop: dpop);
 
-// Gọi máy chủ sản phẩm nhận JWS làm thẻ (TsuDEV Sync đã ngừng từ v7.0.0): JWS > 23 giờ tự lấy mới; 401 stale ⇒ lấy mới, thử lại 1 lần.
-final url = Uri.parse('https://api.<san-pham>.tsudev.com/v1/...');
+// Gọi máy chủ sản phẩm nhận JWS làm thẻ (TsuMIND Sync đã ngừng từ v7.0.0): JWS > 23 giờ tự lấy mới; 401 stale ⇒ lấy mới, thử lại 1 lần.
+final url = Uri.parse('https://api.<san-pham>.${TsuMindEndpoints.domain}/v1/...');
 final res = await repo.sendWithServerJws(
   (jws) async => client.get(url, headers: await repo.serverAuthHeaders(jws, 'GET', url)),
 );
@@ -103,7 +115,7 @@ else if (res.statusCode == 402) { /* pro_required: hiện màn Pro, không thử
 
 - Bản Google Play: `onSeePro` `MUST` mở Play Billing, `MUST NOT` mở trang thanh toán web (PRODUCT_POLICY 4.3).
 - Đăng xuất và xoá dữ liệu cục bộ: `repo.clear()` + `InstallationId.clear(store)` + `SignInReminderPolicy.reset()`.
-- Lần chạy đầu của bản dùng `tsudev_ui` ≥ 0.9.0: `removeLegacyLocalKeys(store)` (xoá khoá ProNotice cũ, PRODUCT_POLICY 7.3).
+- Lần chạy đầu của bản dùng `tsumind_ui` (trước là `tsudev_ui`) ≥ 0.9.0: `removeLegacyLocalKeys(store)` (xoá khoá ProNotice cũ, PRODUCT_POLICY 7.3).
 - Khoá lưu cục bộ: `tsu.installation_id`, `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.signin_reminder.*` (nhắc đăng nhập),
   `tsu.pro_expired.notified_until` (7.6), `tsu.pro_renewal.seen_pro_until` (nội bộ: thiết bị từng thấy Pro còn hạn);
   kho bí mật: `tsu.dpop.key` (chỉ khi dùng `SoftwareDpopKey`).
@@ -115,7 +127,7 @@ TsuSignInScreen(
   logo: Image.asset('assets/brand/logo.png'),
   title: 'Chào mừng tới Quly Thu Chi',
   tagline: 'Dữ liệu được mã hoá ngay trên thiết bị.',
-  primary: [googleOption, githubOption, tsudevEmailOption], // chỉ lối vào IdP đang bật
+  primary: [googleOption, githubOption, tsumindEmailOption], // chỉ lối vào IdP đang bật
   more: [passkeyOption],
   lastUsedId: prefs.lastSignIn,
   onScanToSignIn: () async {
@@ -124,14 +136,14 @@ TsuSignInScreen(
   },
   guestLabel: 'Dùng ngay, không cần tài khoản',
   onGuest: startGuest,
-  onOpenTerms: () => launch('https://tsudev.com/terms'),
-  onOpenPrivacy: () => launch('https://tsudev.com/privacy'),
+  onOpenTerms: () => launch(TsuMindEndpoints.terms),
+  onOpenPrivacy: () => launch('${TsuMindEndpoints.origin}/privacy'),
 );
 ```
 
 ### Xác nhận đăng nhập máy khác bằng QR - vai xác nhận Đ2 (từ v0.5.0)
 
-App ĐÃ đăng nhập quét QR ở màn đăng nhập tsudev.com trên máy tính. Client OIDC của app cần scope `tsudev.xd` (xin IdP
+App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsudev.xd` (TMNC-EXCEPTION: tên scope do IdP quy định) (xin IdP
 cấp - phiếu điều phối) và app xin scope đó lúc đăng nhập.
 
 ```dart
@@ -140,7 +152,7 @@ if (link == null) return showError('Mã QR này không phải của tsudev.');
 if (link.flow == TsuXdFlow.push) return openInSystemBrowser(link.uri); // Đ1: app là thiết bị mới
 Navigator.push(context, MaterialPageRoute(builder: (_) => TsuXdApproveScreen(
   link: link,
-  approver: TsuXdApprover(accessToken: auth.freshAccessToken), // scope tsudev.xd
+  approver: TsuXdApprover(accessToken: auth.freshAccessToken), // scope tsudev.xd (TMNC-EXCEPTION: tên scope do IdP quy định)
   unlock: () => appLock.authenticate(reason: 'Xác nhận đăng nhập máy khác'), // BẮT BUỘC (T8)
 )));
 ```
@@ -183,7 +195,7 @@ Practices: [`docs/best-practices.json`](docs/best-practices.json).
 
 ## English summary
 
-`tsudev_ui` is the shared Flutter package of the TsuDEV apps (AGPL-3.0-only). It provides:
+`tsumind_ui` (formerly `tsudev_ui`) is the shared Flutter package of the TsuMIND apps (AGPL-3.0-only). It provides:
 
 - **Badges** (`TsuBadge`, `TsuNameWithBadge`): Pro / Supporter badges next to a user name, light/dark, reduced-motion
   aware, with screen reader labels in Vietnamese and English.
@@ -191,14 +203,14 @@ Practices: [`docs/best-practices.json`](docs/best-practices.json).
   English.
 - **Sign-in reminder** (`TsuSignInReminder`, `SignInReminderPolicy`): a dismissible prompt to sign in when the device is
   online and the user is signed out, with anti-nagging cadence stored locally.
-- **Pro purchase sheet** (`ProPurchaseSheet`, `showProPurchaseSheet`): TsuDEV apps are free and projects labelled OPEN
+- **Pro purchase sheet** (`ProPurchaseSheet`, `showProPurchaseSheet`): TsuMIND apps are free and projects labelled OPEN
   publish their source code; Pro is an optional plan to support the author. The sheet shows the positioning sentence, the benefits that actually work in
   the app, the 1-year non-renewing terms and an unticked confirmation box that enables the buy button.
 - **Pro themes** (`TsuProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame`): the five Pro colour themes generated from
   the standards' `pro-themes.json` (WCAG-checked), a Settings → Appearance picker and a gradient avatar frame. High
   contrast always wins; without Pro the app keeps its default colours.
 - **Entitlements** (`EntitlementVerifier`, `EntitlementsRepository`): verifies the ES256-signed entitlement JWS from
-  tsudev.com against its JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), caches it for at most 7 days and falls back
+  the TsuMIND IdP (`TsuMindEndpoints`) against its JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), caches it for at most 7 days and falls back
   to the free tier on any error; `jwsForServer()` for product servers.
 - **DPoP** (`DpopSigner`, RFC 9449 / RFC 7638) with a per-installation P-256 key, and a random 128-bit
   **installation id**.

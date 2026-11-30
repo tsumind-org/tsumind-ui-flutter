@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../endpoints/tsu_mind_endpoints.dart';
+
 import '../sign_in/tsu_sign_in_screen.dart' show TsuSignInOption;
 import '../storage/key_value_store.dart';
 
-/// Nhắc đăng nhập khi có internet - tsudev-standards v7.1.0 `AUTH_AND_ACCOUNT.md` mục 14.4 (phiếu `20261126-LG3`).
+/// Nhắc đăng nhập khi có internet - tsumind-standards v7.1.0 `AUTH_AND_ACCOUNT.md` mục 14.4 (phiếu `20261126-LG3`).
 ///
 /// Nhắc, KHÔNG ép: modal luôn đóng được, không chặn chức năng lõi. Gói không kéo plugin mạng: app tự đọc tín hiệu
 /// "có internet" của hệ điều hành (R2 - ví dụ `connectivity_plus` + `NET_CAPABILITY_VALIDATED`) và truyền vào
@@ -32,7 +34,7 @@ class SignInReminderConditions {
   /// R3: Chế độ ngoại tuyến hoàn toàn đang bật.
   final bool fullyOfflineMode;
 
-  /// R4: không đang quét/ghi/nhập liệu dở/đồng bộ Tsu Link/toàn màn hình/ván chơi.
+  /// R4: không đang quét/ghi/nhập liệu dở/đồng bộ TsuLink/toàn màn hình/ván chơi.
   final bool atNaturalBreak;
 
   /// R5: thời điểm app sẵn sàng dùng trong lần chạy này.
@@ -205,10 +207,10 @@ class SignInReminderStrings {
   );
 
   /// Tên miền nhận diện (chống trang giả mạo).
-  static const domain = 'tsudev.com';
+  static const domain = TsuMindEndpoints.domain;
 
   /// Trang giải thích (mở bằng trình duyệt hệ thống).
-  static final whyUrl = Uri.parse('https://tsudev.com/privacy#dang-nhap');
+  static final whyUrl = Uri.parse(TsuMindEndpoints.privacySignIn);
 
   final String title;
   final String body;
@@ -239,7 +241,7 @@ class TsuSignInReminder extends StatelessWidget {
     this.locale,
   });
 
-  /// Lối vào THẬT đang bật ở IdP theo thứ tự mục 3 (Google, GitHub, Apple khi áp dụng, Email TsuDEV).
+  /// Lối vào THẬT đang bật ở IdP theo thứ tự mục 3 (Google, GitHub, Apple khi áp dụng, Email TsuMIND).
   final List<TsuSignInOption> options;
 
   /// Mở [SignInReminderStrings.whyUrl] bằng trình duyệt hệ thống.

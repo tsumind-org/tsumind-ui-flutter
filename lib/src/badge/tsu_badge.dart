@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../entitlements/entitlement.dart';
 
-/// Màu lấy đúng từ `tsudev-standards/assets/badges/README.md` (v3.9.1).
+/// Màu lấy đúng từ `tsumind-standards/assets/badges/README.md` (v3.9.1).
 abstract final class TsuBadgeColors {
   static const proStart = Color(0xFF30C8F0);
   static const proEnd = Color(0xFF1E90FF);

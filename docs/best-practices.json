@@ -1,13 +1,13 @@
 {
  "fields": {
-  "name": "tsudev_ui (tsudev-ui-flutter)",
-  "description": "Shared Flutter package of the TsuDEV apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS + JWKS verification, DPoP and installation id (AGPL-3.0).",
+  "name": "tsumind_ui (tsumind-ui-flutter)",
+  "description": "Shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS + JWKS verification, DPoP and installation id (AGPL-3.0).",
   "homepage_url": "https://github.com/tsumind-org/tsumind-ui-flutter"
  },
  "criteria": {
   "description_good": [
    "Met",
-   "README.md describes what the package does (shared Flutter package of the TsuDEV apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS verification with JWKS, DPoP and installation id), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
+   "README.md describes what the package does (shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS verification with JWKS, DPoP and installation id), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
   ],
   "interact": [
    "Met",
@@ -39,11 +39,11 @@
   ],
   "documentation_interface": [
    "Met",
-   "The public API is documented: README.md has a usage section for every component (badges, Pro notices, entitlements, DPoP, installation id) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsudev_ui.dart"
+   "The public API is documented: README.md has a usage section for every component (badges, Pro notices, entitlements, DPoP, installation id) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsumind_ui.dart"
   ],
   "sites_https": [
    "Met",
-   "The project lives on GitHub (https://github.com/tsumind-org/tsumind-ui-flutter), served over HTTPS only; the TsuDEV endpoints the package calls (https://tsudev.com) are HTTPS only with HSTS, and the package refuses non-https endpoints."
+   "The project lives on GitHub (https://github.com/tsumind-org/tsumind-ui-flutter), served over HTTPS only; the TsuMIND endpoints the package calls (https://tsudev.com, moving to https://tsumind.com) are HTTPS only with HSTS, and the package refuses non-https endpoints."
   ],
   "discussion": [
    "Met",
@@ -211,11 +211,11 @@
   ],
   "crypto_pfs": [
    "Met",
-   "The package only talks to https endpoints (non-https endpoints are refused) using the platform TLS stack, which negotiates TLS 1.3 (always ephemeral ECDHE, so perfect forward secrecy) with the TsuDEV servers by default (measured 2026-11-20: TLSv1.3 TLS_AES_256_GCM_SHA384). The Cloudflare edge still accepts legacy non-PFS TLS 1.2 cipher suites for old clients only; they are never chosen by a client that offers ECDHE."
+   "The package only talks to https endpoints (non-https endpoints are refused) using the platform TLS stack, which negotiates TLS 1.3 (always ephemeral ECDHE, so perfect forward secrecy) with the TsuMIND servers by default (measured 2026-11-20: TLSv1.3 TLS_AES_256_GCM_SHA384). The Cloudflare edge still accepts legacy non-PFS TLS 1.2 cipher suites for old clients only; they are never chosen by a client that offers ECDHE."
   ],
   "crypto_password_storage": [
    "N/A",
-   "The package never handles or stores user passwords. Sign-in is delegated to tsudev.com via OIDC and only short-lived signed entitlement tokens are cached."
+   "The package never handles or stores user passwords. Sign-in is delegated to the TsuMIND IdP via OIDC and only short-lived signed entitlement tokens are cached."
   ],
   "crypto_random": [
    "Met",

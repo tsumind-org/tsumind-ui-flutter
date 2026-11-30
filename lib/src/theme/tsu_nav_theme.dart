@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 /// Theme thanh điều hướng (NavigationBar, NavigationRail) và các cặp `*Container` của ColorScheme, an toàn tương phản
-/// ở MỌI trạng thái - tsudev-standards `DESIGN_SYSTEM.md` mục 1 (v4.1.0), phiếu `20261124-UI1`.
+/// ở MỌI trạng thái - tsumind-standards `DESIGN_SYSTEM.md` mục 1 (v4.1.0), phiếu `20261124-UI1`.
 ///
 /// Lỗi gốc (Sound Db, Quly Thu Chi, 24/11/2026): app ghi đè `indicatorColor` (nền viên chỉ báo, màu nhạt) nhưng để
 /// Material 3 tự chọn màu biểu tượng đang chọn = `onSecondaryContainer`; ColorScheme không khai cặp `*Container` nên
