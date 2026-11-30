@@ -4,7 +4,7 @@ import '../theme/tsu_nav_theme.dart';
 
 part 'tsu_pro_themes.g.dart';
 
-/// Bảng màu một chế độ của một chủ đề Pro - 18 vai trò, tsudev-standards `DESIGN_SYSTEM.md` mục 1.3.
+/// Bảng màu một chế độ của một chủ đề Pro - 18 vai trò, tsumind-standards `DESIGN_SYSTEM.md` mục 1.3.
 ///
 /// Chữ (`text-*`), trạng thái (`success`/`warning`/`danger`/`info`) và lớp phủ KHÔNG nằm ở đây: chúng giữ nguyên lớp
 /// nền chung của app để ý nghĩa màu không đổi khi đổi chủ đề.

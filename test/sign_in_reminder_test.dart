@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 final t0 = DateTime.utc(2026, 11, 26, 8);
 
@@ -180,7 +180,11 @@ void main() {
                     onOpenWhy: onWhy ?? () {},
                     onScanToSignIn: onScan,
                     options: [
-                      for (final id in ['google', 'github', 'tsudev'])
+                      for (final id in [
+                        'google',
+                        'github',
+                        'tsudev', // TMNC-EXCEPTION: mã lối vào do IdP quy định
+                      ])
                         TsuSignInOption(
                           id: id,
                           label: 'Tiếp tục với $id',
@@ -210,7 +214,7 @@ void main() {
       expect(find.text(SignInReminderStrings.vi.notNow), findsOneWidget);
       expect(find.text(SignInReminderStrings.vi.snooze30), findsOneWidget);
       expect(
-        find.textContaining('tsudev.com', findRichText: true),
+        find.textContaining(TsuMindEndpoints.domain, findRichText: true),
         findsOneWidget,
       );
       expect(find.byType(TextField), findsNothing);

@@ -1,0 +1,37 @@
+# PLAN - tsumind-ui-flutter
+
+> Kế hoạch theo Phase (`AGENT_PROTOCOL.md` mục 4.2). Nguồn việc: phiếu `logs/handover/`.
+
+## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `20261130-TM7`)
+
+- [x] B0 đồng bộ bộ quy ước v10.7.0 (hai lượt, `--check` đạt)
+- [x] B1 kiểm kê (`check-naming` full: 301 dòng trước → 0 dòng sau, STRICT thoát 0)
+- [x] B2 `allowlist-legacy.txt` (BRE, có bước CI kiểm cú pháp mẫu)
+- [x] B3 chữ hiển thị không thuộc hợp đồng → TsuMIND; chữ hợp đồng giữ nguyên văn (allowlist có lý do)
+- [x] B4 gói `tsudev_ui` → `tsumind_ui` + gói tương thích `compat/tsudev_ui`; `TsuMindEntitlementsApi`, `notTsuMind`
+- [x] B5 tài sản thương hiệu: gói không chứa logo/favicon (huy hiệu vẽ bằng mã, không mang chữ thương hiệu) - không có việc
+- [x] B6 đường dẫn máy cũ: 0 dòng
+- [x] B7 CI cổng tên STRICT
+- [x] B8 định danh app/gói: gói thư viện không có applicationId/bundle ID; khoá lưu `tsu.*` không chứa `tsudev` - không cần chuyển dữ liệu
+- [x] B9 một chỗ cấu hình tên miền `TsuMindEndpoints` (mặc định `tsudev.com`)
+- [x] B10 updater/gói phân phối: không áp dụng (thư viện ghim tag git)
+- [x] B11 URL GitHub `tsumind-org` (PR #14 của phiên điều phối) + bộ quy ước v10.7.0 (PR này)
+
+Nghiệm thu: format + analyze + test xanh; `check-standards.sh`, `sync-standards.sh --check`, `check-naming` STRICT đạt.
+
+## Phase TM7b - Phần chờ mở khoá
+
+- [ ] **Bật `tsumind.com`**: đổi `TsuMindEndpoints.domain` mặc định sang `nextDomain` khi CẢ HAI đạt:
+      `curl -sI https://tsumind.com/oidc/.well-known/openid-configuration` trả `200` với `issuer` mới (TM4 + TM5 + TM6
+      của repo `tsumind`), VÀ bộ quy ước đổi tiền tố QR `CROSS_DEVICE_LOGIN.md` mục 3 T9. Đo 01/12/2026: `tsumind.com`
+      chưa phân giải (000). Cân nhắc bộ quét QR nhận cả hai tên miền trong giai đoạn chuyển - quyết định của bộ quy ước
+      (T9 đòi so khớp tuyệt đối), không tự nới.
+- [ ] **Chữ hợp đồng**: khi bộ quy ước đổi "TsuDEV Pro"/"Đã ủng hộ TsuDEV"/câu QR/thân 14.4.3 sang TsuMIND ⇒ đồng bộ
+      `.standards`, sửa `lib/` + test cùng PR, xoá dòng allowlist tương ứng. Đề xuất đã gửi `tsumind-standards`
+      (`logs/handover/20261201-TM7X_*`).
+- [ ] **Tên check CI bắt buộc**: đổi `Quy ước tsudev`/`Gói Flutter (tsudev_ui)` sang tên TsuMIND CÙNG LÚC với ruleset `main`
+      (sửa ruleset trước, rồi merge PR đổi tên job) - tránh PR treo chờ check không tồn tại.
+- [ ] **Tên scope OIDC** `tsudev.entitlements`, `tsudev.xd`, mã lối vào `tsudev`: đổi khi IdP (repo `tsumind`, TM5) công bố
+      tên mới, giữ đọc cả hai tới TM11.
+- [ ] **TM11**: bỏ `compat/tsudev_ui`, `typedef TsudevEntitlementsApi`, getter `notTsudev` (bản MAJOR kế tiếp), khi mọi app
+      Flutter đã chuyển `tsumind_ui`.

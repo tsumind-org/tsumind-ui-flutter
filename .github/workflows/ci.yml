@@ -13,7 +13,7 @@ env:
 
 jobs:
   standards:
-    name: Quy ước tsudev
+    name: Quy ước tsudev # TMNC-EXCEPTION: tên check bắt buộc trong ruleset main (đổi cùng ruleset ở TM7b)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -21,6 +21,15 @@ jobs:
         with: { persist-credentials: false }
       - run: ./scripts/check-standards.sh
       - run: ./scripts/sync-standards.sh --check
+      - name: Mẫu allowlist-legacy.txt hợp lệ (mẫu sai làm cổng tên báo OK giả)
+        run: |
+          set -euo pipefail
+          grep -vE '^\s*(#|$)' allowlist-legacy.txt | while IFS= read -r a; do
+            rc=0; printf 'x\n' | grep -q -- "$a" || rc=$?
+            if [ "$rc" -gt 1 ]; then echo "Mẫu lỗi: $a"; exit 1; fi
+          done
+      - name: Cổng tên TsuMIND (TM7, NAMING_CONVENTION mục 14)
+        run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
 
   gitleaks:
     name: Quét lộ bí mật (gitleaks)
@@ -42,7 +51,7 @@ jobs:
           "$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1 .
 
   flutter:
-    name: Gói Flutter (tsudev_ui)
+    name: Gói Flutter (tsudev_ui) # TMNC-EXCEPTION: tên check bắt buộc trong ruleset main (đổi cùng ruleset ở TM7b)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -61,6 +70,12 @@ jobs:
           flutter analyze --fatal-infos
       - name: Test (gồm widget khổ hẹp/rộng + golden Sáng/Tối) + độ phủ
         run: flutter test --coverage
+      - name: Gói tương thích compat/tsudev_ui (re-export tsumind_ui)
+        working-directory: compat/tsudev_ui
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter analyze --fatal-infos
       - name: Lưu ảnh lệch golden khi đỏ
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

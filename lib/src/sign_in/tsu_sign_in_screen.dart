@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Màn đăng nhập/đăng ký/Ủng hộ thống nhất của hệ TsuDEV - tsudev-standards `AUTH_AND_ACCOUNT.md` mục 13.2 (v3.3.0,
+/// Màn đăng nhập/đăng ký/Ủng hộ thống nhất của hệ TsuMIND - tsumind-standards `AUTH_AND_ACCOUNT.md` mục 13.2 (v3.3.0,
 /// mẫu Quly Thu Chi + Lark) và 13.4 (ô đồng ý).
 ///
-/// App truyền vào các lối vào THẬT đang bật ở IdP (Google, Apple khi IdP có Apple, GitHub, Tài khoản tsudev; khoá truy
+/// App truyền vào các lối vào THẬT đang bật ở IdP (Google, Apple khi IdP có Apple, GitHub, Tài khoản TsuMIND; khoá truy
 /// cập; SSO tổ chức khi IdP có tổ chức) - màn này không gõ cứng nhà cung cấp, không hiện nút chết. Mọi lối vào chạy
 /// QUA ô đồng ý: chưa tích ⇒ bảng dưới "Đồng ý và tiếp tục" chạy tiếp đúng lối vào đã bấm. Chế độ khách (hạng C,
 /// mục 14) không bắt tích ô.
@@ -15,7 +15,7 @@ class TsuSignInOption {
     required this.onPressed,
   });
 
-  /// Định danh ổn định (`google`, `github`, `tsudev`, `passkey`, `sso`...) - dùng cho nhãn "Lần trước".
+  /// Định danh ổn định (`google`, `github`, `tsudev`, `passkey`, `sso`... - TMNC-EXCEPTION: mã lối vào do IdP quy định, đã lưu ở máy người dùng) - dùng cho nhãn "Lần trước".
   final String id;
   final String label;
   final Widget icon;
@@ -49,7 +49,7 @@ class TsuSignInStrings {
     or: 'hoặc',
     sheetTitle: 'Đồng ý Điều khoản để tiếp tục',
     sheetBody:
-        'TsuDEV chỉ dùng tài khoản của bạn để đăng nhập các sản phẩm của hệ sinh thái, không bán dữ liệu, '
+        'TsuMIND chỉ dùng tài khoản của bạn để đăng nhập các sản phẩm của hệ sinh thái, không bán dữ liệu, '
         'không quảng cáo.',
     agree: 'Đồng ý và tiếp tục',
     cancel: 'Huỷ',
@@ -65,7 +65,7 @@ class TsuSignInStrings {
     scanToSignIn: 'Scan to sign in',
     or: 'or',
     sheetTitle: 'Accept the Terms to continue',
-    sheetBody: 'TsuDEV uses your account only to sign in to its products. No data sales, no ads.',
+    sheetBody: 'TsuMIND uses your account only to sign in to its products. No data sales, no ads.',
     agree: 'Agree and continue',
     cancel: 'Cancel',
   );
@@ -121,7 +121,7 @@ class TsuSignInScreen extends StatefulWidget {
   /// Một câu giá trị.
   final String tagline;
 
-  /// Google, Apple (khi có), GitHub, Tài khoản tsudev - theo đúng thứ tự mục 3.
+  /// Google, Apple (khi có), GitHub, Tài khoản TsuMIND - theo đúng thứ tự mục 3.
   final List<TsuSignInOption> primary;
 
   /// Khoá truy cập, SSO tổ chức (khi IdP có) - dưới dải "Thêm tuỳ chọn đăng nhập".

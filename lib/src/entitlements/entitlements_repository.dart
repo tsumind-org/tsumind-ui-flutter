@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../endpoints/tsu_mind_endpoints.dart';
+
 import 'package:http/http.dart' as http;
 
 import '../installation/installation_id.dart';
@@ -64,7 +66,7 @@ class EntitlementsRepository {
   final EntitlementVerifier verifier;
   final TsuKeyValueStore store;
 
-  /// Trả JWS compact mới từ máy chủ (ví dụ [TsudevEntitlementsApi.fetch]).
+  /// Trả JWS compact mới từ máy chủ (ví dụ [TsuMindEntitlementsApi.fetch]).
   final Future<String> Function() fetchJws;
   final DateTime Function() _clock;
 
@@ -92,7 +94,7 @@ class EntitlementsRepository {
     }
   }
 
-  /// JWS để gửi thẳng lên máy chủ đồng bộ (TsuDEV Sync / máy chủ sản phẩm nhận
+  /// JWS để gửi thẳng lên máy chủ đồng bộ (TsuMIND Sync / máy chủ sản phẩm nhận
   /// JWS làm thẻ, PRODUCT_POLICY 7.4).
   ///
   /// - Bản đệm hợp lệ có `iat` ≤ [serverRefreshAge] ⇒ dùng luôn; cũ hơn, hoặc
@@ -228,10 +230,10 @@ class EntitlementsHttpException implements Exception {
   String toString() => 'EntitlementsHttpException($statusCode, $code)';
 }
 
-/// Gọi `GET https://tsudev.com/api/me/entitlements` bằng access token có scope
-/// `tsudev.entitlements`, kèm header mã cài đặt (chỉ gọi khi đã đăng nhập).
-class TsudevEntitlementsApi {
-  TsudevEntitlementsApi({
+/// Gọi `GET` [TsuMindEndpoints.entitlements] bằng access token có scope
+/// `tsudev.entitlements` (TMNC-EXCEPTION: tên scope do IdP quy định), kèm header mã cài đặt (chỉ gọi khi đã đăng nhập).
+class TsuMindEntitlementsApi {
+  TsuMindEntitlementsApi({
     required this._client,
     required this.accessToken,
     required this.installationId,
@@ -244,9 +246,7 @@ class TsudevEntitlementsApi {
     }
   }
 
-  static final defaultEndpoint = Uri.parse(
-    'https://tsudev.com/api/me/entitlements',
-  );
+  static final defaultEndpoint = Uri.parse(TsuMindEndpoints.entitlements);
 
   final http.Client _client;
   final Uri endpoint;
@@ -258,7 +258,7 @@ class TsudevEntitlementsApi {
   /// Thường là `() => InstallationId.getOrCreate(store)`.
   final Future<String> Function() installationId;
 
-  /// Có ⇒ gửi kèm bằng chứng `DPoP` (PRODUCT_POLICY 7.4, `SHOULD`) để tsudev.com
+  /// Có ⇒ gửi kèm bằng chứng `DPoP` (PRODUCT_POLICY 7.4, `SHOULD`) để IdP
   /// gắn `cnf.jkt` của khoá cài đặt này vào JWS. Access token vẫn gửi dạng
   /// `Bearer`; bằng chứng có `ath` = băm của access token.
   final DpopSigner? dpop;
@@ -311,3 +311,7 @@ class TsudevEntitlementsApi {
     }
   }
 }
+
+/// Tên cũ trước TM7. TMNC-EXCEPTION: giữ cho app chưa đổi tới bản MAJOR kế tiếp.
+@Deprecated('Dùng TsuMindEntitlementsApi')
+typedef TsudevEntitlementsApi = TsuMindEntitlementsApi; // TMNC-EXCEPTION

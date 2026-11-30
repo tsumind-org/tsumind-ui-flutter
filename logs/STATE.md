@@ -17,6 +17,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - v0.10.0 TM7: gói `tsumind_ui` (+ `compat/tsudev_ui`), `TsuMindEndpoints`, bộ quy ước v10.7.0, cổng tên STRICT
+  ở CI. Bước tiếp: Phase TM7b (`docs/PLAN.md`) - bật `tsumind.com` khi đích 200; đổi chữ hợp đồng khi bộ quy ước đổi.
+  Repo sản phẩm Flutter đổi phụ thuộc sang `tsumind_ui` `ref: v0.10.0` (việc phiên từng repo, phiếu TM7 của họ).
+
 - 26/11/2026 - v0.9.0 SYN1: bỏ Q3 + ProNotice, nguyên văn 7.5/7.6 v2.0.0, quy ước v7.1.0. Còn SYN1: màn "Đồng bộ thiết bị" (chờ tsulink P2-P5).
 
 - 26/11/2026 - v0.8.0 LG3: `TsuSignInReminder` + `SignInReminderPolicy` (AUTH 14.4, phiếu `logs/handover/20261126-LG3_*`).

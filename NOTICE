@@ -1,14 +1,14 @@
-tsudev-ui-flutter (gói Dart tsudev_ui)
-Copyright (C) 2026 tsudev
+tsumind-ui-flutter (gói Dart tsumind_ui)
+Copyright (C) 2026 TsuMIND
 
 This program is free software: you can redistribute it and/or modify it under the terms of the
 GNU Affero General Public License version 3 as published by the Free Software Foundation (AGPL-3.0-only).
 See the LICENSE file.
 
-The name "tsudev" / "TsuDEV" and its logos are not licensed under the AGPL and may not be used to endorse or
+The names "TsuMIND" (formerly "TsuDEV") and their logos are not licensed under the AGPL and may not be used to endorse or
 promote derived products without prior written permission.
 
-Badge colours and shapes are redrawn from tsudev-org/tsudev-standards assets/badges/ (same licence).
+Badge colours and shapes are redrawn from tsumind-org/tsumind-standards assets/badges/ (same licence).
 
 Dependencies (fetched by pub, not bundled in this repository):
 - pointycastle (MIT, Copyright the Bouncy Castle / PointyCastle authors)

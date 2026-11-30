@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:pointycastle/export.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'support/jws_fixture.dart';
 
@@ -65,7 +65,7 @@ void main() {
     final signer = DpopSigner(key, clock: () => testNow);
     final proof = await signer.proof(
       'post',
-      Uri.parse('https://sync.tsudev.com/v1/blob?id=7#x'),
+      Uri.parse('https://sync.${TsuMindEndpoints.domain}/v1/blob?id=7#x'),
       accessToken: _token,
       nonce: 'n-1',
     );
@@ -77,7 +77,7 @@ void main() {
     expect(p['htm'], 'POST');
     expect(
       p['htu'],
-      'https://sync.tsudev.com/v1/blob',
+      'https://sync.${TsuMindEndpoints.domain}/v1/blob',
       reason: 'bỏ query, fragment',
     );
     expect(p['iat'], secs(testNow));
@@ -93,7 +93,9 @@ void main() {
 
   test('jti khác nhau mỗi lần; không có token ⇒ không có ath', () async {
     final signer = DpopSigner(key, clock: () => testNow);
-    final url = Uri.parse('https://tsudev.com/api/me/entitlements');
+    final url = Uri.parse(
+      'https://${TsuMindEndpoints.domain}/api/me/entitlements',
+    );
     final a = _part(await signer.proof('GET', url), 1);
     final b = _part(await signer.proof('GET', url), 1);
     expect(a['jti'], isNot(b['jti']));
@@ -113,7 +115,7 @@ void main() {
     () async {
       final hs = await DpopSigner(key, clock: () => testNow).boundHeaders(
         'GET',
-        Uri.parse('https://sync.tsudev.com/v1/list'),
+        Uri.parse('https://sync.${TsuMindEndpoints.domain}/v1/list'),
         _token,
       );
       expect(hs['Authorization'], 'DPoP $_token');
@@ -158,10 +160,10 @@ void main() {
     });
   });
 
-  group('TsudevEntitlementsApi + DPoP', () {
+  group('TsuMindEntitlementsApi + DPoP', () {
     test('gửi header DPoP (htm, htu, ath của access token)', () async {
       http.Request? seen;
-      final api = TsudevEntitlementsApi(
+      final api = TsuMindEntitlementsApi(
         client: MockClient((req) async {
           seen = req;
           return http.Response('{"jws":"a.b.c"}', 200);
@@ -174,13 +176,16 @@ void main() {
       expect(seen!.headers['Authorization'], 'Bearer $_token');
       final p = _part(seen!.headers['DPoP']!, 1);
       expect(p['htm'], 'GET');
-      expect(p['htu'], 'https://tsudev.com/api/me/entitlements');
+      expect(
+        p['htu'],
+        'https://${TsuMindEndpoints.domain}/api/me/entitlements',
+      );
       expect(p['ath'], _ath);
     });
 
     test('máy chủ đòi nonce ⇒ thử lại đúng một lần với nonce', () async {
       final nonces = <Object?>[];
-      final api = TsudevEntitlementsApi(
+      final api = TsuMindEntitlementsApi(
         client: MockClient((req) async {
           final n = _part(req.headers['DPoP']!, 1)['nonce'];
           nonces.add(n);

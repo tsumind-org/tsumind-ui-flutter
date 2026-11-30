@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'support/jws_fixture.dart';
 
@@ -93,7 +93,7 @@ void main() {
   group('DiscoveryJwks', () {
     Map<String, Object?> discovery({
       String issuer = testIssuer,
-      String jwksUri = 'https://tsudev.com/oidc/jwks',
+      String jwksUri = 'https://${TsuMindEndpoints.domain}/oidc/jwks',
     }) => {'issuer': issuer, 'jwks_uri': jwksUri};
 
     MockClient client(Map<String, Object?> d, {int jwksStatus = 200}) =>
@@ -120,7 +120,7 @@ void main() {
       for (final d in [
         discovery(issuer: 'https://evil.example/oidc'),
         discovery(jwksUri: 'https://evil.example/jwks'),
-        discovery(jwksUri: 'http://tsudev.com/oidc/jwks'),
+        discovery(jwksUri: 'http://${TsuMindEndpoints.domain}/oidc/jwks'),
       ]) {
         final jwks = DiscoveryJwks(client: client(d));
         expect(await jwks.keyFor(signerA.kid), isNull, reason: '$d');
@@ -157,10 +157,10 @@ void main() {
     });
   });
 
-  group('TsudevEntitlementsApi', () {
+  group('TsuMindEntitlementsApi', () {
     test('gửi Bearer + X-Tsu-Installation, đọc {"jws"}', () async {
       late http.Request seen;
-      final api = TsudevEntitlementsApi(
+      final api = TsuMindEntitlementsApi(
         client: MockClient((req) async {
           seen = req;
           return http.Response(jsonEncode({'jws': 'a.b.c'}), 200);
@@ -169,14 +169,14 @@ void main() {
         installationId: () async => 'AAAAAAAAAAAAAAAAAAAAAA',
       );
       expect(await api.fetch(), 'a.b.c');
-      expect(seen.url, TsudevEntitlementsApi.defaultEndpoint);
+      expect(seen.url, TsuMindEntitlementsApi.defaultEndpoint);
       expect(seen.headers['Authorization'], 'Bearer tok');
       expect(seen.headers['X-Tsu-Installation'], 'AAAAAAAAAAAAAAAAAAAAAA');
     });
 
     test('mã cài đặt sai định dạng ⇒ không gửi header', () async {
       late http.Request seen;
-      final api = TsudevEntitlementsApi(
+      final api = TsuMindEntitlementsApi(
         client: MockClient((req) async {
           seen = req;
           return http.Response(jsonEncode({'jws': 'a.b.c'}), 200);
@@ -189,7 +189,7 @@ void main() {
     });
 
     test('403 insufficient_scope ⇒ lỗi có mã', () async {
-      final api = TsudevEntitlementsApi(
+      final api = TsuMindEntitlementsApi(
         client: MockClient(
           (_) async =>
               http.Response(jsonEncode({'error': 'insufficient_scope'}), 403),
@@ -209,11 +209,13 @@ void main() {
 
     test('endpoint không https bị từ chối', () {
       expect(
-        () => TsudevEntitlementsApi(
+        () => TsuMindEntitlementsApi(
           client: MockClient((_) async => http.Response('', 200)),
           accessToken: () async => '',
           installationId: () async => '',
-          endpoint: Uri.parse('http://tsudev.com/api/me/entitlements'),
+          endpoint: Uri.parse(
+            'http://${TsuMindEndpoints.domain}/api/me/entitlements',
+          ),
         ),
         throwsArgumentError,
       );

@@ -1,7 +1,9 @@
-/// Mã QR đăng nhập chéo thiết bị của tsudev (CROSS_DEVICE_LOGIN v1.1.0, mục 3 T9 + mục 7).
+import '../endpoints/tsu_mind_endpoints.dart';
+
+/// Mã QR đăng nhập chéo thiết bị của TsuMIND (CROSS_DEVICE_LOGIN v1.1.0, mục 3 T9 + mục 7).
 ///
-/// Bộ quét trong app CHỈ nhận đúng dạng `https://tsudev.com/x/<id 22 ký tự>?f=k|d#<bí mật 43 ký tự>`; mọi thứ khác
-/// (tên miền giả `tsudev.com.evil.io`, http, đường dẫn lạ) bị từ chối và KHÔNG được mở. Mã hợp lệ thì app mở chính
+/// Bộ quét trong app CHỈ nhận đúng dạng `https://<TsuMindEndpoints.domain>/x/<id 22 ký tự>?f=k|d#<bí mật 43 ký tự>`; mọi thứ khác
+/// (tên miền giả `<domain>.evil.io`, http, đường dẫn lạ) bị từ chối và KHÔNG được mở. Mã hợp lệ thì app mở chính
 /// URL đó trong trình duyệt hệ thống (Custom Tab / ASWebAuthenticationSession) - trang `/x/<id>` làm phần còn lại.
 enum TsuXdFlow {
   /// Đ2 kéo: máy mới hiện QR, máy đã đăng nhập (app này) quét để Cho phép.
@@ -17,11 +19,11 @@ class TsuXdLink {
   final Uri uri;
   final TsuXdFlow flow;
 
-  static const host = 'tsudev.com';
+  static const host = TsuMindEndpoints.domain;
   static final _id = RegExp(r'^[A-Za-z0-9_-]{22}$');
   static final _secret = RegExp(r'^[A-Za-z0-9_-]{43}$');
 
-  /// `null` khi không phải mã QR đăng nhập của tsudev.
+  /// `null` khi không phải mã QR đăng nhập của TsuMIND.
   static TsuXdLink? parse(String raw) {
     final uri = Uri.tryParse(raw.trim());
     if (uri == null ||

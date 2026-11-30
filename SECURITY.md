@@ -1,4 +1,4 @@
-# Chính sách bảo mật - tsudev-ui-flutter
+# Chính sách bảo mật - tsumind-ui-flutter
 
 ## Báo lỗ hổng
 

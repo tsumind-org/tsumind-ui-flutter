@@ -3,7 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 /// Golden Sáng/Tối. Sinh lại: `flutter test --update-goldens test/golden_test.dart`
 /// (chỉ trên Linux, đúng Flutter ghim trong CI) rồi soát ảnh bằng mắt trước khi commit.

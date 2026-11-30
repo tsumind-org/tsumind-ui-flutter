@@ -1,43 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 void main() {
   group('TsuXdLink.parse (CROSS_DEVICE_LOGIN T9)', () {
     const id = 'AbCdEfGhIjKlMnOpQrStUv';
     const k = 'k1234567890123456789012345678901234567890AB';
 
-    test('nhận đúng hai dạng QR của tsudev', () {
+    test('nhận đúng hai dạng QR của TsuMIND', () {
       expect(
-        TsuXdLink.parse('https://tsudev.com/x/$id?f=k#$k')?.flow,
+        TsuXdLink.parse('https://${TsuMindEndpoints.domain}/x/$id?f=k#$k')
+            ?.flow,
         TsuXdFlow.pull,
       );
       expect(
-        TsuXdLink.parse('https://tsudev.com/x/$id?f=d#$k')?.flow,
+        TsuXdLink.parse('https://${TsuMindEndpoints.domain}/x/$id?f=d#$k')
+            ?.flow,
         TsuXdFlow.push,
       );
     });
 
-    test(
-      'từ chối tên miền giả, http, cổng, userinfo, đường dẫn lạ, thiếu bí mật',
-      () {
-        for (final bad in [
-          'https://tsudev.com.evil.io/x/$id?f=k#$k',
-          'https://evil.io/tsudev.com/x/$id?f=k#$k',
-          'http://tsudev.com/x/$id?f=k#$k',
-          'https://tsudev.com:444/x/$id?f=k#$k',
-          'https://a@tsudev.com/x/$id?f=k#$k',
-          'https://tsudev.com/y/$id?f=k#$k',
-          'https://tsudev.com/x/$id?f=z#$k',
-          'https://tsudev.com/x/$id?f=k&next=https://evil.io#$k',
-          'https://tsudev.com/x/$id?f=k',
-          'https://tsudev.com/x/short?f=k#$k',
-          'không phải url',
-        ]) {
-          expect(TsuXdLink.parse(bad), isNull, reason: bad);
-        }
-      },
-    );
+    test('từ chối tên miền giả, http, cổng, userinfo, đường dẫn lạ, thiếu bí mật', () {
+      for (final bad in [
+        'https://${TsuMindEndpoints.domain}.evil.io/x/$id?f=k#$k',
+        'https://evil.io/${TsuMindEndpoints.domain}/x/$id?f=k#$k',
+        'http://${TsuMindEndpoints.domain}/x/$id?f=k#$k',
+        'https://${TsuMindEndpoints.domain}:444/x/$id?f=k#$k',
+        'https://a@${TsuMindEndpoints.domain}/x/$id?f=k#$k',
+        'https://${TsuMindEndpoints.domain}/y/$id?f=k#$k',
+        'https://${TsuMindEndpoints.domain}/x/$id?f=z#$k',
+        'https://${TsuMindEndpoints.domain}/x/$id?f=k&next=https://evil.io#$k',
+        'https://${TsuMindEndpoints.domain}/x/$id?f=k',
+        'https://${TsuMindEndpoints.domain}/x/short?f=k#$k',
+        'không phải url',
+      ]) {
+        expect(TsuXdLink.parse(bad), isNull, reason: bad);
+      }
+    });
   });
 
   group('TsuSignInScreen (AUTH_AND_ACCOUNT 13.2, 13.4)', () {

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import '../endpoints/tsu_mind_endpoints.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:pointycastle/export.dart';
 
@@ -97,7 +99,7 @@ class StaticJwks implements JwksSource {
   }) async => _keys[kid];
 }
 
-/// JWKS của tsudev.com lấy qua discovery OIDC.
+/// JWKS của IdP TsuMIND ([TsuMindEndpoints.oidcIssuer]) lấy qua discovery OIDC.
 ///
 /// - Discovery `MUST` có `issuer` đúng [issuer]; `jwks_uri` `MUST` là https cùng
 ///   máy chủ với issuer (không theo khoá ở nơi khác).
@@ -114,7 +116,7 @@ class DiscoveryJwks implements JwksSource {
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
-  static const defaultIssuer = 'https://tsudev.com/oidc';
+  static const defaultIssuer = TsuMindEndpoints.oidcIssuer;
   static const storageKey = 'tsu.entitlements.jwks';
 
   final http.Client _client;

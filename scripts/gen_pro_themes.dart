@@ -1,5 +1,5 @@
 // Sinh lib/src/pro_theme/tsu_pro_themes.g.dart TỪ .standards/tokens/pro-themes.json
-// (tsudev-standards v6.4.0, DESIGN_SYSTEM.md mục 1.3). Không sửa tay tệp sinh ra.
+// (tsumind-standards v6.4.0, DESIGN_SYSTEM.md mục 1.3). Không sửa tay tệp sinh ra.
 //
 //   dart run scripts/gen_pro_themes.dart          # ghi lại
 //   dart run scripts/gen_pro_themes.dart --check  # chỉ đối chiếu (CI)
@@ -50,7 +50,7 @@ String generate(String json) {
   final meta = data['meta'] as Map<String, dynamic>;
   final b = StringBuffer()
     ..writeln('// SINH TỰ ĐỘNG bởi scripts/gen_pro_themes.dart TỪ $_src')
-    ..writeln('// (tsudev-pro-themes v${meta['version']}). KHÔNG SỬA TAY.')
+    ..writeln('// (${meta['name']} v${meta['version']}). KHÔNG SỬA TAY.')
     ..writeln('// ignore_for_file: lines_longer_than_80_chars')
     ..writeln()
     ..writeln("part of 'tsu_pro_theme.dart';")

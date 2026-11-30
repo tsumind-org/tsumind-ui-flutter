@@ -4,14 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 /// QR2b - vai xác nhận trong app (CROSS_DEVICE_LOGIN 1, 6.3, 7).
 void main() {
   const id = 'AbCdEfGhIjKlMnOpQrStUv';
   const k = 'k1234567890123456789012345678901234567890AB';
-  final pull = TsuXdLink.parse('https://tsudev.com/x/$id?f=k#$k')!;
-  final push = TsuXdLink.parse('https://tsudev.com/x/$id?f=d#$k')!;
+  final pull = TsuXdLink.parse(
+    'https://${TsuMindEndpoints.domain}/x/$id?f=k#$k',
+  )!;
+  final push = TsuXdLink.parse(
+    'https://${TsuMindEndpoints.domain}/x/$id?f=d#$k',
+  )!;
 
   MockClient server(
     List<http.Request> log, {
@@ -56,9 +60,9 @@ void main() {
         expect(c.ttl, const Duration(seconds: 60));
         await a.deny(pull);
         expect(log.map((r) => r.url.toString()), [
-          'https://tsudev.com/api/xd/scan',
-          'https://tsudev.com/api/xd/approve',
-          'https://tsudev.com/api/xd/deny',
+          'https://${TsuMindEndpoints.domain}/api/xd/scan',
+          'https://${TsuMindEndpoints.domain}/api/xd/approve',
+          'https://${TsuMindEndpoints.domain}/api/xd/deny',
         ]);
         for (final r in log) {
           expect(r.headers['Authorization'], 'Bearer tok');

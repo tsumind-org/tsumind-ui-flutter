@@ -143,10 +143,10 @@ class ProPurchaseSheet extends StatefulWidget {
   /// hàng trả về. Không giá gạch, không "giảm giá".
   final String price;
 
-  /// Mở `https://tsudev.com/chinh-sach-thanh-toan`.
+  /// Mở [TsuMindEndpoints.paymentPolicy].
   final VoidCallback onOpenPaymentPolicy;
 
-  /// Mở `https://tsudev.com/terms`.
+  /// Mở [TsuMindEndpoints.terms].
   final VoidCallback onOpenTerms;
 
   /// Chỉ gọi khi ô xác nhận đã đánh dấu.

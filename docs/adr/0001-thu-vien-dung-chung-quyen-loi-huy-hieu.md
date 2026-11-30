@@ -2,7 +2,7 @@
 
 - **Trạng thái**: ĐÃ CHẤP NHẬN
 - **Ngày**: 20/11/2026
-- **Người quyết định**: phiên điều phối tsudev (phase PRO-C2, phiếu `~/projects/logs/handover/20261120-01_*`)
+- **Người quyết định**: phiên điều phối tsudev (TMNC-EXCEPTION: tên cũ lúc quyết định; phase PRO-C2, phiếu `~/projects/logs/handover/20261120-01_*`)
 - **Liên quan**: PRODUCT_POLICY mục 4, 7.3, 7.4, 7.5; AUTH_AND_ACCOUNT mục 14.3 (bộ quy ước v3.9.1)
 
 ## 1. Bối cảnh
