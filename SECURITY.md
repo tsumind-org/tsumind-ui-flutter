@@ -2,7 +2,7 @@
 
 ## Báo lỗ hổng
 
-**KHÔNG mở issue công khai.** Dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsudev-org/tsudev-ui-flutter/security/advisories/new).
+**KHÔNG mở issue công khai.** Dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsumind-org/tsumind-ui-flutter/security/advisories/new).
 Gửi kèm: thành phần, phiên bản (tag), cách tái hiện, tác động. Phản hồi trong 7 ngày, bản sửa lỗi nghiêm trọng trong
 30 ngày. Quy trình chung: [`.standards/SECURITY.md`](.standards/SECURITY.md).
 
@@ -21,7 +21,7 @@ Gửi kèm: thành phần, phiên bản (tag), cách tái hiện, tác động. 
 ## English summary
 
 - **Reporting**: do **not** open a public issue. Use GitHub
-  [private vulnerability reporting](https://github.com/tsudev-org/tsudev-ui-flutter/security/advisories/new) with the
+  [private vulnerability reporting](https://github.com/tsumind-org/tsumind-ui-flutter/security/advisories/new) with the
   affected component, version (tag), steps to reproduce and impact. We reply within 7 days and ship a fix for serious
   issues within 30 days; fixed vulnerabilities are named in [CHANGELOG.md](CHANGELOG.md).
 - **Entitlement JWS**: only `ES256`, `typ` = `tsu-ent+jwt`, key selected by `kid` from the JWKS found through OIDC

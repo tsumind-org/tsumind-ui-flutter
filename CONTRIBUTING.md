@@ -8,7 +8,7 @@ for what each component does and [docs/adr/](docs/adr/) for the design decisions
 
 ## Reporting bugs and requesting features
 
-- **Bug**: open an issue with the *Bug report* form: <https://github.com/tsudev-org/tsudev-ui-flutter/issues/new/choose>.
+- **Bug**: open an issue with the *Bug report* form: <https://github.com/tsumind-org/tsumind-ui-flutter/issues/new/choose>.
   Include the package version (git tag), Flutter version, platform and the steps to reproduce.
 - **Feature**: use the *Feature request* form. Behaviour that is fixed by the TsuDEV product policy (texts, timings of
   the Pro notices) is changed in the standards first, then here.
@@ -20,7 +20,7 @@ for what each component does and [docs/adr/](docs/adr/) for the design decisions
 The package is pure Dart/Flutter; nothing is compiled ahead of the app that depends on it.
 
 ```bash
-git clone https://github.com/tsudev-org/tsudev-ui-flutter.git
+git clone https://github.com/tsumind-org/tsumind-ui-flutter.git
 cd tsudev-ui-flutter
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test   # formatting
@@ -57,4 +57,4 @@ notes are the matching section of [CHANGELOG.md](CHANGELOG.md); apps pin the tag
 
 By contributing you agree that your work is licensed under the [GNU AGPL-3.0-only](LICENSE), like the rest of the
 project. Everyone taking part follows the
-[TsuDEV Code of Conduct](https://github.com/tsudev-org/.github/blob/main/CODE_OF_CONDUCT.md).
+[TsuDEV Code of Conduct](https://github.com/tsumind-org/.github/blob/main/CODE_OF_CONDUCT.md).

@@ -2,28 +2,28 @@
  "fields": {
   "name": "tsudev_ui (tsudev-ui-flutter)",
   "description": "Shared Flutter package of the TsuDEV apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS + JWKS verification, DPoP and installation id (AGPL-3.0).",
-  "homepage_url": "https://github.com/tsudev-org/tsudev-ui-flutter"
+  "homepage_url": "https://github.com/tsumind-org/tsumind-ui-flutter"
  },
  "criteria": {
   "description_good": [
    "Met",
-   "README.md describes what the package does (shared Flutter package of the TsuDEV apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS verification with JWKS, DPoP and installation id), with an English summary: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/README.md"
+   "README.md describes what the package does (shared Flutter package of the TsuDEV apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS verification with JWKS, DPoP and installation id), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
   ],
   "interact": [
    "Met",
-   "README.md and CONTRIBUTING.md explain how to obtain the source, build and test it, report bugs, request features (issue forms) and contribute: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CONTRIBUTING.md"
+   "README.md and CONTRIBUTING.md explain how to obtain the source, build and test it, report bugs, request features (issue forms) and contribute: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "contribution": [
    "Met",
-   "CONTRIBUTING.md explains the contribution process: pull requests into main (direct pushes are blocked by a ruleset), reviewed and squash-merged: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md explains the contribution process: pull requests into main (direct pushes are blocked by a ruleset), reviewed and squash-merged: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "contribution_requirements": [
    "Met",
-   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), pointycastle-only cryptography, CHANGELOG entry: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), pointycastle-only cryptography, CHANGELOG entry: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "floss_license": [
    "Met",
-   "GNU AGPL-3.0-only: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/LICENSE"
+   "GNU AGPL-3.0-only: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/LICENSE"
   ],
   "floss_license_osi": [
    "Met",
@@ -31,43 +31,43 @@
   ],
   "license_location": [
    "Met",
-   "The license is in the standard location LICENSE at the repository root: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/LICENSE"
+   "The license is in the standard location LICENSE at the repository root: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/LICENSE"
   ],
   "documentation_basics": [
    "Met",
-   "README.md (components, installation, usage examples, development), CONTRIBUTING.md (build and test), SECURITY.md (security guarantees), CHANGELOG.md and the design decision docs/adr/0001: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/README.md"
+   "README.md (components, installation, usage examples, development), CONTRIBUTING.md (build and test), SECURITY.md (security guarantees), CHANGELOG.md and the design decision docs/adr/0001: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
   ],
   "documentation_interface": [
    "Met",
-   "The public API is documented: README.md has a usage section for every component (badges, Pro notices, entitlements, DPoP, installation id) and every public class and method in lib/ has dartdoc comments: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/lib/tsudev_ui.dart"
+   "The public API is documented: README.md has a usage section for every component (badges, Pro notices, entitlements, DPoP, installation id) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsudev_ui.dart"
   ],
   "sites_https": [
    "Met",
-   "The project lives on GitHub (https://github.com/tsudev-org/tsudev-ui-flutter), served over HTTPS only; the TsuDEV endpoints the package calls (https://tsudev.com) are HTTPS only with HSTS, and the package refuses non-https endpoints."
+   "The project lives on GitHub (https://github.com/tsumind-org/tsumind-ui-flutter), served over HTTPS only; the TsuDEV endpoints the package calls (https://tsudev.com) are HTTPS only with HSTS, and the package refuses non-https endpoints."
   ],
   "discussion": [
    "Met",
-   "GitHub Issues and pull requests are public, searchable, URL-addressable and open to anyone with a GitHub account: https://github.com/tsudev-org/tsudev-ui-flutter/issues"
+   "GitHub Issues and pull requests are public, searchable, URL-addressable and open to anyone with a GitHub account: https://github.com/tsumind-org/tsumind-ui-flutter/issues"
   ],
   "english": [
    "Met",
-   "README.md and SECURITY.md have English summaries, CONTRIBUTING.md is in English and issues are accepted in English or Vietnamese: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CONTRIBUTING.md"
+   "README.md and SECURITY.md have English summaries, CONTRIBUTING.md is in English and issues are accepted in English or Vietnamese: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "maintained": [
    "Met",
-   "Actively maintained: two releases (v0.1.0, v0.2.0) and several merged pull requests in November 2026: https://github.com/tsudev-org/tsudev-ui-flutter/pulls?q=is%3Apr+is%3Amerged"
+   "Actively maintained: two releases (v0.1.0, v0.2.0) and several merged pull requests in November 2026: https://github.com/tsumind-org/tsumind-ui-flutter/pulls?q=is%3Apr+is%3Amerged"
   ],
   "repo_public": [
    "Met",
-   "Public git repository on GitHub: https://github.com/tsudev-org/tsudev-ui-flutter"
+   "Public git repository on GitHub: https://github.com/tsumind-org/tsumind-ui-flutter"
   ],
   "repo_track": [
    "Met",
-   "git records who changed what and when; every change is a pull request with a description: https://github.com/tsudev-org/tsudev-ui-flutter/commits/main"
+   "git records who changed what and when; every change is a pull request with a description: https://github.com/tsumind-org/tsumind-ui-flutter/commits/main"
   ],
   "repo_interim": [
    "Met",
-   "All work, including work in progress, is pushed to branches and merged into main through pull requests in the public repository: https://github.com/tsudev-org/tsudev-ui-flutter/pulls?q=is%3Apr"
+   "All work, including work in progress, is pushed to branches and merged into main through pull requests in the public repository: https://github.com/tsumind-org/tsumind-ui-flutter/pulls?q=is%3Apr"
   ],
   "repo_distributed": [
    "Met",
@@ -75,19 +75,19 @@
   ],
   "version_unique": [
    "Met",
-   "Each release has a unique version identifier (v0.1.0, v0.2.0), also in pubspec.yaml: https://github.com/tsudev-org/tsudev-ui-flutter/tags"
+   "Each release has a unique version identifier (v0.1.0, v0.2.0), also in pubspec.yaml: https://github.com/tsumind-org/tsumind-ui-flutter/tags"
   ],
   "version_semver": [
    "Met",
-   "Semantic Versioning (MAJOR.MINOR.PATCH), stated in CHANGELOG.md and CONTRIBUTING.md: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CHANGELOG.md"
+   "Semantic Versioning (MAJOR.MINOR.PATCH), stated in CHANGELOG.md and CONTRIBUTING.md: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CHANGELOG.md"
   ],
   "version_tags": [
    "Met",
-   "Each release is an annotated git tag vX.Y.Z on main; apps pin the tag in their pubspec.yaml: https://github.com/tsudev-org/tsudev-ui-flutter/tags"
+   "Each release is an annotated git tag vX.Y.Z on main; apps pin the tag in their pubspec.yaml: https://github.com/tsumind-org/tsumind-ui-flutter/tags"
   ],
   "release_notes": [
    "Met",
-   "CHANGELOG.md (Keep a Changelog) has human-readable release notes for every version, listing what was added and changed: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CHANGELOG.md"
+   "CHANGELOG.md (Keep a Changelog) has human-readable release notes for every version, listing what was added and changed: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CHANGELOG.md"
   ],
   "release_notes_vulns": [
    "N/A",
@@ -95,11 +95,11 @@
   ],
   "report_process": [
    "Met",
-   "Bug reports go to GitHub Issues using the bug report form (organization default forms): https://github.com/tsudev-org/tsudev-ui-flutter/issues/new/choose"
+   "Bug reports go to GitHub Issues using the bug report form (organization default forms): https://github.com/tsumind-org/tsumind-ui-flutter/issues/new/choose"
   ],
   "report_tracker": [
    "Met",
-   "GitHub Issues with bug report and feature request forms: https://github.com/tsudev-org/tsudev-ui-flutter/issues"
+   "GitHub Issues with bug report and feature request forms: https://github.com/tsumind-org/tsumind-ui-flutter/issues"
   ],
   "report_responses": [
    "Met",
@@ -111,15 +111,15 @@
   ],
   "report_archive": [
    "Met",
-   "GitHub Issues are public and searchable: https://github.com/tsudev-org/tsudev-ui-flutter/issues?q=is%3Aissue"
+   "GitHub Issues are public and searchable: https://github.com/tsumind-org/tsumind-ui-flutter/issues?q=is%3Aissue"
   ],
   "vulnerability_report_process": [
    "Met",
-   "SECURITY.md describes how to report vulnerabilities (English summary included): https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/SECURITY.md"
+   "SECURITY.md describes how to report vulnerabilities (English summary included): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/SECURITY.md"
   ],
   "vulnerability_report_private": [
    "Met",
-   "GitHub private vulnerability reporting is enabled: https://github.com/tsudev-org/tsudev-ui-flutter/security/advisories/new"
+   "GitHub private vulnerability reporting is enabled: https://github.com/tsumind-org/tsumind-ui-flutter/security/advisories/new"
   ],
   "vulnerability_report_response": [
    "Met",
@@ -127,7 +127,7 @@
   ],
   "build": [
    "Met",
-   "Standard Dart/Flutter tooling: the package needs no separate build step; flutter pub get resolves it and apps compile it with flutter build. CI runs the same commands: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/.github/workflows/ci.yml"
+   "Standard Dart/Flutter tooling: the package needs no separate build step; flutter pub get resolves it and apps compile it with flutter build. CI runs the same commands: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/ci.yml"
   ],
   "build_common_tools": [
    "Met",
@@ -139,39 +139,39 @@
   ],
   "test": [
    "Met",
-   "Automated test suite (flutter test, 125 tests): unit tests for the JWS verifier, JWKS, DPoP, repository and installation id, widget tests at narrow and wide sizes, light/dark golden tests and fuzz tests: https://github.com/tsudev-org/tsudev-ui-flutter/tree/main/test"
+   "Automated test suite (flutter test, 125 tests): unit tests for the JWS verifier, JWKS, DPoP, repository and installation id, widget tests at narrow and wide sizes, light/dark golden tests and fuzz tests: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
   ],
   "test_invocation": [
    "Met",
-   "Standard invocation: flutter test (documented in README.md and CONTRIBUTING.md): https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CONTRIBUTING.md"
+   "Standard invocation: flutter test (documented in README.md and CONTRIBUTING.md): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "test_most": [
    "Met",
-   "Tests cover every public component: header/signature/claim rejection cases of the verifier (alg confusion, embedded jwk, crit, tampered payload, bad signatures, expiry, lifetime), JWK curve checks, DPoP against independently computed vectors, policy timing of the Pro notices and their exact texts: https://github.com/tsudev-org/tsudev-ui-flutter/tree/main/test"
+   "Tests cover every public component: header/signature/claim rejection cases of the verifier (alg confusion, embedded jwk, crit, tampered payload, bad signatures, expiry, lifetime), JWK curve checks, DPoP against independently computed vectors, policy timing of the Pro notices and their exact texts: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
   ],
   "test_continuous_integration": [
    "Met",
-   "GitHub Actions runs formatting, the strict analyzer and the full test suite with coverage on every pull request and push to main: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/.github/workflows/ci.yml"
+   "GitHub Actions runs formatting, the strict analyzer and the full test suite with coverage on every pull request and push to main: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/ci.yml"
   ],
   "test_policy": [
    "Met",
-   "CONTRIBUTING.md: every change in behaviour comes with tests in the same pull request; a bug fix comes with a regression test; security-relevant changes need a negative test: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md: every change in behaviour comes with tests in the same pull request; a bug fix comes with a regression test; security-relevant changes need a negative test: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "tests_are_added": [
    "Met",
-   "Recent changes add tests with the code, e.g. #1 (ProRenewal, jwsForServer and DPoP with their tests) and the entitlement verifier fuzz tests: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/test/entitlement_verifier_fuzz_test.dart"
+   "Recent changes add tests with the code, e.g. #1 (ProRenewal, jwsForServer and DPoP with their tests) and the entitlement verifier fuzz tests: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/entitlement_verifier_fuzz_test.dart"
   ],
   "tests_documented_added": [
    "Met",
-   "The test requirement is written in CONTRIBUTING.md (Pull request requirements, point 2): https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/CONTRIBUTING.md"
+   "The test requirement is written in CONTRIBUTING.md (Pull request requirements, point 2): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "warnings": [
    "Met",
-   "Dart analyzer with flutter_lints plus strict-casts, strict-inference, strict-raw-types and extra rules (avoid_dynamic_calls, unawaited_futures): https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/analysis_options.yaml"
+   "Dart analyzer with flutter_lints plus strict-casts, strict-inference, strict-raw-types and extra rules (avoid_dynamic_calls, unawaited_futures): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/analysis_options.yaml"
   ],
   "warnings_fixed": [
    "Met",
-   "CI runs flutter analyze --fatal-infos, so every warning (even info level) fails the build and is fixed before merge: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/.github/workflows/ci.yml"
+   "CI runs flutter analyze --fatal-infos, so every warning (even info level) fails the build and is fixed before merge: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/ci.yml"
   ],
   "warnings_strict": [
    "Met",
@@ -179,11 +179,11 @@
   ],
   "know_secure_design": [
    "Met",
-   "The maintainer documented the security design: trust boundary (client result only shows/hides UI, servers verify), key selection only from the discovered JWKS, no keys from token headers, fail-closed to the free tier: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/SECURITY.md (design: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/docs/adr/0001-thu-vien-dung-chung-quyen-loi-huy-hieu.md)"
+   "The maintainer documented the security design: trust boundary (client result only shows/hides UI, servers verify), key selection only from the discovered JWKS, no keys from token headers, fail-closed to the free tier: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/SECURITY.md (design: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/docs/adr/0001-thu-vien-dung-chung-quyen-loi-huy-hieu.md)"
   ],
   "know_common_errors": [
    "Met",
-   "SECURITY.md and the tests address the common JWT/JWS errors and their mitigations: alg confusion and alg none, embedded jwk/jku/x5u/x5c keys, crit, invalid curve points, missing exp/aud/iss checks, over-long lifetimes, logging of tokens: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/test/entitlement_verifier_test.dart"
+   "SECURITY.md and the tests address the common JWT/JWS errors and their mitigations: alg confusion and alg none, embedded jwk/jku/x5u/x5c keys, crit, invalid curve points, missing exp/aud/iss checks, over-long lifetimes, logging of tokens: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/entitlement_verifier_test.dart"
   ],
   "crypto_published": [
    "Met",
@@ -191,7 +191,7 @@
   ],
   "crypto_call": [
    "Met",
-   "No primitives are implemented in the project: ECDSA and SHA-256 come from the pointycastle library (signing uses RFC 6979 deterministic nonces); CONTRIBUTING.md forbids home-made primitives: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/pubspec.yaml"
+   "No primitives are implemented in the project: ECDSA and SHA-256 come from the pointycastle library (signing uses RFC 6979 deterministic nonces); CONTRIBUTING.md forbids home-made primitives: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/pubspec.yaml"
   ],
   "crypto_floss": [
    "Met",
@@ -219,7 +219,7 @@
   ],
   "crypto_random": [
    "Met",
-   "Installation ids, DPoP keys and DPoP jti values use Random.secure() (a CSPRNG): https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/lib/src/installation/installation_id.dart"
+   "Installation ids, DPoP keys and DPoP jti values use Random.secure() (a CSPRNG): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/src/installation/installation_id.dart"
   ],
   "delivery_mitm": [
    "Met",
@@ -227,7 +227,7 @@
   ],
   "delivery_unsigned": [
    "Met",
-   "Hashes are never retrieved over plain HTTP. CI tools fetched at build time are verified: Flutter by pinned commit, gitleaks by pinned SHA-256, GitHub Actions by commit SHA: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/.github/workflows/ci.yml"
+   "Hashes are never retrieved over plain HTTP. CI tools fetched at build time are verified: Flutter by pinned commit, gitleaks by pinned SHA-256, GitHub Actions by commit SHA: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/ci.yml"
   ],
   "vulnerabilities_fixed_60_days": [
    "Met",
@@ -239,11 +239,11 @@
   ],
   "no_leaked_credentials": [
    "Met",
-   "No valid credentials in the repository: gitleaks scans the full history on every push and pull request, and GitHub secret scanning with push protection is enabled. The P-256 keys in test/support are public, deterministic test constants that no server trusts: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/.github/workflows/ci.yml"
+   "No valid credentials in the repository: gitleaks scans the full history on every push and pull request, and GitHub secret scanning with push protection is enabled. The P-256 keys in test/support are public, deterministic test constants that no server trusts: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/ci.yml"
   ],
   "static_analysis": [
    "Met",
-   "The Dart analyzer with strict modes runs on every pull request; CodeQL (GitHub default setup) analyzes the GitHub Actions workflows and OpenSSF Scorecard runs weekly: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/.github/workflows/scorecard.yml"
+   "The Dart analyzer with strict modes runs on every pull request; CodeQL (GitHub default setup) analyzes the GitHub Actions workflows and OpenSSF Scorecard runs weekly: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/scorecard.yml"
   ],
   "static_analysis_common_vulnerabilities": [
    "Unmet",
@@ -259,7 +259,7 @@
   ],
   "dynamic_analysis": [
    "Met",
-   "A seeded mutation fuzz test runs the entitlement verifier (the only parser of untrusted input) on thousands of mutated tokens and random signed claims/headers in CI on every pull request, checking it only accepts the original token or raises a known rejection: https://github.com/tsudev-org/tsudev-ui-flutter/blob/main/test/entitlement_verifier_fuzz_test.dart"
+   "A seeded mutation fuzz test runs the entitlement verifier (the only parser of untrusted input) on thousands of mutated tokens and random signed claims/headers in CI on every pull request, checking it only accepts the original token or raises a known rejection: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/entitlement_verifier_fuzz_test.dart"
   ],
   "dynamic_analysis_unsafe": [
    "N/A",
