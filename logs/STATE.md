@@ -17,6 +17,12 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - Phiên `tsudev-ui-flutter-4c` đóng. GH1/SEC3, BG1, TM7XR xong; TM7b còn 3 mục CHỜ ĐIỀU KIỆN NGOÀI (xem `docs/PLAN.md`):
+  (1) bật `tsumind.com` khi phiếu UIF1 ở repo `tsumind` ghi "issuer theo host: BẬT"; (2) thêm scope `tsumind.*` khi `scopes_supported`
+  của `https://tsudev.com/oidc/.well-known/openid-configuration` có `tsumind.*` (phiếu `logs/handover/20261201-UIF1R_*`);
+  (3) TM11 khi qulythuchi#106 + sound-db#75 đã gộp VÀ LG4 qulythuchi gỡ `TsuSignInScreen` (báo phiên qulythuchi trước).
+  Phiên repo khác báo tín hiệu: ghi vào STATE hoặc `logs/handover/` của repo này (phiên `-4c` không còn nhận tin nhắn).
+
 - 01/12/2026 - Phiếu điều kiện TM7b: `UIF1` (repo `tsumind`: issuer/scope `tsumind`), `UIF2` (`qulythuchi`, `sound-db`: nâng `tsumind_ui` v0.12.0, mở khoá TM11). Phiếu đặt chưa commit ở repo đích; phiên điều phối `projects-40` giao việc.
 
 - 01/12/2026 - TM7XR đóng: check bắt buộc đổi tên `Quy ước`/`Gói Flutter` (PR #24 `4bcec08`, ruleset `main-bao-ve` đã đổi); PLAN TM7b mục "Tên check CI" xong. TM7b còn chờ: issuer `tsumind.com`, scope IdP, TM11.
