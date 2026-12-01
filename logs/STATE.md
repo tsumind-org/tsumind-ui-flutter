@@ -17,6 +17,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - BG1: phiên `tsudev-ui-flutter-68` bàn giao mọi việc còn lại (PR #24 chờ đổi ruleset, Phase TM7b) sang phiên
+  `tsudev-ui-flutter-4c` - phiếu `logs/handover/20261201-BG1_*`.
+
 - 01/12/2026 - v0.12.0 TM7XR: bộ quy ước v10.10.0, chữ hợp đồng TsuMIND (+ golden ProRenewal), `TsuXdLink.hosts` hai tiền
   tố cố định (CROSS_DEVICE 4.0), gỡ bước CI kiểm allowlist riêng. Bước tiếp: PR riêng đổi tên job CI bắt buộc
   (`TSUMIND_MIGRATION` 0.6.3 - phiếu sang phiên điều phối đổi ruleset); Phase TM7b còn chờ `issuer` mới (TM5).
