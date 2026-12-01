@@ -13,7 +13,7 @@ env:
 
 jobs:
   standards:
-    name: Quy ước tsudev # TMNC-EXCEPTION: tên check bắt buộc trong ruleset main (đổi cùng ruleset ở TM7b)
+    name: Quy ước # tên trung tính (TSUMIND_MIGRATION 0.6.3), là check bắt buộc của ruleset main
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -44,7 +44,7 @@ jobs:
           "$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1 .
 
   flutter:
-    name: Gói Flutter (tsudev_ui) # TMNC-EXCEPTION: tên check bắt buộc trong ruleset main (đổi cùng ruleset ở TM7b)
+    name: Gói Flutter # tên trung tính (TSUMIND_MIGRATION 0.6.3), là check bắt buộc của ruleset main
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

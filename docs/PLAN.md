@@ -40,8 +40,8 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
 - [x] **Chữ hợp đồng** (v0.12.0, bộ quy ước v10.10.0, phiếu TM7XR): khi bộ quy ước đổi "TsuDEV Pro"/"Đã ủng hộ TsuDEV"/câu QR/thân 14.4.3 sang TsuMIND ⇒ đồng bộ
       `.standards`, sửa `lib/` + test cùng PR, xoá dòng allowlist tương ứng. Đề xuất đã gửi `tsumind-standards`
       (`logs/handover/20261201-TM7X_*`).
-- [ ] **Tên check CI bắt buộc**: đổi `Quy ước tsudev`/`Gói Flutter (tsudev_ui)` sang tên TsuMIND CÙNG LÚC với ruleset `main`
-      (sửa ruleset trước, rồi merge PR đổi tên job) - tránh PR treo chờ check không tồn tại.
+- [ ] **Tên check CI bắt buộc**: đổi `Quy ước tsudev`/`Gói Flutter (tsudev_ui)` sang `Quy ước`/`Gói Flutter` theo
+      `TSUMIND_MIGRATION` 0.6.3 (PR đổi tên job mở 01/12/2026, phiếu sang phiên điều phối đổi ruleset, rồi merge ngay) - tránh PR treo chờ check không tồn tại.
 - [ ] **Tên scope OIDC** `tsudev.entitlements`, `tsudev.xd`, mã lối vào `tsudev`: đổi khi IdP (repo `tsumind`, TM5) công bố
       tên mới, giữ đọc cả hai tới TM11.
 - [ ] **TM11**: bỏ `compat/tsudev_ui`, `typedef TsudevEntitlementsApi`, getter `notTsudev` (bản MAJOR kế tiếp), khi mọi app
