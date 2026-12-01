@@ -41,7 +41,7 @@
 | Repo | Trạng thái | PR / ghi chú |
 | --- | --- | --- |
 | tsudev-standards | ✅ v8.0.0 | xem mục 4 |
-| tsudev-ui-flutter | ⬜ | |
+| tsudev-ui-flutter | ✅ v0.11.0 | PR #17 (gói `tsumind_ui`), xem mục 4 |
 | tsudev | ⬜ | |
 | các app | ⬜ | |
 
@@ -53,6 +53,16 @@ Mọi hàng mục 2 xong; kiểm thử ca 17 (AUTH 14.4.5) và mục 3.8 điểm
 ## 4. Kết quả xử lý
 
 - 26/11/2026 - projects-82: soạn chuẩn v8.0.0 (AUTH 14.4 v4.0.0, PRODUCT_POLICY 3.8 v3.0.0, AGENTS 7.2); LG3 đóng.
+- 01/12/2026 - phiên repo tsudev-ui-flutter (gói `tsumind_ui`, bộ quy ước v10.7.0): **v0.11.0** - PR #17 (merge
+  `2d9b43f`), tag + Release `v0.11.0`. Thêm `TsuAccountTile` (mục Tài khoản thụ động: "Chưa đăng nhập"/"Phiên đã hết
+  hạn", đúng hai loại nút mục 2.1 "Đăng nhập trên trình duyệt" + "Mở trang tài khoản", "Vì sao nên đăng nhập?",
+  `restricted`/`suspended` do máy chủ trả). `@Deprecated`: `TsuSignInReminder`, `SignInReminderPolicy` (+ kiểu đi kèm),
+  `TsuSignInScreen`/`TsuSignInOption`/`TsuSignInStrings` - gỡ ở MAJOR kế tiếp. **Không thêm `TsuSignInSheet`**: mục 1
+  phiếu này soạn theo v8.0.0; v10.7.0 mục 2.1 cấm màn chọn lối vào trong app, 14.4.4 ghi `TsuSignInSheet` ngừng dùng ⇒
+  chức năng cần tài khoản gọi thẳng luồng trình duyệt của app. `removeLegacyLocalKeys` xoá thêm `tsu.signin_reminder.*`.
+  Test ca 17 (5 phiên, đồng hồ qua 30 ngày ⇒ 0 bề mặt N1-N4, 0 kết nối HTTP trước khi bấm) + golden Sáng/Tối (Flutter
+  3.47.8). App Flutter: nâng `tsumind_ui` `ref: v0.11.0`, gắn `TsuAccountTile` vào Cài đặt, gỡ `maybeShow`, gọi
+  `removeLegacyLocalKeys` lúc khởi động.
 
 ## 5. Prompt cho phiên repo
 

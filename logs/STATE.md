@@ -17,6 +17,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - v0.11.0 LG4: `TsuAccountTile` (mục Tài khoản thụ động), ngừng dùng `TsuSignInReminder`/`SignInReminderPolicy`
+  + `TsuSignInScreen`, `removeLegacyLocalKeys` xoá `tsu.signin_reminder.*`, test ca 17 + golden (PR #17, Release v0.11.0).
+  Bước tiếp: phiếu `logs/handover/20261201-TM7XR_*` (đồng bộ bộ quy ước v10.10.0, chữ hợp đồng TsuMIND, tên job CI) -
+  chỉ bắt đầu khi `tsumind-standards` v10.10.0 đã có tag; hoặc Phase TM7b. App Flutter nâng `ref: v0.11.0` (việc phiên từng repo).
+
 - 01/12/2026 - v0.10.0 TM7: gói `tsumind_ui` (+ `compat/tsudev_ui`), `TsuMindEndpoints`, bộ quy ước v10.7.0, cổng tên STRICT
   ở CI. Bước tiếp: Phase TM7b (`docs/PLAN.md`) - bật `tsumind.com` khi đích 200; đổi chữ hợp đồng khi bộ quy ước đổi.
   Repo sản phẩm Flutter đổi phụ thuộc sang `tsumind_ui` `ref: v0.10.0` (việc phiên từng repo, phiếu TM7 của họ).

@@ -19,6 +19,16 @@
 
 Nghiệm thu: format + analyze + test xanh; `check-standards.sh`, `sync-standards.sh --check`, `check-naming` STRICT đạt.
 
+## Phase LG4 - Mục Tài khoản thụ động, bỏ nhắc đăng nhập tự hiện (phiếu `20261126-LG4`)
+
+- [x] `@Deprecated` `TsuSignInReminder`/`SignInReminderPolicy` (+ kiểu đi kèm) và `TsuSignInScreen` (AUTH 2.1)
+- [x] `TsuAccountTile` theo AUTH 2.1 + 14.4 v10.7.0 (không thêm `TsuSignInSheet` - v10.7.0 ghi ngừng dùng, cấm màn chọn lối vào)
+- [x] `removeLegacyLocalKeys` xoá thêm `tsu.signin_reminder.*`
+- [x] Test ca 17 + golden Sáng/Tối (Flutter 3.47.8)
+- [x] v0.11.0: PR #17 xanh, merge, tag, Release; mục 4 phiếu LG4
+
+Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` STRICT, `check-central-login` đạt; CI xanh.
+
 ## Phase TM7b - Phần chờ mở khoá
 
 - [ ] **Bật `tsumind.com`**: đổi `TsuMindEndpoints.domain` mặc định sang `nextDomain` khi CẢ HAI đạt:
