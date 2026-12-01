@@ -1,7 +1,7 @@
 # PHIẾU - TM7XR: đồng bộ bộ quy ước v10.10.0 (cổng check-naming hết fail-open, chữ hợp đồng TsuMIND)
 
 - **Mã phiếu**: 20261201-TM7XR - **Từ**: phiên điều phối `tsumind-standards` (01/12/2026) - **Đến**: phiên repo `tsudev-ui-flutter`
-- **Trạng thái**: MỞ - **Gốc**: phiếu `20261201-TM7X` ở `tsumind-standards`; CHANGELOG 10.10.0
+- **Trạng thái**: ĐÃ ĐÓNG (01/12/2026, phiên `tsudev-ui-flutter-4c`) - **Gốc**: phiếu `20261201-TM7X` ở `tsumind-standards`; CHANGELOG 10.10.0
 - **Điều kiện bắt đầu**: PR v10.10.0 của `tsumind-standards` đã merge + có tag (trước đó chỉ đọc, không đồng bộ)
 
 ## 1. Việc chung
@@ -28,3 +28,4 @@ Check bắt buộc: `Quy ước tsudev`, `Gói Flutter (tsudev_ui)`. Đổi chu�
   `TsuXdLink.hosts` (hai tiền tố, không theo `--dart-define`). Gỡ bước CI kiểm allowlist riêng.
 - Mục 1.3 (tên job CI): PR #24 (`Quy ước tsudev`→`Quy ước`, `Gói Flutter (tsudev_ui)`→`Gói Flutter`); phiếu
   `tsumind-standards/logs/handover/20261201-TM7XR-CK_*` + đã nhắn phiên điều phối. Chờ đổi ruleset ⇒ merge #24 ⇒ ĐÓNG phiếu.
+- 01/12/2026: chủ dự án chạy `ruleset-check-rename.sh --ap` (phiếu TM7XR-CK, phiên `projects-40`); ruleset `main-bao-ve` #27699270 đòi `Quy ước`, `Quét lộ bí mật (gitleaks)`, `Gói Flutter` (phiên `-4c` kiểm lại bằng `gh api`). PR #24 mọi check xanh + `CLEAN` ⇒ merge `4bcec08`. Mục 1.1-1.3 xong ⇒ **ĐÓNG phiếu**.

@@ -17,6 +17,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - TM7XR đóng: check bắt buộc đổi tên `Quy ước`/`Gói Flutter` (PR #24 `4bcec08`, ruleset `main-bao-ve` đã đổi); PLAN TM7b mục "Tên check CI" xong. TM7b còn chờ: issuer `tsumind.com`, scope IdP, TM11.
+
 - 01/12/2026 - BG1: phiên `tsudev-ui-flutter-68` bàn giao mọi việc còn lại (PR #24 chờ đổi ruleset, Phase TM7b) sang phiên
   `tsudev-ui-flutter-4c` - phiếu `logs/handover/20261201-BG1_*`.
 
