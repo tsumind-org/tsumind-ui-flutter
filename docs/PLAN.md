@@ -36,13 +36,13 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       của repo `tsumind`), VÀ bộ quy ước đổi tiền tố QR `CROSS_DEVICE_LOGIN.md` mục 3 T9. Đo 01/12/2026 09:20: `tsumind.com/oidc/.well-known/...`
       đã 200 nhưng `issuer` vẫn `https://tsudev.com/oidc` (chờ TM5); bản nháp T9 ở `tsumind-standards` nhận CẢ HAI tiền tố
       `https://tsudev.com/x/` + `https://tsumind.com/x/` (danh sách cố định mục 4.0) - ĐÃ làm ở v0.12.0 (`TsuXdLink.hosts`,
-      bộ quy ước v10.10.0). Còn chờ: `issuer` mới (TM5) rồi đổi `TsuMindEndpoints.domain` mặc định.
+      bộ quy ước v10.10.0). Còn chờ: `issuer` mới (TM5) rồi đổi `TsuMindEndpoints.domain` mặc định. Phiếu sang repo `tsumind`: `~/projects/tsudev/logs/handover/20261201-UIF1_*` (01/12/2026: chốt issuer, issuer theo host trong chuyển tiếp).
 - [x] **Chữ hợp đồng** (v0.12.0, bộ quy ước v10.10.0, phiếu TM7XR): khi bộ quy ước đổi "TsuDEV Pro"/"Đã ủng hộ TsuDEV"/câu QR/thân 14.4.3 sang TsuMIND ⇒ đồng bộ
       `.standards`, sửa `lib/` + test cùng PR, xoá dòng allowlist tương ứng. Đề xuất đã gửi `tsumind-standards`
       (`logs/handover/20261201-TM7X_*`).
 - [x] **Tên check CI bắt buộc**: đổi `Quy ước tsudev`/`Gói Flutter (tsudev_ui)` sang `Quy ước`/`Gói Flutter` theo
       `TSUMIND_MIGRATION` 0.6.3 (PR đổi tên job mở 01/12/2026, phiếu sang phiên điều phối đổi ruleset, rồi merge ngay) - tránh PR treo chờ check không tồn tại. Xong 01/12/2026: ruleset `main-bao-ve` đổi (chủ dự án chạy `--ap`), PR #24 merge `4bcec08`.
 - [ ] **Tên scope OIDC** `tsudev.entitlements`, `tsudev.xd`, mã lối vào `tsudev`: đổi khi IdP (repo `tsumind`, TM5) công bố
-      tên mới, giữ đọc cả hai tới TM11.
+      tên mới, giữ đọc cả hai tới TM11. Phiếu `20261201-UIF1` ở repo `tsumind` (mục 2.3).
 - [ ] **TM11**: bỏ `compat/tsudev_ui`, `typedef TsudevEntitlementsApi`, getter `notTsudev` (bản MAJOR kế tiếp), khi mọi app
-      Flutter đã chuyển `tsumind_ui`.
+      Flutter đã chuyển `tsumind_ui`. Đo 01/12/2026: còn `qulythuchi`, `sound-db` (`tsudev_ui` v0.4.0) - phiếu `20261201-UIF2` ở hai repo đó.

@@ -17,6 +17,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - Phiếu điều kiện TM7b: `UIF1` (repo `tsumind`: issuer/scope `tsumind`), `UIF2` (`qulythuchi`, `sound-db`: nâng `tsumind_ui` v0.12.0, mở khoá TM11). Phiếu đặt chưa commit ở repo đích; phiên điều phối `projects-40` giao việc.
+
 - 01/12/2026 - TM7XR đóng: check bắt buộc đổi tên `Quy ước`/`Gói Flutter` (PR #24 `4bcec08`, ruleset `main-bao-ve` đã đổi); PLAN TM7b mục "Tên check CI" xong. TM7b còn chờ: issuer `tsumind.com`, scope IdP, TM11.
 
 - 01/12/2026 - BG1: phiên `tsudev-ui-flutter-68` bàn giao mọi việc còn lại (PR #24 chờ đổi ruleset, Phase TM7b) sang phiên
