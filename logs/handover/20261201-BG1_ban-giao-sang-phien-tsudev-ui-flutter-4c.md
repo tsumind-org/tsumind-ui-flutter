@@ -47,3 +47,4 @@ curl -s https://tsumind.com/oidc/.well-known/openid-configuration | python3 -c '
 ## 5. Phiên nhận ghi
 
 - 01/12/2026 - phiên `tsudev-ui-flutter-4c`: **Đã nhận.** Kiểm lúc nhận: ruleset `main-bao-ve` vẫn đòi `Quy ước tsudev`/`Gói Flutter (tsudev_ui)` ⇒ PR #24 tiếp tục chờ `projects-40` đổi ruleset (không tự sửa ruleset); OIDC `issuer` vẫn `https://tsudev.com/oidc`, `scopes_supported` vẫn `tsudev.*` ⇒ TM7b mục 1, 3 tiếp tục chờ.
+- 01/12/2026 - UIF2 `sound-db` XONG: sound-db#75 đã gộp (`a66d556`), dùng `tsumind_ui` v0.12.0, hết `tsudev_ui`. qulythuchi#106 cũng đã gộp (`0aaef14`) ⇒ không app nào còn `tsudev_ui`; TM11 chỉ còn chờ LG4 `qulythuchi` gỡ `TsuSignInScreen`.
