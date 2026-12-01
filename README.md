@@ -63,7 +63,7 @@ final repo = EntitlementsRepository(
   store: store,
   fetchJws: TsuMindEntitlementsApi(
     client: client,
-    accessToken: () => auth.accessToken(),          // scope tsudev.entitlements (TMNC-EXCEPTION: tên scope do IdP quy định)
+    accessToken: () => auth.accessToken(),          // scope tsumind.entitlements (tsudev.* cũ vẫn nhận tới TM11 - TMNC-EXCEPTION)
     installationId: () => InstallationId.getOrCreate(store),
   ).fetch,
 );
@@ -171,8 +171,10 @@ TsuSignInScreen(
 
 ### Xác nhận đăng nhập máy khác bằng QR - vai xác nhận Đ2 (từ v0.5.0)
 
-App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsudev.xd` (TMNC-EXCEPTION: tên scope do IdP quy định) (xin IdP
-cấp - phiếu điều phối) và app xin scope đó lúc đăng nhập.
+App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsumind.xd` (xin IdP
+cấp - phiếu điều phối) và app xin scope đó lúc đăng nhập. Từ 01/12/2026 IdP công bố `tsumind.entitlements`/`tsumind.xd`
+song song tên cũ `tsudev.*` tới TM11 (TMNC-EXCEPTION: tên scope do IdP quy định), cùng quyền; client có một tên xin được
+tên kia. App mới xin tên `tsumind.*`; JSON 403 vẫn trả tên cũ trong `scope`, `WWW-Authenticate` liệt kê cả hai.
 
 Từ v0.12.0 `TsuXdLink.parse` nhận đúng hai tiền tố viết cứng `TsuXdLink.hosts` - tên miền cũ và `tsumind.com`
 (CROSS_DEVICE_LOGIN 4.0, giai đoạn chuyển D-15), không phụ thuộc `--dart-define`; subdomain, cổng khác, host lạ bị từ chối.
@@ -184,7 +186,7 @@ if (link == null) return showError('Mã QR này không phải của TsuMIND.');
 if (link.flow == TsuXdFlow.push) return openInSystemBrowser(link.uri); // Đ1: app là thiết bị mới
 Navigator.push(context, MaterialPageRoute(builder: (_) => TsuXdApproveScreen(
   link: link,
-  approver: TsuXdApprover(accessToken: auth.freshAccessToken), // scope tsudev.xd (TMNC-EXCEPTION: tên scope do IdP quy định)
+  approver: TsuXdApprover(accessToken: auth.freshAccessToken), // scope tsumind.xd
   unlock: () => appLock.authenticate(reason: 'Xác nhận đăng nhập máy khác'), // BẮT BUỘC (T8)
 )));
 ```

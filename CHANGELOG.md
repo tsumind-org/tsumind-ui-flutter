@@ -4,6 +4,11 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+### Đổi
+
+- Tài liệu + chú thích: scope OIDC khuyến nghị `tsumind.entitlements`/`tsumind.xd` (IdP công bố 01/12/2026, phiếu UIF1R);
+  tên cũ `tsudev.*` vẫn nhận tới TM11 (TMNC-EXCEPTION: tên scope do IdP quy định). Không đổi mã.
+
 ## [0.12.0] - 01/12/2026
 
 Đồng bộ bộ quy ước **v10.10.0** (phiếu `20261201-TM7XR`): chữ hợp đồng TsuDEV → TsuMIND, bộ quét QR hai tiền tố. Không
