@@ -116,6 +116,7 @@ gh api repos/$R --jq '.security_and_analysis'
 | Repo | Ngày | Phiên | Trước → sau (CS / Dependabot H+C / workflow đỏ / PR / issue) | PR | Còn lại + lý do |
 | --- | --- | --- | --- | --- | --- |
 | tsudev-org/tsudev | 27/11/2026 | CP4a | CodeQL `js/missing-rate-limiting` 19 → 0 (dismiss có kiểm chứng: `@tsudev/ratelimit` `createRateLimit`, `services/auth-service/src/index.ts:885`) | #426 | #139 log-injection, #107 BranchProtection; 6 PR; GitGuardian 41140300 (👤) |
+| tsumind-org/tsumind-ui-flutter | 01/12/2026 | tsudev-ui-flutter-4c | CS 5→5 (đều Scorecard tư thế, xem SEC3 mục 4) / Dependabot 0→0 / đỏ 0→0 / PR 0→0 / issue 0→0 | (PR này, chỉ tài liệu) | Cấu hình: secret scanning + push protection, Dependabot alerts + security updates đều BẬT (đã kiểm); BẬT thêm `delete_branch_on_merge`. Ruleset `main-bao-ve` + `Bao ve main - bat buoc PR` active, check bắt buộc khớp job CI. 👤: (1) sửa `repo_url`/`homepage_url` hồ sơ BP 16948 sang `tsumind-org/tsumind-ui-flutter` (công cụ `bp.cjs` mất profile Edge ở `C:\Users\devng`); (2) duyệt xoá 5 nhánh remote đã gộp (`chore/tm7-b11-tsumind-org` #14, `chore/tm7-doi-ten-tsumind` #15, `feat/lg3-nhac-dang-nhap` #12, `feat/pro-purchase-sheet` #9, `feat/syn1-bo-dong-bo-dam-may` #13) - agent bị chặn quyền xoá |
 
 ## 5. Bảng điều phối theo mức rủi ro (phiên điều phối giao việc)
 

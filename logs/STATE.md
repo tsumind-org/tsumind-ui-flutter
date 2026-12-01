@@ -17,6 +17,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - GH1+SEC3: 5 cảnh báo Scorecard tư thế còn mở có lý do (0 CodeQL, 0 Dependabot, 0 secret, CI xanh); bật `delete_branch_on_merge`. 👤 còn: sửa URL hồ sơ BP 16948 sang tsumind-org (gỡ #5 CII), duyệt xoá 5 nhánh remote đã gộp (mục 4 phiếu `logs/handover/20261127-GH1_*`).
+
 - 01/12/2026 - v0.11.0 LG4: `TsuAccountTile` (mục Tài khoản thụ động), ngừng dùng `TsuSignInReminder`/`SignInReminderPolicy`
   + `TsuSignInScreen`, `removeLegacyLocalKeys` xoá `tsu.signin_reminder.*`, test ca 17 + golden (PR #17, Release v0.11.0).
   Bước tiếp: phiếu `logs/handover/20261201-TM7XR_*` (đồng bộ bộ quy ước v10.10.0, chữ hợp đồng TsuMIND, tên job CI) -

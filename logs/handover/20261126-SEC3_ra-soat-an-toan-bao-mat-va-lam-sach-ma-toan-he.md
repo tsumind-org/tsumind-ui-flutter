@@ -111,6 +111,7 @@ gh api repos/$R --jq '.security_and_analysis'   # secret scanning + push protect
 
 | Repo | Ngày | Cảnh báo trước → sau | PR | Ghi chú |
 | --- | --- | --- | --- | --- |
+| tsumind-org/tsumind-ui-flutter | 01/12/2026 | 5 → 5 (0 CodeQL; 5 Scorecard tư thế: #1 BranchProtection, #2 Fuzzing, #3 Maintained, #4 CodeReview, #5 CIIBestPractices); không dismiss | (PR này, chỉ tài liệu) | Không có lỗi mã. Secret 0, Dependabot 0, CI/CodeQL/Scorecard xanh trên `main`. #5 MỚI do TM7: hồ sơ BP 16948 còn `repo_url` `github.com/tsudev-org/tsudev-ui-flutter` nên Scorecard tra theo URL mới không thấy (`projects.json?url=` trả `[]`) - việc 👤 sửa URL trên bestpractices.dev. #3 tự hết khi repo đủ 90 ngày (tạo 20/11/2026 ⇒ ~18/02/2027). #2: Scorecard không nhận fuzz Dart (đã có `test/entitlement_verifier_fuzz_test.dart`). #1/#4: quyết định 👤 mục 3.2 |
 
 ## 5. Prompt chuẩn cho phiên của từng repo
 
