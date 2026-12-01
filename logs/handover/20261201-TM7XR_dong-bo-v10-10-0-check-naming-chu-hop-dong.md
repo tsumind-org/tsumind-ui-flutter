@@ -26,4 +26,5 @@ Check bắt buộc: `Quy ước tsudev`, `Gói Flutter (tsudev_ui)`. Đổi chu�
   (`tsu_pro_themes.g.dart` hết cần miễn vì tệp sinh lại thành `tsumind-pro-themes`; README dùng `.`). Mục 1.2 xong - 47
   dòng chữ hợp đồng lib/test/README đổi sang TsuMIND, gỡ toàn bộ khối allowlist chữ hợp đồng. Bộ quét QR nhận đúng
   `TsuXdLink.hosts` (hai tiền tố, không theo `--dart-define`). Gỡ bước CI kiểm allowlist riêng.
-- Mục 1.3 (tên job CI): PR riêng, xem dòng kế tiếp khi mở.
+- Mục 1.3 (tên job CI): PR #24 (`Quy ước tsudev`→`Quy ước`, `Gói Flutter (tsudev_ui)`→`Gói Flutter`); phiếu
+  `tsumind-standards/logs/handover/20261201-TM7XR-CK_*` + đã nhắn phiên điều phối. Chờ đổi ruleset ⇒ merge #24 ⇒ ĐÓNG phiếu.
