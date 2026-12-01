@@ -33,8 +33,9 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
 
 - [ ] **Bật `tsumind.com`**: đổi `TsuMindEndpoints.domain` mặc định sang `nextDomain` khi CẢ HAI đạt:
       `curl -sI https://tsumind.com/oidc/.well-known/openid-configuration` trả `200` với `issuer` mới (TM4 + TM5 + TM6
-      của repo `tsumind`), VÀ bộ quy ước đổi tiền tố QR `CROSS_DEVICE_LOGIN.md` mục 3 T9. Đo 01/12/2026: `tsumind.com`
-      chưa phân giải (000). Cân nhắc bộ quét QR nhận cả hai tên miền trong giai đoạn chuyển - quyết định của bộ quy ước
+      của repo `tsumind`), VÀ bộ quy ước đổi tiền tố QR `CROSS_DEVICE_LOGIN.md` mục 3 T9. Đo 01/12/2026 09:20: `tsumind.com/oidc/.well-known/...`
+      đã 200 nhưng `issuer` vẫn `https://tsudev.com/oidc` (chờ TM5); bản nháp T9 ở `tsumind-standards` nhận CẢ HAI tiền tố
+      `https://tsudev.com/x/` + `https://tsumind.com/x/` (danh sách cố định mục 4.0) - chờ tag rồi đồng bộ, sửa bộ quét `tsu_xd_link.dart`. Cân nhắc bộ quét QR nhận cả hai tên miền trong giai đoạn chuyển - quyết định của bộ quy ước
       (T9 đòi so khớp tuyệt đối), không tự nới.
 - [ ] **Chữ hợp đồng**: khi bộ quy ước đổi "TsuDEV Pro"/"Đã ủng hộ TsuDEV"/câu QR/thân 14.4.3 sang TsuMIND ⇒ đồng bộ
       `.standards`, sửa `lib/` + test cùng PR, xoá dòng allowlist tương ứng. Đề xuất đã gửi `tsumind-standards`

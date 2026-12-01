@@ -48,3 +48,7 @@ hoặc tự đo `curl -sI https://<host>.tsumind.com`.
   - **Còn lại** (theo dõi ở Phase TM7b `docs/PLAN.md`): đổi `defaultValue` sang `nextDomain` khi `tsumind.com/oidc` trả
     200 với `issuer` mới VÀ bộ quy ước đổi tiền tố QR `CROSS_DEVICE_LOGIN.md` mục 3 T9 (bộ quét so khớp tuyệt đối một tên
     miền - không tự nới). Repo này không cần nhãn subdomain riêng.
+  - **Đo lại 09:20**: `tsumind.com` 200, `tsumind.com/oidc/.well-known/openid-configuration` 200 nhưng `issuer` =
+    `https://tsudev.com/oidc` (IdP chưa đổi, TM5) ⇒ chưa đổi `domain` mặc định (đổi sớm làm lệch `iss` khi kiểm JWS).
+    `id.tsumind.com` vẫn 000.
+
