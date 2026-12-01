@@ -24,12 +24,12 @@ class TsuBadgeStrings {
   static const vi = TsuBadgeStrings._(
     'Tài khoản Pro',
     'Ủng hộ',
-    'Đã ủng hộ TsuDEV',
+    'Đã ủng hộ TsuMIND',
   );
   static const en = TsuBadgeStrings._(
     'Pro account',
     'Supporter',
-    'Supported TsuDEV',
+    'Supported TsuMIND',
   );
 
   final String proLabel;

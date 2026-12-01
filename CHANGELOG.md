@@ -4,6 +4,31 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.12.0] - 01/12/2026
+
+Đồng bộ bộ quy ước **v10.10.0** (phiếu `20261201-TM7XR`): chữ hợp đồng TsuDEV → TsuMIND, bộ quét QR hai tiền tố. Không
+phá vỡ API; chữ hiển thị đổi (app nâng `ref` thấy chữ mới ở bản kế tiếp, PRODUCT_POLICY v3.1.0 không cần ân hạn).
+
+### Thêm
+
+- `TsuXdLink.hosts` - danh sách tiền tố QR ĐÓNG, viết cứng (`CROSS_DEVICE_LOGIN` v1.3.0 mục 3 T9 + 4.0): tên miền cũ và
+  `tsumind.com`; test từ chối subdomain (`id.`, `www.`), `<host>.evil.io`, `evil<host>`, cổng khác, http, host lạ.
+
+### Đổi
+
+- Chữ hợp đồng nguyên văn theo `PRODUCT_POLICY` v3.1.0 (3.7.3, 4.2, 7.5, 7.6), `CROSS_DEVICE_LOGIN` v1.3.0 (6.3, 7),
+  `AUTH_AND_ACCOUNT` v5.1.0: "TsuMIND Pro", "Đã ủng hộ TsuMIND"/"Supported TsuMIND", "Mã QR này không phải của TsuMIND.",
+  cảnh báo mã khớp, câu định vị, chủ đề Pro, thân lời nhắc (ngừng dùng). Golden ProRenewal cập nhật.
+- `TsuXdLink.parse` kiểm host theo `TsuXdLink.hosts`, không còn theo `TsuMindEndpoints.domain` (`--dart-define` không
+  nới/thu hẹp được bộ quét).
+- Tệp sinh chủ đề Pro theo `pro-themes.json` mới (`tsumind-pro-themes`).
+- Bộ quy ước v10.7.0 → v10.10.0; CI bỏ bước kiểm cú pháp `allowlist-legacy.txt` riêng (cổng `check-naming.sh` mới thoát
+  2 khi mẫu lỗi); gỡ các dòng allowlist chữ hợp đồng.
+
+### Ngừng dùng
+
+- `TsuXdLink.host` - dùng `TsuXdLink.hosts`; bỏ ở TM11.
+
 ## [0.11.0] - 01/12/2026
 
 Không nhắc đăng nhập tự động (phiếu `20261126-LG4`, `AUTH_AND_ACCOUNT` 2.1 + 14.4 của bộ quy ước **v10.7.0**). Không phá

@@ -71,9 +71,9 @@ class TsuProThemeStrings {
     defaultLabel: 'Mặc định',
     defaultHint: 'Màu của ứng dụng',
     previewNote:
-        'Chủ đề màu bổ sung là một quyền lợi của TsuDEV Pro - gói tự nguyện ủng hộ tác giả. '
+        'Chủ đề màu bổ sung là một quyền lợi của TsuMIND Pro - gói tự nguyện ủng hộ tác giả. '
         'Giao diện mặc định, Sáng/Tối và tương phản cao luôn miễn phí.',
-    learnMore: 'Tìm hiểu TsuDEV Pro',
+    learnMore: 'Tìm hiểu TsuMIND Pro',
     highContrastNote: 'Đang bật tương phản cao - chủ đề màu tạm không áp dụng.',
   );
 
@@ -82,9 +82,9 @@ class TsuProThemeStrings {
     defaultLabel: 'Default',
     defaultHint: 'The app’s own colours',
     previewNote:
-        'Extra colour themes are a TsuDEV Pro benefit - an optional plan to support the author. '
+        'Extra colour themes are a TsuMIND Pro benefit - an optional plan to support the author. '
         'The default look, Light/Dark and high contrast are always free.',
-    learnMore: 'Learn about TsuDEV Pro',
+    learnMore: 'Learn about TsuMIND Pro',
     highContrastNote: 'High contrast is on - colour themes are paused.',
   );
 

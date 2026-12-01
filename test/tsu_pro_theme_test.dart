@@ -169,7 +169,7 @@ void main() {
           'x',
           reason: 'không có Pro thì không chọn được chủ đề Pro',
         );
-        await tester.tap(find.text('Tìm hiểu TsuDEV Pro'));
+        await tester.tap(find.text('Tìm hiểu TsuMIND Pro'));
         expect(learn, 1);
         await tester.tap(find.text('Mặc định'));
         expect(picked, isNull);
@@ -187,7 +187,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Tìm hiểu TsuDEV Pro'), findsNothing);
+      expect(find.text('Tìm hiểu TsuMIND Pro'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('tsu-pro-theme-ho-phach')));
       expect(picked, 'ho-phach');
       final sem = tester.getSemantics(

@@ -24,9 +24,9 @@ class ProRenewalStrings {
   });
 
   static const reminderVi = ProRenewalStrings._(
-    title: 'Gia hạn TsuDEV Pro',
+    title: 'Gia hạn TsuMIND Pro',
     bodyTemplate:
-        'Gói TsuDEV Pro của bạn hết hạn sau {n} ngày (ngày {ngày}). Gia hạn để '
+        'Gói TsuMIND Pro của bạn hết hạn sau {n} ngày (ngày {ngày}). Gia hạn để '
         'giữ huy hiệu và giao diện Pro. Nếu không gia hạn, tài khoản sẽ trở về '
         'bản miễn phí; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.',
     primary: 'Gia hạn',
@@ -35,9 +35,9 @@ class ProRenewalStrings {
   );
 
   static const reminderEn = ProRenewalStrings._(
-    title: 'Renew TsuDEV Pro',
+    title: 'Renew TsuMIND Pro',
     bodyTemplate:
-        'Your TsuDEV Pro expires in {n} days (on {date}). Renew to keep the Pro '
+        'Your TsuMIND Pro expires in {n} days (on {date}). Renew to keep the Pro '
         "badge and Pro themes. If you don't renew, your account returns to the "
         'free version; all features and data on your devices stay intact.',
     primary: 'Renew',
@@ -46,7 +46,7 @@ class ProRenewalStrings {
   );
 
   static const expiredVi = ProRenewalStrings._(
-    title: 'TsuDEV Pro đã hết hạn',
+    title: 'TsuMIND Pro đã hết hạn',
     bodyTemplate:
         'Tài khoản đã trở về bản miễn phí: huy hiệu và giao diện Pro đã tắt. Mọi '
         'tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.',
@@ -55,7 +55,7 @@ class ProRenewalStrings {
   );
 
   static const expiredEn = ProRenewalStrings._(
-    title: 'TsuDEV Pro has expired',
+    title: 'TsuMIND Pro has expired',
     bodyTemplate:
         'Your account is back on the free version: the Pro badge and Pro themes '
         'are off. All features and data on your devices stay intact.',

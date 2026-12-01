@@ -38,17 +38,17 @@ void main() {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(host(const TsuBadge(kind: TsuBadgeKind.both)));
     expect(find.bySemanticsLabel('Tài khoản Pro'), findsOneWidget);
-    expect(find.bySemanticsLabel('Đã ủng hộ TsuDEV'), findsOneWidget);
+    expect(find.bySemanticsLabel('Đã ủng hộ TsuMIND'), findsOneWidget);
     expect(
       tester.getCenter(find.bySemanticsLabel('Tài khoản Pro')).dx,
-      lessThan(tester.getCenter(find.bySemanticsLabel('Đã ủng hộ TsuDEV')).dx),
+      lessThan(tester.getCenter(find.bySemanticsLabel('Đã ủng hộ TsuMIND')).dx),
     );
 
     await tester.pumpWidget(
       host(const TsuBadge(kind: TsuBadgeKind.both), locale: const Locale('en')),
     );
     expect(find.bySemanticsLabel('Pro account'), findsOneWidget);
-    expect(find.bySemanticsLabel('Supported TsuDEV'), findsOneWidget);
+    expect(find.bySemanticsLabel('Supported TsuMIND'), findsOneWidget);
     handle.dispose();
   });
 

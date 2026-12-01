@@ -22,4 +22,8 @@ Check bắt buộc: `Quy ước tsudev`, `Gói Flutter (tsudev_ui)`. Đổi chu�
 
 ## 3. Kết quả (phiên repo điền)
 
--
+- 01/12/2026 (v0.12.0): mục 1.1 xong - `check-naming.sh` mới OK, 2 cảnh báo ngoặc nghĩa đen (không phải nhóm) đã viết lại
+  (`tsu_pro_themes.g.dart` hết cần miễn vì tệp sinh lại thành `tsumind-pro-themes`; README dùng `.`). Mục 1.2 xong - 47
+  dòng chữ hợp đồng lib/test/README đổi sang TsuMIND, gỡ toàn bộ khối allowlist chữ hợp đồng. Bộ quét QR nhận đúng
+  `TsuXdLink.hosts` (hai tiền tố, không theo `--dart-define`). Gỡ bước CI kiểm allowlist riêng.
+- Mục 1.3 (tên job CI): PR riêng, xem dòng kế tiếp khi mở.

@@ -123,7 +123,7 @@ void main() {
         );
         expect(
           ProPurchaseStrings.vi.termsFor('490.000 ₫'),
-          startsWith('TsuDEV Pro 490.000 ₫ cho 1 năm, KHÔNG tự gia hạn.'),
+          startsWith('TsuMIND Pro 490.000 ₫ cho 1 năm, KHÔNG tự gia hạn.'),
         );
         await tester.tap(find.byKey(const ValueKey('tsu-pro-payment-policy')));
         await tester.tap(find.byKey(const ValueKey('tsu-pro-terms-link')));

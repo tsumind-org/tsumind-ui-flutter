@@ -267,12 +267,14 @@ void main() {
       expect(
         ProRenewalStrings.reminderVi.body(days: 3, date: '27/11/2026'),
         startsWith(
-          'Gói TsuDEV Pro của bạn hết hạn sau 3 ngày (ngày 27/11/2026). ',
+          'Gói TsuMIND Pro của bạn hết hạn sau 3 ngày (ngày 27/11/2026). ',
         ),
       );
       expect(
         ProRenewalStrings.reminderEn.body(days: 3, date: 'November 27, 2026'),
-        startsWith('Your TsuDEV Pro expires in 3 days (on November 27, 2026).'),
+        startsWith(
+          'Your TsuMIND Pro expires in 3 days (on November 27, 2026).',
+        ),
       );
       expect(
         ProRenewalStrings.expiredVi.body(),
@@ -357,7 +359,7 @@ void main() {
         );
         await tester.tap(find.text('mở'));
         await tester.pumpAndSettle();
-        expect(find.text('Gia hạn TsuDEV Pro'), findsOneWidget);
+        expect(find.text('Gia hạn TsuMIND Pro'), findsOneWidget);
         expect(
           find.textContaining('hết hạn sau 7 ngày (ngày 26/11/2026)'),
           findsOneWidget,
@@ -401,7 +403,7 @@ void main() {
         );
         await tester.tap(find.text('open'));
         await tester.pumpAndSettle();
-        expect(find.text('TsuDEV Pro has expired'), findsOneWidget);
+        expect(find.text('TsuMIND Pro has expired'), findsOneWidget);
         expect(
           find.textContaining(
             'All features and data on your devices stay intact.',
