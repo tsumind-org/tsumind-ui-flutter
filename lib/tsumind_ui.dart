@@ -1,6 +1,7 @@
 /// Thành phần dùng chung của hệ TsuMIND cho Flutter (PRODUCT_POLICY mục 3.7.3, 4, 7.4-7.7; AUTH_AND_ACCOUNT 14.4).
 library;
 
+export 'src/account/tsu_account_tile.dart';
 export 'src/badge/tsu_badge.dart';
 export 'src/endpoints/tsu_mind_endpoints.dart';
 export 'src/entitlements/dpop.dart';

@@ -1,4 +1,4 @@
-/// Kho khoá-giá trị cục bộ mà gói này cần (mã cài đặt, JWS đệm, mốc nhắc gia hạn/nhắc đăng nhập).
+/// Kho khoá-giá trị cục bộ mà gói này cần (mã cài đặt, JWS đệm, mốc nhắc gia hạn).
 ///
 /// App tự nối vào kho cài đặt của mình (ví dụ `shared_preferences`) - gói không
 /// kéo plugin nền tảng nào để repo sản phẩm giữ toàn quyền chọn chỗ lưu.
@@ -31,6 +31,16 @@ class InMemoryKeyValueStore implements TsuKeyValueStore {
 /// Khoá của thông báo "nhiều thiết bị chưa có Pro" (PRODUCT_POLICY 7.3) - bỏ từ bộ quy ước v7.0.0.
 const legacyProNoticeKey = 'tsu.pro_notice.last_shown';
 
-/// Xoá dữ liệu cục bộ của các tính năng đã bỏ (gọi một lần ở lần chạy đầu của bản mới, PRODUCT_POLICY 7.3).
-Future<void> removeLegacyLocalKeys(TsuKeyValueStore store) =>
-    store.delete(legacyProNoticeKey);
+/// Khoá nhịp của lời nhắc đăng nhập LG3 - bỏ từ bộ quy ước v8.0.0 (AUTH_AND_ACCOUNT 14.4.2 điểm 6).
+const legacySignInReminderKeys = [
+  'tsu.signin_reminder.next_at',
+  'tsu.signin_reminder.dismiss_count',
+];
+
+/// Xoá dữ liệu cục bộ của các tính năng đã bỏ - gọi ở lần chạy đầu của bản mới (gọi lại vô hại):
+/// `tsu.pro_notice.last_shown` (PRODUCT_POLICY 7.3) và `tsu.signin_reminder.*` (AUTH_AND_ACCOUNT 14.4.2 điểm 6).
+Future<void> removeLegacyLocalKeys(TsuKeyValueStore store) async {
+  for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
+    await store.delete(k);
+  }
+}

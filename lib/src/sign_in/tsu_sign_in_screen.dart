@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use_from_same_package
 import 'package:flutter/material.dart';
 
 /// Màn đăng nhập/đăng ký/Ủng hộ thống nhất của hệ TsuMIND - tsumind-standards `AUTH_AND_ACCOUNT.md` mục 13.2 (v3.3.0,
@@ -7,6 +8,9 @@ import 'package:flutter/material.dart';
 /// cập; SSO tổ chức khi IdP có tổ chức) - màn này không gõ cứng nhà cung cấp, không hiện nút chết. Mọi lối vào chạy
 /// QUA ô đồng ý: chưa tích ⇒ bảng dưới "Đồng ý và tiếp tục" chạy tiếp đúng lối vào đã bấm. Chế độ khách (hạng C,
 /// mục 14) không bắt tích ô.
+@Deprecated(
+  'AUTH_AND_ACCOUNT 2.1: app không dựng màn chọn lối vào - dùng TsuAccountTile (đăng nhập trên trình duyệt); gỡ ở bản MAJOR kế tiếp',
+)
 class TsuSignInOption {
   const TsuSignInOption({
     required this.id,
@@ -22,6 +26,9 @@ class TsuSignInOption {
   final VoidCallback onPressed;
 }
 
+@Deprecated(
+  'AUTH_AND_ACCOUNT 2.1: app không dựng màn chọn lối vào - dùng TsuAccountTile (đăng nhập trên trình duyệt); gỡ ở bản MAJOR kế tiếp',
+)
 class TsuSignInStrings {
   const TsuSignInStrings._({
     required this.lastUsed,
@@ -92,6 +99,9 @@ class TsuSignInStrings {
   }
 }
 
+@Deprecated(
+  'AUTH_AND_ACCOUNT 2.1: app không dựng màn chọn lối vào - dùng TsuAccountTile (đăng nhập trên trình duyệt); gỡ ở bản MAJOR kế tiếp',
+)
 class TsuSignInScreen extends StatefulWidget {
   const TsuSignInScreen({
     super.key,
