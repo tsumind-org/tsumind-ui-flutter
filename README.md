@@ -16,7 +16,7 @@ app-la-ban, lotus-share) dùng đúng một bản:
 | `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuMIND Pro"); khung ảnh đại diện chuyển sắc |
 | `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsuMindEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
 | `DpopSigner`, `DpopKey`, `SoftwareDpopKey` | PRODUCT_POLICY 7.4, RFC 9449/7638 | Bằng chứng DPoP bằng khoá P-256 riêng mỗi cài đặt; thumbprint `cnf.jkt` |
-| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); hôm nay `tsudev.com`, chuyển `tsumind.com` khi tên miền mới phục vụ (TMNC-EXCEPTION) |
+| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); mặc định `tsumind.com` (issuer theo host, TM5); tên miền cũ vẫn phục vụ issuer cũ tới TM11, quay về bằng `--dart-define=TSUMIND_DOMAIN` (TMNC-EXCEPTION) |
 | `InstallationId` | AUTH_AND_ACCOUNT 14.3 | Mã cài đặt ngẫu nhiên 128 bit, base64url 22 ký tự, header `X-Tsu-Installation` |
 
 Giấy phép: **AGPL-3.0-only** (như bộ hệ TsuMIND). Bộ quy ước: `.standards-version`.

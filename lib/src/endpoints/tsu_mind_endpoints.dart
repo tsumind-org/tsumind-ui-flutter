@@ -1,22 +1,22 @@
 /// Một chỗ cấu hình tên miền của hệ TsuMIND (phiếu TM7 mục B9, `TSUMIND_MIGRATION.md` P4-T01).
 ///
 /// Mọi URL máy chủ trong gói (OIDC issuer, API quyền lợi, đăng nhập chéo thiết bị, trang chính sách) dựng từ
-/// [domain]. Chuyển sang tên miền mới chỉ đổi giá trị mặc định ở đây, khi `https://tsumind.com` trả `200`
-/// (phiên `tsumind` làm TM4 + TM6), đồng thời bộ quy ước đổi tiền tố QR `CROSS_DEVICE_LOGIN.md` mục 3 T9.
+/// [domain]. Mặc định [nextDomain] từ khi IdP bật issuer theo host (TM5, phiếu `UIF1` mục 4.2 "issuer theo host: BẬT"):
+/// discovery `https://tsumind.com/oidc` trả issuer mới, tên miền cũ vẫn trả issuer cũ với cùng JWKS tới TM11.
 ///
-/// App có thể thử trước bằng `--dart-define=TSUMIND_DOMAIN=tsumind.com` (hằng lúc biên dịch, không đổi được lúc
-/// chạy - bộ quét QR vẫn so khớp tuyệt đối một tên miền duy nhất).
+/// App cần quay về tên miền cũ (ví dụ đang đo sự cố) dùng `--dart-define=TSUMIND_DOMAIN=<tên miền cũ>` (hằng lúc biên
+/// dịch). Bộ quét QR không phụ thuộc giá trị này: [TsuXdLink.hosts] nhận cả hai tiền tố.
 abstract final class TsuMindEndpoints {
-  /// Tên miền đang phục vụ hôm nay. TMNC-EXCEPTION: tên miền cũ giữ tới khi tsumind.com phục vụ (TM4/TM6).
+  /// Tên miền cũ, còn phục vụ issuer cũ tới TM11. TMNC-EXCEPTION.
   static const legacyDomain = 'tsudev.com'; // TMNC-EXCEPTION
 
-  /// Tên miền đích sau TM4/TM6 (`NAMING_CONVENTION.md` mục 3.4).
+  /// Tên miền chính (`NAMING_CONVENTION.md` mục 3.4).
   static const nextDomain = 'tsumind.com';
 
   /// Tên miền gói dùng để dựng mọi URL máy chủ.
   static const domain = String.fromEnvironment(
     'TSUMIND_DOMAIN',
-    defaultValue: legacyDomain,
+    defaultValue: nextDomain,
   );
 
   /// Gốc `https://<domain>`.
