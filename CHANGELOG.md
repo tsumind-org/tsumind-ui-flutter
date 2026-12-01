@@ -4,6 +4,15 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+### PHÁ VỠ (TM11 - bản MAJOR; chỉ phát hành khi mọi app Flutter đã gỡ các API dưới)
+
+- Bỏ gói tương thích `compat/tsudev_ui` (TMNC-EXCEPTION: tên gói cũ). App import `package:tsumind_ui/tsumind_ui.dart`.
+- Bỏ `typedef TsudevEntitlementsApi` (dùng `TsuMindEntitlementsApi`), getter `TsuXdStrings.notTsudev` (dùng `notTsuMind`),
+  `TsuXdLink.host` (dùng `TsuXdLink.hosts`). TMNC-EXCEPTION: tên API cũ nêu để app đổi.
+- Bỏ `TsuSignInScreen`, `TsuSignInOption`, `TsuSignInStrings` (AUTH_AND_ACCOUNT 2.1: màn chọn lối vào chỉ cổng vẽ) và
+  `TsuSignInReminder`, `SignInReminderPolicy`, `SignInReminderConditions`, `SignInReminderResult`, `SignInReminderStrings`
+  (AUTH_AND_ACCOUNT 14.4 v4.0.0, LG4). Dùng `TsuAccountTile`. `removeLegacyLocalKeys` GIỮ để xoá khoá cục bộ cũ.
+
 ## [0.14.0] - 04/12/2026
 
 ### Thêm

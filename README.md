@@ -12,7 +12,6 @@ app-la-ban, lotus-share) dùng đúng một bản:
 | `ProRenewal*`, `maybeShowProRenewal` | PRODUCT_POLICY 7.6 | Nhắc gia hạn 7 ngày cuối (mỗi lần mở app) + báo hết kỳ một lần mỗi `pro_until`: chữ nguyên văn vi/en |
 | `ProPurchaseSheet`, `showProPurchaseSheet`, `ProBenefit` | PRODUCT_POLICY 3.7.3, 7.5 | Màn mua Pro: câu định vị nguyên văn → quyền lợi đang chạy thật (Q1-Q2) → điều khoản 7.5 + liên kết Chính sách thanh toán / Điều khoản → ô xác nhận KHÔNG chọn sẵn; nút mua vô hiệu tới khi đánh dấu; vi/en |
 | `TsuAccountTile`, `TsuAccountStrings` | AUTH_AND_ACCOUNT 2.1, 14.4 (bộ quy ước v10.7.0) | Mục Tài khoản THỤ ĐỘNG trong Cài đặt: "Chưa đăng nhập" / "Phiên đã hết hạn - Đăng nhập lại" + đúng hai loại nút **Đăng nhập trên trình duyệt** và **Mở trang tài khoản** + "Vì sao nên đăng nhập?" + tên miền nhận diện; đã đăng nhập: tên, email, trạng thái `restricted`/`suspended` do máy chủ trả (nhãn + icon + lý do + Khiếu nại), Đăng xuất, Xoá tài khoản. Không tự hiện, không nút tô màu/chấm đỏ, không ô nhập, không gói mạng; vi/en |
-| `TsuSignInReminder`, `SignInReminderPolicy` - **ngừng dùng** (v0.11.0) | AUTH_AND_ACCOUNT 14.4 v4.0.0 (LG4) | Modal nhắc đăng nhập tự hiện của LG3 - bị cấm từ bộ quy ước v8.0.0. App gỡ lời gọi, dùng `TsuAccountTile`, gọi `removeLegacyLocalKeys`. Gỡ ở bản MAJOR kế tiếp |
 | `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuMIND Pro"); khung ảnh đại diện chuyển sắc |
 | `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsuMindEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
 | `TsuLicenseVerifier`, `TsuLicense` | PRODUCT_POLICY 7.4, ADR-0002 | Kiểm giấy phép ngoại tuyến `.tsulic` (Ed25519, không mạng): khoá công khai do app ghim, `product`, `revoked_lic`; quyền Pro theo `isProActive(now)` |
@@ -36,15 +35,7 @@ dependencies:
 ```
 
 **Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
-`TsudevEntitlementsApi` → `TsuMindEntitlementsApi`. App chưa kịp đổi import ghim gói tương thích (chỉ re-export, bỏ ở TM11):
-
-```yaml
-  tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
-    git:
-      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.14.0
-      path: compat/tsudev_ui
-```
+`TsudevEntitlementsApi` → `TsuMindEntitlementsApi`. Gói tương thích `compat/tsudev_ui` đã bỏ ở TM11 - app phải đổi import trước khi nâng.
 
 ## Dùng
 
@@ -179,30 +170,6 @@ TsuAccountTile(
 - Chức năng cần tài khoản (mua Pro, Ủng hộ, hồ sơ, báo cáo gắn tài khoản) gọi thẳng `startOidcInSystemBrowser` khi người
   dùng bấm chức năng đó (14.4.2 điểm 2); app không dựng màn/hộp chọn lối vào (mục 2.1).
 
-### Màn đăng nhập thống nhất + quét QR (từ v0.4.0) - **ngừng dùng** từ v0.11.0
-
-> AUTH_AND_ACCOUNT 2.1 (bộ quy ước v9.0.0+): màn chọn lối vào chỉ cổng vẽ; app `MUST NOT` dùng `TsuSignInScreen`. Phần
-> dưới giữ cho app chưa gỡ.
-
-```dart
-TsuSignInScreen(
-  logo: Image.asset('assets/brand/logo.png'),
-  title: 'Chào mừng tới Quly Thu Chi',
-  tagline: 'Dữ liệu được mã hoá ngay trên thiết bị.',
-  primary: [googleOption, githubOption, tsumindEmailOption], // chỉ lối vào IdP đang bật
-  more: [passkeyOption],
-  lastUsedId: prefs.lastSignIn,
-  onScanToSignIn: () async {
-    final link = TsuXdLink.parse(await scanQr()); // null ⇒ "Mã QR này không phải của TsuMIND."
-    if (link != null) await openInSystemBrowser(link.uri); // rồi bắt đầu đăng nhập OIDC như thường
-  },
-  guestLabel: 'Dùng ngay, không cần tài khoản',
-  onGuest: startGuest,
-  onOpenTerms: () => launch(TsuMindEndpoints.terms),
-  onOpenPrivacy: () => launch('${TsuMindEndpoints.origin}/privacy'),
-);
-```
-
 ### Xác nhận đăng nhập máy khác bằng QR - vai xác nhận Đ2 (từ v0.5.0)
 
 App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsumind.xd` (xin IdP
@@ -212,7 +179,6 @@ tên kia. App mới xin tên `tsumind.*`; JSON 403 vẫn trả tên cũ trong `s
 
 Từ v0.12.0 `TsuXdLink.parse` nhận đúng hai tiền tố viết cứng `TsuXdLink.hosts` - tên miền cũ và `tsumind.com`
 (CROSS_DEVICE_LOGIN 4.0, giai đoạn chuyển D-15), không phụ thuộc `--dart-define`; subdomain, cổng khác, host lạ bị từ chối.
-`TsuXdLink.host` ngừng dùng.
 
 ```dart
 final link = TsuXdLink.parse(await scanQr());
@@ -271,8 +237,7 @@ Practices: [`docs/best-practices.json`](docs/best-practices.json).
   English.
 - **Account tile** (`TsuAccountTile`): the passive Settings › Account entry - neutral "Not signed in" status, a "Sign in
   with browser" button and "Open account page", "Why sign in?", server-provided `restricted`/`suspended` status. It never
-  shows itself. The old sign-in reminder (`TsuSignInReminder`, `SignInReminderPolicy`) and `TsuSignInScreen` are
-  deprecated since 0.11.0 and will be removed in the next major version.
+  shows itself. The old sign-in reminder and `TsuSignInScreen` (deprecated since 0.11.0) were removed in TM11.
 - **Pro purchase sheet** (`ProPurchaseSheet`, `showProPurchaseSheet`): TsuMIND apps are free and projects labelled OPEN
   publish their source code; Pro is an optional plan to support the author. The sheet shows the positioning sentence, the benefits that actually work in
   the app, the 1-year non-renewing terms and an unticked confirmation box that enables the buy button.

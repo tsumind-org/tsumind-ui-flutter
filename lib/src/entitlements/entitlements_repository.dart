@@ -316,7 +316,3 @@ class TsuMindEntitlementsApi {
     }
   }
 }
-
-/// Tên cũ trước TM7. TMNC-EXCEPTION: giữ cho app chưa đổi tới bản MAJOR kế tiếp.
-@Deprecated('Dùng TsuMindEntitlementsApi')
-typedef TsudevEntitlementsApi = TsuMindEntitlementsApi; // TMNC-EXCEPTION

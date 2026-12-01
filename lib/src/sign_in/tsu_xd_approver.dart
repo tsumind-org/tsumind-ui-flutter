@@ -226,9 +226,6 @@ class TsuXdStrings {
   final String countryMismatch;
   final String notTsuMind;
 
-  /// Tên cũ trước TM7. TMNC-EXCEPTION: giữ tới bản MAJOR kế tiếp.
-  @Deprecated('Dùng notTsuMind')
-  String get notTsudev => notTsuMind; // TMNC-EXCEPTION
   final String scopeMissing;
   final String unlockFailed;
   final String network;

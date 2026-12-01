@@ -64,12 +64,6 @@ jobs:
           flutter analyze --fatal-infos
       - name: Test (gồm widget khổ hẹp/rộng + golden Sáng/Tối) + độ phủ
         run: flutter test --coverage
-      - name: Gói tương thích compat/tsudev_ui (re-export tsumind_ui)
-        working-directory: compat/tsudev_ui
-        run: |
-          set -euo pipefail
-          flutter pub get
-          flutter analyze --fatal-infos
       - name: Lưu ảnh lệch golden khi đỏ
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

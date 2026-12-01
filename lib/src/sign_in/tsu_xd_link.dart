@@ -27,11 +27,6 @@ class TsuXdLink {
     TsuMindEndpoints.nextDomain,
   };
 
-  /// Tên miền phát QR hiện hành (chỉ để hiển thị/tạo liên kết). Kiểm QR dùng [hosts].
-  @Deprecated(
-    'Dùng TsuXdLink.hosts (CROSS_DEVICE_LOGIN 4.0: bộ quét nhận hai tiền tố); bỏ ở TM11.',
-  )
-  static const host = TsuMindEndpoints.domain;
   static final _id = RegExp(r'^[A-Za-z0-9_-]{22}$');
   static final _secret = RegExp(r'^[A-Za-z0-9_-]{43}$');
 
