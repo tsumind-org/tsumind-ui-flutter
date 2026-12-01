@@ -39,6 +39,8 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       bộ quy ước v10.10.0). Còn chờ: `issuer` mới (TM5) rồi đổi `TsuMindEndpoints.domain` mặc định. Phiếu sang repo `tsumind`: `~/projects/tsudev/logs/handover/20261201-UIF1_*` (01/12/2026: chốt issuer, issuer theo host trong chuyển tiếp).
       UIF1 trả lời 01/12/2026 (phiên `tsudev-53`): issuer đích chốt `https://tsumind.com/oidc` (`TsuMindEndpoints` không sửa);
       issuer theo host CHƯA bật (chờ TM5: DNS `id.tsumind.com`, cookie phiên) ⇒ GIỮ `domain = tsudev.com` tới khi phiếu UIF1 ghi "issuer theo host: BẬT".
+      Phiếu bổ sung `20261201-UIF1B` (01/12/2026, ở repo `tsumind`, đã nhắn `tsudev-53`): 3 điều nghiệm thu đo được + xin mốc TM5
+      (TM5 nằm trong phiếu `20261130-TM56`, còn việc 👤 OAuth callback).
 - [x] **Chữ hợp đồng** (v0.12.0, bộ quy ước v10.10.0, phiếu TM7XR): khi bộ quy ước đổi "TsuDEV Pro"/"Đã ủng hộ TsuDEV"/câu QR/thân 14.4.3 sang TsuMIND ⇒ đồng bộ
       `.standards`, sửa `lib/` + test cùng PR, xoá dòng allowlist tương ứng. Đề xuất đã gửi `tsumind-standards`
       (`logs/handover/20261201-TM7X_*`).
@@ -57,4 +59,4 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       UIF2 `qulythuchi` xong 01/12/2026 (phiên `qulythuchi-fb`): ghim `tsumind_ui` v0.12.0, hết `tsudev_ui`/compat - PR qulythuchi#106
       (đã gộp). UIF2 `sound-db` xong 01/12/2026 (phiên `sound-db-77`): `tsumind_ui` v0.12.0, đã bỏ `TsuSignInScreen`
       (dùng `TsuAccountTile`), không dùng API `@Deprecated` - PR sound-db#75 ĐÃ GỘP (`a66d556`). qulythuchi#106 ĐÃ GỘP (`0aaef14`). Còn chặn TM11: LG4 qulythuchi (gỡ `TsuSignInScreen`/`TsuSignInOption`). **Điều kiện thêm trước khi xoá `TsuSignInScreen`/`TsuSignInOption` ở TM11**: màn chào
-      `qulythuchi` còn dùng hai lớp này (gỡ theo LG4 của qulythuchi) ⇒ báo trước phiên `qulythuchi` để LG4 xong trước bản MAJOR. ĐÃ báo 01/12/2026: phiếu `20261201-UIF3` ở qulythuchi (chưa commit) + nhắn `qulythuchi-fb`.
+      `qulythuchi` còn dùng hai lớp này (gỡ theo LG4 của qulythuchi) ⇒ báo trước phiên `qulythuchi` để LG4 xong trước bản MAJOR. ĐÃ báo 01/12/2026: phiếu `20261201-UIF3` ở qulythuchi (chưa commit) + nhắn `qulythuchi-fb`. Bổ sung nghiệm thu `git grep` + mục phản hồi (mốc LG4).

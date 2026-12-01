@@ -17,6 +17,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - TM7b: gửi phiếu chờ tín hiệu. Repo `tsumind`: `20261201-UIF1B` (issuer theo host, 3 điều nghiệm thu). Repo `qulythuchi`:
+  `20261201-UIF3` (LG4 gỡ `TsuSignInScreen` trước TM11). Đã nhắn `tsudev-53`, `qulythuchi-fb`. Hai phiếu đặt ở repo đích, chưa commit.
+  Tín hiệu về: làm mục tương ứng của TM7b.
+
 - 01/12/2026 - TM7b mục scope xong: IdP đã deploy `tsumind.entitlements`/`tsumind.xd` (phiên `tsudev-53` báo, đo xác nhận) ⇒
   tài liệu/chú thích khuyến nghị tên mới, `tsudev.*` còn nhận tới TM11. TM7b còn chờ: (1) issuer theo host BẬT (TM5,
   issuer đo vẫn `https://tsudev.com/oidc`) rồi đổi `TsuMindEndpoints.domain`; (2) TM11 - qulythuchi `onboarding.dart` còn
