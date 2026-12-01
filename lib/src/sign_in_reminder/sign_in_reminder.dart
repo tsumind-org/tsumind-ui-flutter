@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use_from_same_package
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -6,6 +7,9 @@ import '../endpoints/tsu_mind_endpoints.dart';
 import '../sign_in/tsu_sign_in_screen.dart' show TsuSignInOption;
 import '../storage/key_value_store.dart';
 
+/// NGỪNG DÙNG (phiếu `20261126-LG4`, AUTH_AND_ACCOUNT 14.4 v4.0.0 cấm mọi lời nhắc đăng nhập tự hiện): app dùng
+/// `TsuAccountTile` trong Cài đặt và gọi `removeLegacyLocalKeys`. Gỡ ở bản MAJOR kế tiếp.
+///
 /// Nhắc đăng nhập khi có internet - tsumind-standards v7.1.0 `AUTH_AND_ACCOUNT.md` mục 14.4 (phiếu `20261126-LG3`).
 ///
 /// Nhắc, KHÔNG ép: modal luôn đóng được, không chặn chức năng lõi. Gói không kéo plugin mạng: app tự đọc tín hiệu
@@ -13,6 +17,9 @@ import '../storage/key_value_store.dart';
 /// [SignInReminderConditions]; `MUST NOT` gửi gói thăm dò để biết có mạng.
 
 /// Các điều kiện R1-R6 (mục 14.4.1) tại thời điểm app định hiện nhắc.
+@Deprecated(
+  'LG4 (AUTH_AND_ACCOUNT 14.4 v4.0.0): bỏ nhắc đăng nhập tự hiện - dùng TsuAccountTile; gỡ ở bản MAJOR kế tiếp',
+)
 @immutable
 class SignInReminderConditions {
   const SignInReminderConditions({
@@ -48,6 +55,9 @@ class SignInReminderConditions {
 }
 
 /// Kết quả người dùng chọn trên modal.
+@Deprecated(
+  'LG4 (AUTH_AND_ACCOUNT 14.4 v4.0.0): bỏ nhắc đăng nhập tự hiện - dùng TsuAccountTile; gỡ ở bản MAJOR kế tiếp',
+)
 enum SignInReminderResult {
   /// Bấm một lối vào - luồng đăng nhập (trình duyệt hệ thống + PKCE) đã được gọi.
   signInStarted,
@@ -62,6 +72,9 @@ enum SignInReminderResult {
 /// Nhịp nhắc (mục 14.4.2) - lưu CỤC BỘ, không gửi đi đâu.
 ///
 /// Mỗi phiên chạy app tạo MỘT đối tượng (giới hạn "một lần mỗi phiên" nằm trong bộ nhớ).
+@Deprecated(
+  'LG4 (AUTH_AND_ACCOUNT 14.4 v4.0.0): bỏ nhắc đăng nhập tự hiện - dùng TsuAccountTile; gỡ ở bản MAJOR kế tiếp',
+)
 class SignInReminderPolicy {
   SignInReminderPolicy({required this.store, DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
@@ -165,7 +178,11 @@ class SignInReminderPolicy {
   }
 }
 
-/// Nội dung NGUYÊN VĂN mục 14.4.3 - KHÔNG sửa chữ ở đây; đổi ở bộ quy ước trước rồi đồng bộ lại.
+/// Nội dung nguyên văn mục 14.4.3 của bộ quy ước v7.1.0 (LG3) - mục đó đã viết lại ở v8.0.0 (LG4); giữ chữ cũ cho
+/// app chưa gỡ, không sửa.
+@Deprecated(
+  'LG4 (AUTH_AND_ACCOUNT 14.4 v4.0.0): bỏ nhắc đăng nhập tự hiện - dùng TsuAccountTile; gỡ ở bản MAJOR kế tiếp',
+)
 class SignInReminderStrings {
   const SignInReminderStrings._({
     required this.title,
@@ -232,6 +249,9 @@ class SignInReminderStrings {
 
 /// Modal nổi nhắc đăng nhập (mục 14.4.3). Không có ô nhập mật khẩu: mỗi lối vào gọi `onPressed` của app, nơi app
 /// mở luồng mục 4 (trình duyệt hệ thống + PKCE).
+@Deprecated(
+  'LG4 (AUTH_AND_ACCOUNT 14.4 v4.0.0): bỏ nhắc đăng nhập tự hiện - dùng TsuAccountTile; gỡ ở bản MAJOR kế tiếp',
+)
 class TsuSignInReminder extends StatelessWidget {
   const TsuSignInReminder({
     super.key,

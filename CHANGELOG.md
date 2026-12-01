@@ -4,6 +4,34 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.11.0] - 01/12/2026
+
+Không nhắc đăng nhập tự động (phiếu `20261126-LG4`, `AUTH_AND_ACCOUNT` 2.1 + 14.4 của bộ quy ước **v10.7.0**). Không phá
+vỡ: API cũ còn, chỉ đánh dấu ngừng dùng.
+
+### Thêm
+
+- `TsuAccountTile` + `TsuAccountStrings`, `TsuAccountState`, `TsuAccountStatus`: mục Tài khoản thụ động trong Cài đặt -
+  "Chưa đăng nhập" / "Phiên đã hết hạn - Đăng nhập lại", đúng hai loại nút **Đăng nhập trên trình duyệt** và **Mở trang
+  tài khoản** (mục 2.1), "Vì sao nên đăng nhập?" (`/privacy#dang-nhap`), tên miền nhận diện; đã đăng nhập: tên, email,
+  `restricted`/`suspended` do máy chủ trả (nhãn + icon + lý do + Khiếu nại), Đăng xuất, Xoá tài khoản. Không tự hiện,
+  không nút tô màu/tự lấy tiêu điểm, không ô nhập, không gói mạng.
+- `legacySignInReminderKeys`; test ca 17 (AUTH 16): 5 phiên, đồng hồ qua 30 ngày ⇒ 0 bề mặt N1-N4, 0 kết nối HTTP trước
+  khi bấm; golden Sáng/Tối mục Tài khoản.
+
+### Đổi
+
+- `removeLegacyLocalKeys` xoá thêm `tsu.signin_reminder.next_at`, `tsu.signin_reminder.dismiss_count` (14.4.2 điểm 6).
+  App gọi mỗi lần khởi động (vô hại khi gọi lại).
+
+### Ngừng dùng (gỡ ở bản MAJOR kế tiếp)
+
+- `TsuSignInReminder`, `SignInReminderPolicy`, `SignInReminderConditions`, `SignInReminderResult`,
+  `SignInReminderStrings` (14.4.1 cấm mọi lời nhắc tự hiện). App gỡ lời gọi `maybeShow`.
+- `TsuSignInScreen`, `TsuSignInStrings`, `TsuSignInOption` (2.1: màn chọn lối vào chỉ cổng vẽ). Phiếu LG4 (soạn theo
+  v8.0.0) có nêu `TsuSignInSheet`; bộ quy ước v10.7.0 mục 2.1 + 14.4.4 cấm màn chọn lối vào trong app và ghi
+  `TsuSignInSheet` ngừng dùng ⇒ **không thêm**. Chức năng cần tài khoản gọi thẳng luồng trình duyệt của app.
+
 ## [0.10.0] - 01/12/2026
 
 Đổi tên TsuDEV → TsuMIND (phiếu `20261130-TM7`, bộ quy ước **v10.7.0**). **Thay đổi phá vỡ** cho app: tên gói.
