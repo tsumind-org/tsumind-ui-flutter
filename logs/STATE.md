@@ -17,6 +17,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - TM7b: mã của hai mục còn chờ đã SẴN dạng PR nháp - #41 (domain `tsumind.com`, chờ UIF1 "issuer theo host: BẬT")
+  và #40 (TM11 MAJOR, chờ LG4 qulythuchi ≤ 04/12). Phiên sau: nhận tín hiệu ⇒ rebase PR tương ứng, kiểm lại, bỏ nháp,
+  gộp, chọn số phiên bản, gắn tag, báo app nâng `ref`.
+
 - 01/12/2026 - TM7b: gửi phiếu chờ tín hiệu. Repo `tsumind`: `20261201-UIF1B` (issuer theo host, 3 điều nghiệm thu). Repo `qulythuchi`:
   `20261201-UIF3` (LG4 gỡ `TsuSignInScreen` trước TM11). Đã nhắn `tsudev-53`, `qulythuchi-fb`. Hai phiếu đặt ở repo đích, chưa commit.
   Tín hiệu về: làm mục tương ứng của TM7b.
