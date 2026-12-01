@@ -15,7 +15,7 @@ import 'tsu_xd_link.dart';
 ///   2. người dùng bấm Cho phép ⇒ app MỞ KHOÁ CỤC BỘ (sinh trắc/PIN - T8) ⇒ [TsuXdApprover.approve] ⇒ mã khớp;
 ///   3. người dùng gõ mã khớp trên máy tính.
 ///
-/// Gọi `POST <TsuMindEndpoints.origin>/api/xd/scan|approve|deny` bằng access token OIDC có scope `tsudev.xd` (TMNC-EXCEPTION: tên scope do IdP quy định) - client OIDC
+/// Gọi `POST <TsuMindEndpoints.origin>/api/xd/scan|approve|deny` bằng access token OIDC có scope `tsumind.xd` (tên cũ `tsudev.xd` vẫn nhận tới TM11 - TMNC-EXCEPTION) - client OIDC
 /// của app phải được đăng ký scope này ở IdP. Bí mật QR chỉ gửi lúc `scan`, không lưu.
 class TsuXdApprover {
   TsuXdApprover({
@@ -26,7 +26,7 @@ class TsuXdApprover {
   }) : _client = client ?? http.Client(),
        base = base ?? Uri.parse(TsuMindEndpoints.origin);
 
-  /// Access token OIDC còn hạn (scope `tsudev.xd` - TMNC-EXCEPTION: tên scope do IdP quy định); `null` ⇒ chưa đăng nhập.
+  /// Access token OIDC còn hạn (scope `tsumind.xd`); `null` ⇒ chưa đăng nhập.
   final Future<String?> Function() accessToken;
   final Uri base;
   final Duration timeout;

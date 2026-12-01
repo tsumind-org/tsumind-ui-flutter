@@ -17,6 +17,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - TM7b mục scope xong: IdP đã deploy `tsumind.entitlements`/`tsumind.xd` (phiên `tsudev-53` báo, đo xác nhận) ⇒
+  tài liệu/chú thích khuyến nghị tên mới, `tsudev.*` còn nhận tới TM11. TM7b còn chờ: (1) issuer theo host BẬT (TM5,
+  issuer đo vẫn `https://tsudev.com/oidc`) rồi đổi `TsuMindEndpoints.domain`; (2) TM11 - qulythuchi `onboarding.dart` còn
+  `TsuSignInScreen`/`TsuSignInOption` (chờ LG4 qulythuchi).
+
 - 01/12/2026 - Phiên `tsudev-ui-flutter-4c` đóng. GH1/SEC3, BG1, TM7XR xong; TM7b còn 3 mục CHỜ ĐIỀU KIỆN NGOÀI (xem `docs/PLAN.md`):
   (1) bật `tsumind.com` khi phiếu UIF1 ở repo `tsumind` ghi "issuer theo host: BẬT"; (2) thêm scope `tsumind.*` khi `scopes_supported`
   của `https://tsudev.com/oidc/.well-known/openid-configuration` có `tsumind.*` (phiếu `logs/handover/20261201-UIF1R_*`);

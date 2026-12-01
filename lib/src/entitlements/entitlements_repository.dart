@@ -231,7 +231,7 @@ class EntitlementsHttpException implements Exception {
 }
 
 /// Gọi `GET` [TsuMindEndpoints.entitlements] bằng access token có scope
-/// `tsudev.entitlements` (TMNC-EXCEPTION: tên scope do IdP quy định), kèm header mã cài đặt (chỉ gọi khi đã đăng nhập).
+/// `tsumind.entitlements` (tên cũ `tsudev.entitlements` vẫn nhận tới TM11 - TMNC-EXCEPTION), kèm header mã cài đặt (chỉ gọi khi đã đăng nhập).
 class TsuMindEntitlementsApi {
   TsuMindEntitlementsApi({
     required this._client,
