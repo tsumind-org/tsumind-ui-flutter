@@ -1,5 +1,5 @@
 // SINH TỰ ĐỘNG bởi scripts/gen_pro_themes.dart TỪ .standards/tokens/pro-themes.json
-// (tsudev-pro-themes v1.0.0). KHÔNG SỬA TAY.
+// (tsumind-pro-themes v1.0.0). KHÔNG SỬA TAY.
 // ignore_for_file: lines_longer_than_80_chars
 
 part of 'tsu_pro_theme.dart';

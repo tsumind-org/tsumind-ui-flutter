@@ -1,6 +1,6 @@
 # allowlist-legacy.txt - dòng được giữ tên cũ TsuDEV/tsudev (phiếu TM7 mục B2, NAMING_CONVENTION mục 13).
 # Mỗi dòng: biểu thức GNU grep CƠ BẢN (BRE: nhóm \( \), lựa chọn \|, lặp \+) khớp đầu "<tệp>:<số dòng>:<nội dung>".
-# Chỗ khác dùng TMNC-EXCEPTION tại chỗ. Mẫu sai cú pháp làm check-naming.sh báo OK giả - chạy kèm kiểm thử âm (CI).
+# Chỗ khác dùng TMNC-EXCEPTION tại chỗ. Mẫu sai cú pháp ⇒ check-naming.sh thoát 2 (bộ quy ước v10.10.0, fail-closed).
 
 # Lịch sử giữ nguyên văn: phiếu/nhật ký, mục phát hành cũ.
 ^logs/
@@ -10,25 +10,9 @@
 ^scripts/check-standards\.sh:
 ^scripts/sync-standards\.sh:
 ^\.gitignore:[0-9]\+:# \(\.GITIGNORE CHUẨN\|Nguồn: tsudev-standards\)
-# Tên bộ chủ đề do tokens/pro-themes.json trung tâm đặt ("name": "tsudev-pro-themes").
-^lib/src/pro_theme/tsu_pro_themes\.g\.dart:[0-9]\+:// (tsudev-pro-themes
-
-# Chữ HỢP ĐỒNG nguyên văn của bộ quy ước v10.7.0 (AGENTS.md B.5) - bộ quy ước còn ghi "TsuDEV"; đổi khi trung tâm đổi
-# (đề xuất gửi tsumind-standards, xem docs/PLAN.md Phase TM7b).
-#   PRODUCT_POLICY 3.7.3/7.5/7.6: tên gói "TsuDEV Pro", câu định vị
-^\(lib\|test\)/[^:]*:[0-9]\+:.*TsuDEV \(Pro\|apps are free\|miễn phí\)
-^lib/src/pro_purchase/pro_purchase\.dart:[0-9]\+:.*\(Ứng dụng TsuDEV\|website TsuDEV\|every TsuDEV app\)
-^README\.md:[0-9]\+:.*TsuDEV Pro
-#   PRODUCT_POLICY 4.2: nhãn đọc màn hình huy hiệu
-^\(lib\|test\)/[^:]*:[0-9]\+:.*\(Đã ủng hộ\|Supported\) TsuDEV
-#   CROSS_DEVICE_LOGIN mục 7: câu cảnh báo mã khớp + câu QR lạ
-^\(lib\|test\)/[^:]*:[0-9]\+:.*tsudev \(không bao giờ hỏi mã này\|never asks for this code\)
-^\(lib\|test\|README\.md\)[^:]*:[0-9]\+:.*\(không phải của tsudev\.\|is not from tsudev\.\)
-#   AUTH_AND_ACCOUNT 14.4.3: thân modal nhắc đăng nhập
-^lib/src/sign_in_reminder/sign_in_reminder\.dart:[0-9]\+:.*\(tài khoản TsuDEV\|your TsuDEV account\)
 
 # Định danh do bên thứ ba quy định: mã sản phẩm Google Play (PRODUCT_POLICY 7.4).
-^README\.md:[0-9]\+:.*startPlayBilling('tsudev_pro'
+^README\.md:[0-9]\+:.*startPlayBilling.'tsudev_pro'
 # Quyết định lịch sử (ADR giữ nguyên văn lúc quyết định).
 ^docs/adr/0001-[^:]*:[0-9]\+:.*Một gói `tsudev_ui`
 # Ghi chú chuyển đổi tên (nêu tên cũ để người dùng gói biết cách đổi) + gói tương thích compat/tsudev_ui.

@@ -13,7 +13,7 @@ app-la-ban, lotus-share) dùng đúng một bản:
 | `ProPurchaseSheet`, `showProPurchaseSheet`, `ProBenefit` | PRODUCT_POLICY 3.7.3, 7.5 | Màn mua Pro: câu định vị nguyên văn → quyền lợi đang chạy thật (Q1-Q2) → điều khoản 7.5 + liên kết Chính sách thanh toán / Điều khoản → ô xác nhận KHÔNG chọn sẵn; nút mua vô hiệu tới khi đánh dấu; vi/en |
 | `TsuAccountTile`, `TsuAccountStrings` | AUTH_AND_ACCOUNT 2.1, 14.4 (bộ quy ước v10.7.0) | Mục Tài khoản THỤ ĐỘNG trong Cài đặt: "Chưa đăng nhập" / "Phiên đã hết hạn - Đăng nhập lại" + đúng hai loại nút **Đăng nhập trên trình duyệt** và **Mở trang tài khoản** + "Vì sao nên đăng nhập?" + tên miền nhận diện; đã đăng nhập: tên, email, trạng thái `restricted`/`suspended` do máy chủ trả (nhãn + icon + lý do + Khiếu nại), Đăng xuất, Xoá tài khoản. Không tự hiện, không nút tô màu/chấm đỏ, không ô nhập, không gói mạng; vi/en |
 | `TsuSignInReminder`, `SignInReminderPolicy` - **ngừng dùng** (v0.11.0) | AUTH_AND_ACCOUNT 14.4 v4.0.0 (LG4) | Modal nhắc đăng nhập tự hiện của LG3 - bị cấm từ bộ quy ước v8.0.0. App gỡ lời gọi, dùng `TsuAccountTile`, gọi `removeLegacyLocalKeys`. Gỡ ở bản MAJOR kế tiếp |
-| `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuDEV Pro"); khung ảnh đại diện chuyển sắc |
+| `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuMIND Pro"); khung ảnh đại diện chuyển sắc |
 | `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsuMindEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
 | `DpopSigner`, `DpopKey`, `SoftwareDpopKey` | PRODUCT_POLICY 7.4, RFC 9449/7638 | Bằng chứng DPoP bằng khoá P-256 riêng mỗi cài đặt; thumbprint `cnf.jkt` |
 | `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); hôm nay `tsudev.com`, chuyển `tsumind.com` khi tên miền mới phục vụ (TMNC-EXCEPTION) |
@@ -30,7 +30,7 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.11.0
+      ref: v0.12.0
 ```
 
 **Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
@@ -40,7 +40,7 @@ dependencies:
   tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.11.0
+      ref: v0.12.0
       path: compat/tsudev_ui
 ```
 
@@ -159,7 +159,7 @@ TsuSignInScreen(
   more: [passkeyOption],
   lastUsedId: prefs.lastSignIn,
   onScanToSignIn: () async {
-    final link = TsuXdLink.parse(await scanQr()); // null ⇒ "Mã QR này không phải của tsudev."
+    final link = TsuXdLink.parse(await scanQr()); // null ⇒ "Mã QR này không phải của TsuMIND."
     if (link != null) await openInSystemBrowser(link.uri); // rồi bắt đầu đăng nhập OIDC như thường
   },
   guestLabel: 'Dùng ngay, không cần tài khoản',
@@ -174,9 +174,13 @@ TsuSignInScreen(
 App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsudev.xd` (TMNC-EXCEPTION: tên scope do IdP quy định) (xin IdP
 cấp - phiếu điều phối) và app xin scope đó lúc đăng nhập.
 
+Từ v0.12.0 `TsuXdLink.parse` nhận đúng hai tiền tố viết cứng `TsuXdLink.hosts` - tên miền cũ và `tsumind.com`
+(CROSS_DEVICE_LOGIN 4.0, giai đoạn chuyển D-15), không phụ thuộc `--dart-define`; subdomain, cổng khác, host lạ bị từ chối.
+`TsuXdLink.host` ngừng dùng.
+
 ```dart
 final link = TsuXdLink.parse(await scanQr());
-if (link == null) return showError('Mã QR này không phải của tsudev.');
+if (link == null) return showError('Mã QR này không phải của TsuMIND.');
 if (link.flow == TsuXdFlow.push) return openInSystemBrowser(link.uri); // Đ1: app là thiết bị mới
 Navigator.push(context, MaterialPageRoute(builder: (_) => TsuXdApproveScreen(
   link: link,

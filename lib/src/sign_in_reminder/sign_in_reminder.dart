@@ -198,7 +198,7 @@ class SignInReminderStrings {
   static const vi = SignInReminderStrings._(
     title: 'Đăng nhập để được hỗ trợ tốt hơn',
     body:
-        'Đăng nhập tài khoản TsuDEV, hoặc bằng Google, GitHub, Apple, giúp bạn khôi phục tài khoản và quyền lợi khi '
+        'Đăng nhập tài khoản TsuMIND, hoặc bằng Google, GitHub, Apple, giúp bạn khôi phục tài khoản và quyền lợi khi '
         'đổi máy, gửi báo cáo sự cố kèm tài khoản để được hỗ trợ nhanh hơn. Dữ liệu của bạn vẫn chỉ nằm trên thiết bị '
         'này - đăng nhập không tải dữ liệu lên mạng.',
     notNow: 'Để sau',
@@ -212,7 +212,7 @@ class SignInReminderStrings {
   static const en = SignInReminderStrings._(
     title: 'Sign in for better support',
     body:
-        'Sign in with your TsuDEV account, or with Google, GitHub or Apple, to restore your account and benefits on a '
+        'Sign in with your TsuMIND account, or with Google, GitHub or Apple, to restore your account and benefits on a '
         'new device and to send problem reports linked to your account for faster help. Your data stays on this '
         'device - signing in does not upload it.',
     notNow: 'Not now',

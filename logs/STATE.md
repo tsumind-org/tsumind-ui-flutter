@@ -17,6 +17,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - v0.12.0 TM7XR: bộ quy ước v10.10.0, chữ hợp đồng TsuMIND (+ golden ProRenewal), `TsuXdLink.hosts` hai tiền
+  tố cố định (CROSS_DEVICE 4.0), gỡ bước CI kiểm allowlist riêng. Bước tiếp: PR riêng đổi tên job CI bắt buộc
+  (`TSUMIND_MIGRATION` 0.6.3 - phiếu sang phiên điều phối đổi ruleset); Phase TM7b còn chờ `issuer` mới (TM5).
+
 - 01/12/2026 - Phiếu TMD1 (gắn `*.tsumind.com`): URL đã gom ở `TsuMindEndpoints` (v0.10.0); đo `tsumind.com`, `id.`, `www.`
   đều 000 ⇒ giữ `tsudev.com`. Phiếu để MỞ chờ host đích. Bước tiếp: Phase TM7b (chờ `tsumind.com/oidc` 200 + T9) hoặc phiếu
   `TM7XR` khi `tsumind-standards` v10.10.0 có tag.

@@ -30,19 +30,19 @@ class ProPurchaseStrings {
   });
 
   static const vi = ProPurchaseStrings._(
-    title: 'TsuDEV Pro',
+    title: 'TsuMIND Pro',
     positioning:
-        'Ứng dụng TsuDEV miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên '
-        'GitHub. TsuDEV Pro không bắt buộc: bạn chọn Pro để ủng hộ tác giả duy '
+        'Ứng dụng TsuMIND miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên '
+        'GitHub. TsuMIND Pro không bắt buộc: bạn chọn Pro để ủng hộ tác giả duy '
         'trì và phát triển dự án, đổi lại tài khoản nhận thêm các quyền lợi '
         'dưới đây.',
     benefitsHeading: 'Quyền lợi',
-    badge: 'Huy hiệu Pro cạnh tên tài khoản ở mọi ứng dụng và website TsuDEV',
+    badge: 'Huy hiệu Pro cạnh tên tài khoản ở mọi ứng dụng và website TsuMIND',
     proTheme:
         'Giao diện Pro: thêm chủ đề màu, biểu tượng ứng dụng và khung ảnh đại '
         'diện',
     termsTemplate:
-        'TsuDEV Pro {giá} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng '
+        'TsuMIND Pro {giá} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng '
         'thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở '
         'về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ '
         'liệu trên thiết bị vẫn giữ nguyên.',
@@ -50,25 +50,25 @@ class ProPurchaseStrings {
     paymentPolicy: 'Chính sách thanh toán, hoàn tiền và khiếu nại',
     terms: 'Điều khoản sử dụng',
     confirm:
-        'Tôi hiểu TsuDEV Pro là gói dịch vụ trả phí không bắt buộc, có thời '
+        'Tôi hiểu TsuMIND Pro là gói dịch vụ trả phí không bắt buộc, có thời '
         'hạn 1 năm và không tự gia hạn.',
-    buy: 'Mua TsuDEV Pro',
+    buy: 'Mua TsuMIND Pro',
     close: 'Đóng',
   );
 
   static const en = ProPurchaseStrings._(
-    title: 'TsuDEV Pro',
+    title: 'TsuMIND Pro',
     positioning:
-        'TsuDEV apps are free; projects labelled OPEN publish their source code '
-        'on GitHub. TsuDEV Pro is optional: choose Pro to support the author in '
+        'TsuMIND apps are free; projects labelled OPEN publish their source code '
+        'on GitHub. TsuMIND Pro is optional: choose Pro to support the author in '
         'maintaining and developing the project, and your account gets the '
         'extra benefits below.',
     benefitsHeading: 'Benefits',
     badge:
-        'Pro badge next to your account name in every TsuDEV app and website',
+        'Pro badge next to your account name in every TsuMIND app and website',
     proTheme: 'Pro look: extra color themes, app icons and avatar frames',
     termsTemplate:
-        'TsuDEV Pro {price} for 1 year, does NOT renew automatically. Renewing '
+        'TsuMIND Pro {price} for 1 year, does NOT renew automatically. Renewing '
         'early adds 1 year to your remaining time. If it expires without '
         'renewal, your account returns to the free version: the Pro badge and '
         'Pro themes are turned off; all features and data on your devices stay '
@@ -77,9 +77,9 @@ class ProPurchaseStrings {
     paymentPolicy: 'Payment, refund and complaint policy',
     terms: 'Terms of use',
     confirm:
-        'I understand TsuDEV Pro is an optional paid plan that lasts 1 year and '
+        'I understand TsuMIND Pro is an optional paid plan that lasts 1 year and '
         'does not renew automatically.',
-    buy: 'Buy TsuDEV Pro',
+    buy: 'Buy TsuMIND Pro',
     close: 'Close',
   );
 
@@ -114,7 +114,7 @@ class ProPurchaseStrings {
   }
 }
 
-/// Màn mua TsuDEV Pro (PRODUCT_POLICY 3.7.3), theo thứ tự bắt buộc: câu định vị
+/// Màn mua TsuMIND Pro (PRODUCT_POLICY 3.7.3), theo thứ tự bắt buộc: câu định vị
 /// → quyền lợi ĐANG CHẠY THẬT ([benefits]) → điều khoản 7.5 + liên kết Chính
 /// sách thanh toán và Điều khoản → ô xác nhận KHÔNG chọn sẵn → nút mua (vô hiệu
 /// tới khi đánh dấu).

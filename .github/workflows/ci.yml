@@ -21,13 +21,6 @@ jobs:
         with: { persist-credentials: false }
       - run: ./scripts/check-standards.sh
       - run: ./scripts/sync-standards.sh --check
-      - name: Mẫu allowlist-legacy.txt hợp lệ (mẫu sai làm cổng tên báo OK giả)
-        run: |
-          set -euo pipefail
-          grep -vE '^\s*(#|$)' allowlist-legacy.txt | while IFS= read -r a; do
-            rc=0; printf 'x\n' | grep -q -- "$a" || rc=$?
-            if [ "$rc" -gt 1 ]; then echo "Mẫu lỗi: $a"; exit 1; fi
-          done
       - name: Cổng tên TsuMIND (TM7, NAMING_CONVENTION mục 14)
         run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
 

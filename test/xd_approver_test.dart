@@ -198,7 +198,7 @@ void main() {
       expect(log.where((r) => r.url.path.endsWith('/approve')), hasLength(1));
       expect(find.text('K7QF-M2XD'), findsOneWidget);
       expect(
-        find.textContaining('tsudev không bao giờ hỏi mã này'),
+        find.textContaining('TsuMIND không bao giờ hỏi mã này'),
         findsOneWidget,
       );
       await tester.pumpWidget(const SizedBox());
