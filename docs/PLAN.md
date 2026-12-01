@@ -52,3 +52,6 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       ⇒ QUYẾT ĐỊNH: không đổi tên, gỡ cùng `TsuSignInScreen` ở bản MAJOR (TM11).
 - [ ] **TM11**: bỏ `compat/tsudev_ui`, `typedef TsudevEntitlementsApi`, getter `notTsudev` (bản MAJOR kế tiếp), khi mọi app
       Flutter đã chuyển `tsumind_ui`. Đo 01/12/2026: còn `qulythuchi`, `sound-db` (`tsudev_ui` v0.4.0) - phiếu `20261201-UIF2` ở hai repo đó.
+      UIF2 `qulythuchi` xong 01/12/2026 (phiên `qulythuchi-fb`): ghim `tsumind_ui` v0.12.0, hết `tsudev_ui`/compat - PR qulythuchi#106
+      (chờ gộp). `sound-db`: chưa. **Điều kiện thêm trước khi xoá `TsuSignInScreen`/`TsuSignInOption` ở TM11**: màn chào
+      `qulythuchi` còn dùng hai lớp này (gỡ theo LG4 của qulythuchi) ⇒ báo trước phiên `qulythuchi` để LG4 xong trước bản MAJOR.
