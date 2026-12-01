@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261201-BG1 - **Từ**: phiên `tsudev-ui-flutter-68` (01/12/2026, đóng sau phiếu này theo yêu cầu chủ dự án,
   tránh hai phiên cùng sửa một repo) - **Đến**: phiên `tsudev-ui-flutter-4c`
-- **Trạng thái**: MỞ - phiên nhận ghi "Đã nhận" ở mục 5 rồi tiếp tục.
+- **Trạng thái**: ĐÃ NHẬN (01/12/2026, phiên `-4c`) - việc dở ở mục 2-3 do phiên `-4c` theo.
 
 ## 1. Hiện trạng lúc bàn giao
 
@@ -46,4 +46,4 @@ curl -s https://tsumind.com/oidc/.well-known/openid-configuration | python3 -c '
 
 ## 5. Phiên nhận ghi
 
--
+- 01/12/2026 - phiên `tsudev-ui-flutter-4c`: **Đã nhận.** Kiểm lúc nhận: ruleset `main-bao-ve` vẫn đòi `Quy ước tsudev`/`Gói Flutter (tsudev_ui)` ⇒ PR #24 tiếp tục chờ `projects-40` đổi ruleset (không tự sửa ruleset); OIDC `issuer` vẫn `https://tsudev.com/oidc`, `scopes_supported` vẫn `tsudev.*` ⇒ TM7b mục 1, 3 tiếp tục chờ.
