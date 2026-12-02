@@ -5,6 +5,10 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **TL3** (02/12/2026, từ tsulink): màn "Đồng bộ thiết bị" trong `tsumind_ui` dùng `tsulink` v0.8.1 (QR + so 6 số, đồng bộ,
+  `.tsubak`) - phiếu `logs/handover/20261202-TL3_man-dong-bo-thiet-bi-tsumind-ui.md`. Phiên repo này nhận khi mở phiên.
+- [ ] **NN1** (02/12/2026, từ điều phối): ngôn ngữ mạnh / nền tảng theo giai đoạn / website riêng (bộ quy ước v11.0.0-v11.1.0) -
+  phiếu `logs/handover/20261202-NN1_ngon-ngu-manh-nen-tang-theo-giai-doan-website-rieng.md`; đồng bộ `.standards` lên `v11.3.0`.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
   của mỗi repo (phiếu con PRO1 mục 6) - việc của phiên từng repo, không làm ở đây.
 - [ ] Repo sản phẩm nâng `ref: v0.2.0` và gắn `maybeShowProRenewal` (7.6), `jwsForServer`/DPoP khi có đồng bộ - việc
