@@ -1,13 +1,13 @@
 {
  "fields": {
   "name": "tsumind_ui (tsumind-ui-flutter)",
-  "description": "Shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS + JWKS verification, DPoP and installation id (AGPL-3.0).",
+  "description": "Shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, Pro themes and offline Ed25519 .tsulic licence verification; no network calls (AGPL-3.0).",
   "homepage_url": "https://github.com/tsumind-org/tsumind-ui-flutter"
  },
  "criteria": {
   "description_good": [
    "Met",
-   "README.md describes what the package does (shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, ES256 entitlement JWS verification with JWKS, DPoP and installation id), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
+   "README.md describes what the package does (shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, Pro themes and offline Ed25519 .tsulic licence verification, with no network calls), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
   ],
   "interact": [
    "Met",
@@ -19,7 +19,7 @@
   ],
   "contribution_requirements": [
    "Met",
-   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), pointycastle-only cryptography, CHANGELOG entry: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), cryptography only through the cryptography library, no network calls without an ADR, CHANGELOG entry: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "floss_license": [
    "Met",
@@ -35,15 +35,15 @@
   ],
   "documentation_basics": [
    "Met",
-   "README.md (components, installation, usage examples, development), CONTRIBUTING.md (build and test), SECURITY.md (security guarantees), CHANGELOG.md and the design decision docs/adr/0001: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
+   "README.md (components, installation, usage examples, development), CONTRIBUTING.md (build and test), SECURITY.md (security guarantees), CHANGELOG.md and the design decisions in docs/adr/: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
   ],
   "documentation_interface": [
    "Met",
-   "The public API is documented: README.md has a usage section for every component (badges, Pro notices, entitlements, DPoP, installation id) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsumind_ui.dart"
+   "The public API is documented: README.md has a usage section for every component (badges, Pro notices, Pro purchase sheet, Pro themes, .tsulic licences) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsumind_ui.dart"
   ],
   "sites_https": [
    "Met",
-   "The project lives on GitHub (https://github.com/tsumind-org/tsumind-ui-flutter), served over HTTPS only; the TsuMIND endpoints the package calls (https://tsudev.com, moving to https://tsumind.com) are HTTPS only with HSTS, and the package refuses non-https endpoints."
+   "The project lives on GitHub (https://github.com/tsumind-org/tsumind-ui-flutter), served over HTTPS only. The package itself makes no network calls; the only links it shows (payment policy, terms) are https://tsumind.com pages opened in the browser."
   ],
   "discussion": [
    "Met",
@@ -135,11 +135,11 @@
   ],
   "build_floss_tools": [
    "Met",
-   "Flutter, Dart and all dependencies (http, pointycastle, flutter_lints) are FLOSS."
+   "Flutter, Dart and all dependencies (cryptography, flutter_lints) are FLOSS."
   ],
   "test": [
    "Met",
-   "Automated test suite (flutter test, 125 tests): unit tests for the JWS verifier, JWKS, DPoP, repository and installation id, widget tests at narrow and wide sizes, light/dark golden tests and fuzz tests: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
+   "Automated test suite (flutter test): unit tests for the .tsulic verifier (RFC 8032 vectors and the shared standards vectors), licence store and Pro status, widget tests at narrow and wide sizes, light/dark golden tests and a fuzz test: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
   ],
   "test_invocation": [
    "Met",
@@ -147,7 +147,7 @@
   ],
   "test_most": [
    "Met",
-   "Tests cover every public component: header/signature/claim rejection cases of the verifier (alg confusion, embedded jwk, crit, tampered payload, bad signatures, expiry, lifetime), JWK curve checks, DPoP against independently computed vectors, policy timing of the Pro notices and their exact texts: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
+   "Tests cover every public component: rejection cases of the licence verifier (unknown key, bad signature, unsupported version, invalid payload, wrong product, revoked, malformed), RFC 8032 Ed25519 vectors, policy timing of the Pro notices and their exact texts, badges and Pro themes: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
   ],
   "test_continuous_integration": [
    "Met",
@@ -159,7 +159,7 @@
   ],
   "tests_are_added": [
    "Met",
-   "Recent changes add tests with the code, e.g. #1 (ProRenewal, jwsForServer and DPoP with their tests) and the entitlement verifier fuzz tests: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/entitlement_verifier_fuzz_test.dart"
+   "Recent changes add tests with the code, e.g. #48 (TsuLicenseVerifier with RFC 8032 vectors and a fuzz test) and #50 (TsuProStatus, TsuLicenseStore): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/tsu_license_test.dart"
   ],
   "tests_documented_added": [
    "Met",
@@ -179,27 +179,27 @@
   ],
   "know_secure_design": [
    "Met",
-   "The maintainer documented the security design: trust boundary (client result only shows/hides UI, servers verify), key selection only from the discovered JWKS, no keys from token headers, fail-closed to the free tier: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/SECURITY.md (design: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/docs/adr/0001-thu-vien-dung-chung-quyen-loi-huy-hieu.md)"
+   "The maintainer documented the security design: no network calls, licence keys chosen only from public keys pinned by the app (never from the licence), signature over the payload bytes, fail-closed to the free tier, trust boundary of the device: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/SECURITY.md (design: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/docs/adr/0002-thu-vien-ed25519-kiem-tsulic.md)"
   ],
   "know_common_errors": [
    "Met",
-   "SECURITY.md and the tests address the common JWT/JWS errors and their mitigations: alg confusion and alg none, embedded jwk/jku/x5u/x5c keys, crit, invalid curve points, missing exp/aud/iss checks, over-long lifetimes, logging of tokens: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/entitlement_verifier_test.dart"
+   "SECURITY.md and the tests address the common signed-token errors and their mitigations: keys taken from the token itself, signature over a re-encoded string instead of the signed bytes, unknown versions, wrong audience (product), revocation, malformed base64url, logging of licence contents: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/tsu_license_test.dart"
   ],
   "crypto_published": [
    "Met",
-   "Only published algorithms: ECDSA P-256 with SHA-256 (ES256, RFC 7518), SHA-256 JWK thumbprints (RFC 7638) and DPoP (RFC 9449)."
+   "Only published algorithms: Ed25519 (RFC 8032) with SHA-512."
   ],
   "crypto_call": [
    "Met",
-   "No primitives are implemented in the project: ECDSA and SHA-256 come from the pointycastle library (signing uses RFC 6979 deterministic nonces); CONTRIBUTING.md forbids home-made primitives: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/pubspec.yaml"
+   "No primitives are implemented in the project: Ed25519 and SHA-512 come from the cryptography library (pure Dart implementation, ADR-0002); CONTRIBUTING.md forbids home-made primitives: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/pubspec.yaml"
   ],
   "crypto_floss": [
    "Met",
-   "pointycastle (MIT) and the Dart SDK are FLOSS."
+   "cryptography (Apache-2.0) and the Dart SDK are FLOSS."
   ],
   "crypto_keylength": [
    "Met",
-   "ECDSA P-256 (128-bit security level, meets NIST minimums through 2030 and beyond); installation ids and DPoP jti values are 128 bits of CSPRNG output."
+   "Ed25519 (about 128-bit security level, meets NIST minimums through 2030 and beyond)."
   ],
   "crypto_working": [
    "Met",
@@ -210,16 +210,16 @@
    "No security mechanism depends on an algorithm with known serious weaknesses; alg none/HS256 are rejected."
   ],
   "crypto_pfs": [
-   "Met",
-   "The package only talks to https endpoints (non-https endpoints are refused) using the platform TLS stack, which negotiates TLS 1.3 (always ephemeral ECDHE, so perfect forward secrecy) with the TsuMIND servers by default (measured 2026-11-20: TLSv1.3 TLS_AES_256_GCM_SHA384). The Cloudflare edge still accepts legacy non-PFS TLS 1.2 cipher suites for old clients only; they are never chosen by a client that offers ECDHE."
+   "N/A",
+   "The package makes no network calls (ADR-0008), so it negotiates no key agreement."
   ],
   "crypto_password_storage": [
    "N/A",
-   "The package never handles or stores user passwords. Sign-in is delegated to the TsuMIND IdP via OIDC and only short-lived signed entitlement tokens are cached."
+   "The package never handles or stores user passwords; there is no account or sign-in."
   ],
   "crypto_random": [
-   "Met",
-   "Installation ids, DPoP keys and DPoP jti values use Random.secure() (a CSPRNG): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/src/installation/installation_id.dart"
+   "N/A",
+   "The package only verifies signatures with public keys; it generates no keys, nonces or identifiers."
   ],
   "delivery_mitm": [
    "Met",
@@ -247,7 +247,7 @@
   ],
   "static_analysis_common_vulnerabilities": [
    "Unmet",
-   "CodeQL has no Dart support, so no security-focused static analyzer covers the Dart code itself (CodeQL covers only the GitHub Actions workflows). Common vulnerability classes in the JWS verifier are covered by negative tests and fuzzing instead."
+   "CodeQL has no Dart support, so no security-focused static analyzer covers the Dart code itself (CodeQL covers only the GitHub Actions workflows). Common vulnerability classes in the licence verifier are covered by negative tests and fuzzing instead."
   ],
   "static_analysis_fixed": [
    "Met",
@@ -259,7 +259,7 @@
   ],
   "dynamic_analysis": [
    "Met",
-   "A seeded mutation fuzz test runs the entitlement verifier (the only parser of untrusted input) on thousands of mutated tokens and random signed claims/headers in CI on every pull request, checking it only accepts the original token or raises a known rejection: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/entitlement_verifier_fuzz_test.dart"
+   "A seeded mutation fuzz test runs the .tsulic licence verifier (the only parser of untrusted input) on mutated licences in CI on every pull request, checking it only accepts the original licence or raises a known TsuLicenseException: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/tsu_license_test.dart"
   ],
   "dynamic_analysis_unsafe": [
    "N/A",

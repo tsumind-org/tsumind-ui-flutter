@@ -21,6 +21,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - NB1 mục cuối: mã bản MAJOR SẴN ở PR nháp #40 (`feat/tm11-major`, rebase lên v0.14.0): gỡ ba đường mạng, mã cài đặt,
+  đăng nhập (XD, `TsuAccountTile`), bỏ `http`/`pointycastle`; tài liệu + hồ sơ best-practices cập nhật (crypto_pfs, crypto_random ⇒ N/A).
+  109 test đạt cục bộ. sound-db-65 báo nhận HD-0013 (Phase S8, sau S4). qulythuchi chưa có phiên chạy - HD-0012 còn MỞ.
+  Bước tiếp: chờ hai phiếu báo xong ⇒ hỏi chủ dự án số phiên bản (1.0.0 dự kiến), bỏ nháp #40, gộp, tag, báo app nâng `ref`.
+
 - 04/12/2026 - NB1: phát hành v0.14.0 (PR #51, tag + Release), `network-egress.json` đạt cổng. Phiếu đã gửi: qulythuchi `HD-0012`
   (phiên không chạy - phiếu nằm sẵn trong repo, chưa commit), sound-db `HD-0013` (đã nhắn `sound-db-65`). Phase NB1 còn đúng một mục,
   CHỜ hai phiếu báo xong: gỡ JWS/JWKS/XD/mã cài đặt/đăng nhập chung bản MAJOR với TM11 (#40).

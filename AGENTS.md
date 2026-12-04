@@ -40,8 +40,9 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 - **Loại**: thư viện (gói Dart/Flutter `tsumind_ui`, trước là `tsudev_ui`; gói tương thích `compat/tsudev_ui` đã bỏ ở TM11), dùng chung cho qulythuchi, tsuscan, sound-db, app-la-ban,
   lotus-share qua git dependency ghim tag/commit.
-- **Stack**: Flutter 3.47.8 (Dart 3.13), `pointycastle` (ECDSA P-256), `http`. Chi tiết: `docs/adr/0001-*.md`.
-- **Mức phân loại dữ liệu cao nhất**: D1 (JWS quyền lợi chứa `sub`, mã cài đặt) - không xử lý D2+.
+- **Stack**: Flutter 3.47.8 (Dart 3.13), `cryptography` (Ed25519, ADR-0002). Không gọi mạng (ADR-0008, `network-egress.json`).
+  Chi tiết: `docs/adr/0001-*.md`, `docs/adr/0002-*.md`.
+- **Mức phân loại dữ liệu cao nhất**: D1 (giấy phép `.tsulic` chứa `lic_id`) - không xử lý D2+.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND.
 
 ### B.2. Chạy trong 5 phút
@@ -59,7 +60,7 @@ flutter test --update-goldens test/golden_test.dart   # khi đổi giao diện c
 | --- | --- |
 | `lib/src/badge/` | phiên điều phối (đổi thiết kế: sửa SVG ở tsumind-standards TRƯỚC) |
 | `lib/src/pro_renewal/` | phiên điều phối (chữ NGUYÊN VĂN PRODUCT_POLICY 7.6 - test đối chiếu tự động) |
-| `lib/src/entitlements/`, `lib/src/installation/` | phiên điều phối (hợp đồng PRODUCT_POLICY 7.4, AUTH_AND_ACCOUNT 14.3) |
+| `lib/src/license/` | phiên điều phối (hợp đồng PRODUCT_POLICY 7.4, `templates/tsulic/` của bộ quy ước) |
 
 ### B.4. Điểm lệch chuẩn đã biết
 
@@ -72,4 +73,4 @@ flutter test --update-goldens test/golden_test.dart   # khi đổi giao diện c
 - Chữ ProRenewal/ProPurchase và màu huy hiệu là HỢP ĐỒNG: nguồn là `.standards/docs/PRODUCT_POLICY.md` + `assets/badges/` của
   tsumind-standards. Bộ quy ước đổi chữ ⇒ đồng bộ `.standards` + sửa `lib/` trong cùng PR (test so nguyên văn sẽ đỏ).
 - Đổi API công khai ⇒ tăng phiên bản theo SemVer, ghi CHANGELOG, gắn tag; repo sản phẩm ghim tag.
-- `test/support/jws_fixture.dart` chứa khoá riêng P-256 CÔNG KHAI của test (vector RFC 6979), không phải bí mật.
+- Khoá riêng trong test `.tsulic` là vector CÔNG KHAI (RFC 8032, `templates/tsulic/vectors.json`), không phải bí mật.

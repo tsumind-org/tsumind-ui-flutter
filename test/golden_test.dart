@@ -89,51 +89,5 @@ void main() {
         matchesGoldenFile('goldens/tsu_badge_$name.png'),
       );
     });
-
-    // Mục Tài khoản thụ động (AUTH_AND_ACCOUNT 14.4.2): chưa đăng nhập, hết phiên, đã đăng nhập bị tạm khoá.
-    testWidgets('mục Tài khoản - $name', (tester) async {
-      tester.view.physicalSize = const Size(360, 820);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      Widget tile(TsuAccountState st, {TsuAccountStatus? status}) =>
-          TsuAccountTile(
-            state: st,
-            displayName: 'Trần Văn An',
-            email: 'an@example.com',
-            status: status ?? TsuAccountStatus.active,
-            statusReason: status == null ? null : 'Lý do do máy chủ trả.',
-            onAppeal: () {},
-            onSignOut: () {},
-            onDeleteAccount: () {},
-            onSignIn: () {},
-            onOpenAccountPage: () {},
-            onOpenWhy: () {},
-            locale: const Locale('vi'),
-          );
-      await tester.pumpWidget(
-        MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: ThemeData(brightness: b, fontFamily: 'Roboto'),
-          home: Scaffold(
-            body: ListView(
-              children: [
-                tile(TsuAccountState.signedOut),
-                const Divider(),
-                tile(TsuAccountState.sessionExpired),
-                const Divider(),
-                tile(
-                  TsuAccountState.signedIn,
-                  status: TsuAccountStatus.suspended,
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-      await expectLater(
-        find.byType(Scaffold),
-        matchesGoldenFile('goldens/tsu_account_tile_$name.png'),
-      );
-    });
   }
 }

@@ -11,14 +11,12 @@ app-la-ban, lotus-share) dùng đúng một bản:
 | `TsuBadge`, `TsuNameWithBadge` | PRODUCT_POLICY 4.2, `assets/badges/` | Huy hiệu Pro / Ủng hộ cạnh tên: 0,75 × dòng (16-20 px), shimmer 7 giây, tim đập khi rê/chạm, tắt khi Giảm chuyển động, nhãn đọc màn hình vi/en |
 | `ProRenewal*`, `maybeShowProRenewal` | PRODUCT_POLICY 7.6 | Nhắc gia hạn 7 ngày cuối (mỗi lần mở app) + báo hết kỳ một lần mỗi `pro_until`: chữ nguyên văn vi/en |
 | `ProPurchaseSheet`, `showProPurchaseSheet`, `ProBenefit` | PRODUCT_POLICY 3.7.3, 7.5 | Màn mua Pro: câu định vị nguyên văn → quyền lợi đang chạy thật (Q1-Q2) → điều khoản 7.5 + liên kết Chính sách thanh toán / Điều khoản → ô xác nhận KHÔNG chọn sẵn; nút mua vô hiệu tới khi đánh dấu; vi/en |
-| `TsuAccountTile`, `TsuAccountStrings` | AUTH_AND_ACCOUNT 2.1, 14.4 (bộ quy ước v10.7.0) | Mục Tài khoản THỤ ĐỘNG trong Cài đặt: "Chưa đăng nhập" / "Phiên đã hết hạn - Đăng nhập lại" + đúng hai loại nút **Đăng nhập trên trình duyệt** và **Mở trang tài khoản** + "Vì sao nên đăng nhập?" + tên miền nhận diện; đã đăng nhập: tên, email, trạng thái `restricted`/`suspended` do máy chủ trả (nhãn + icon + lý do + Khiếu nại), Đăng xuất, Xoá tài khoản. Không tự hiện, không nút tô màu/chấm đỏ, không ô nhập, không gói mạng; vi/en |
 | `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuMIND Pro"); khung ảnh đại diện chuyển sắc |
-| `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsuMindEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
 | `TsuLicenseVerifier`, `TsuLicense` | PRODUCT_POLICY 7.4, ADR-0002 | Kiểm giấy phép ngoại tuyến `.tsulic` (Ed25519, không mạng): khoá công khai do app ghim, `product`, `revoked_lic`; quyền Pro theo `isProActive(now)` |
-| `TsuLicenseStore`, `TsuProStatus` | PRODUCT_POLICY 3.6, 4.1, 7.4, 7.6; ADR-0008 | Quyền lợi trên thiết bị, không mạng: lưu `.tsulic` đã nhập, kiểm lại mỗi lần đọc, gộp với trạng thái cửa hàng; cấp `isPro` cho chủ đề Pro, `badge()` cho `TsuBadge`, `proUntil` cho `maybeShowProRenewal` |
-| `DpopSigner`, `DpopKey`, `SoftwareDpopKey` | PRODUCT_POLICY 7.4, RFC 9449/7638 | Bằng chứng DPoP bằng khoá P-256 riêng mỗi cài đặt; thumbprint `cnf.jkt` |
-| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); mặc định `tsumind.com` (issuer theo host, TM5); tên miền cũ vẫn phục vụ issuer cũ tới TM11, quay về bằng `--dart-define=TSUMIND_DOMAIN` (TMNC-EXCEPTION) |
-| `InstallationId` | AUTH_AND_ACCOUNT 14.3 | Mã cài đặt ngẫu nhiên 128 bit, base64url 22 ký tự, header `X-Tsu-Installation` |
+| `TsuLicenseStore`, `TsuProStatus`, `TsuProTerm` | PRODUCT_POLICY 3.6, 4.1, 7.4, 7.6; ADR-0008 | Quyền lợi trên thiết bị, không mạng: lưu `.tsulic` đã nhập, kiểm lại mỗi lần đọc, gộp với trạng thái cửa hàng; cấp `isPro` cho chủ đề Pro, `badge()` cho `TsuBadge`, `proUntil` cho `maybeShowProRenewal` |
+| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Liên kết trang chính sách (thanh toán, điều khoản) mở bằng trình duyệt; mặc định `tsumind.com`, đổi bằng `--dart-define=TSUMIND_DOMAIN` |
+
+Gói **không gọi mạng** (ADR-0008, `network-egress.json`): không tài khoản, không máy chủ quyền lợi, không mã cài đặt.
 
 Giấy phép: **AGPL-3.0-only** (như bộ hệ TsuMIND). Bộ quy ước: `.standards-version`.
 
@@ -34,66 +32,21 @@ dependencies:
       ref: v0.14.0
 ```
 
-**Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
-`TsudevEntitlementsApi` → `TsuMindEntitlementsApi`. Gói tương thích `compat/tsudev_ui` đã bỏ ở TM11 - app phải đổi import trước khi nâng.
+**Nâng lên v1.0.0 (PHÁ VỠ):** bỏ gói tương thích `compat/tsudev_ui` (TM11) và mọi phần tài khoản/máy chủ (ADR-0008). App phải chuyển
+quyền lợi sang `TsuLicenseStore` + `TsuProStatus` (có từ v0.14.0) và gỡ đăng nhập trước khi nâng - danh sách API đã bỏ ở `CHANGELOG.md`.
 
 ## Dùng
 
 ```dart
-import 'package:http/http.dart' as http;
 import 'package:tsumind_ui/tsumind_ui.dart';
 
 // 1. Nối kho cài đặt của app (ví dụ shared_preferences) vào TsuKeyValueStore.
 final TsuKeyValueStore store = MyPrefsStore();
 
-// 2. Quyền lợi: lấy JWS khi mở app / đăng nhập; lỗi mạng ⇒ tự rơi về đệm còn hạn, hết hạn ⇒ miễn phí.
-final client = http.Client();
-final repo = EntitlementsRepository(
-  verifier: EntitlementVerifier(
-    clientId: 'qulythuchi-app',
-    jwks: DiscoveryJwks(client: client, store: store),
-  ),
-  store: store,
-  fetchJws: TsuMindEntitlementsApi(
-    client: client,
-    accessToken: () => auth.accessToken(),          // scope tsumind.entitlements (tsudev.* cũ vẫn nhận tới TM11 - TMNC-EXCEPTION)
-    installationId: () => InstallationId.getOrCreate(store),
-  ).fetch,
-);
-final state = await repo.refresh();                  // chỉ gọi khi ĐÃ đăng nhập
-final isPro = state.isPro(DateTime.now());           // chỉ để ẩn/hiện nút; máy chủ tự kiểm (N4)
+// 2. Mỗi lần khởi động (gọi lại vô hại): xoá khoá của tính năng đã bỏ.
+await removeLegacyLocalKeys(store);
 
-// 3. Huy hiệu cạnh tên: tên tự cắt "…", huy hiệu giữ nguyên.
-TsuNameWithBadge(name: user.displayName, badge: state.badge, style: theme.textTheme.titleMedium);
-
-// 4. Nhắc gia hạn / báo hết kỳ (7.6): MỘT controller cho cả tiến trình, nối vòng đời app.
-final renewal = ProRenewalController(store: store);
-final lifecycle = AppLifecycleListener(onStateChange: renewal.handleAppLifecycleState);
-// Mỗi lần mở app / quay lại (sau khi refresh quyền lợi):
-await maybeShowProRenewal(
-  context,
-  controller: renewal,
-  state: state,
-  onRenew: () => isPlayBuild ? startPlayBilling('tsudev_pro', 'nam') : launchUrl(proWebUrl('qulythuchi-app')),
-);
-
-// 6. Màn mua Pro (3.7.3) - chỉ mở từ Tài khoản/Cài đặt, Giới thiệu, hoặc nút của hộp thoại 7.3/7.6.
-if (await showProPurchaseSheet(
-  context,
-  benefits: {ProBenefit.badge, ProBenefit.proTheme},   // CHỈ quyền lợi đang chạy thật trong app
-  price: isPlayBuild ? playPrice : '490.000 ₫',          // web: giá đã gồm thuế; Play: giá cửa hàng trả về
-  onOpenPaymentPolicy: () => launchUrl(Uri.parse(TsuMindEndpoints.paymentPolicy)),
-  onOpenTerms: () => launchUrl(Uri.parse(TsuMindEndpoints.terms)),
-)) {
-  isPlayBuild ? startPlayBilling('tsudev_pro', 'nam') : launchUrl(proWebUrl('qulythuchi-app'));
-}
-```
-
-### Quyền lợi trên thiết bị, không tài khoản (từ v0.14.0, ADR-0008)
-
-Thay cho JWS ở trên (lịch sử, PRODUCT_POLICY 7.4.1). Không gọi mạng.
-
-```dart
+// 3. Quyền lợi trên thiết bị từ `.tsulic` (PRODUCT_POLICY 7.4, ADR-0008). Không gọi mạng.
 final licenses = TsuLicenseStore(
   verifier: TsuLicenseVerifier(
     product: 'qulythuchi',
@@ -109,90 +62,36 @@ await licenses.add(text, revokedIds: revoked);
 // Mỗi lần mở app. Cửa hàng (Play Billing) không cho ngày hết hạn phía app ⇒ activeNow (có Pro, không nhắc gia hạn).
 var status = await licenses.status(revokedIds: revoked);
 if (playHasActivePro) status = status.merge(const TsuProStatus.activeNow());
-
 final now = DateTime.now();
+
+// 4. Huy hiệu cạnh tên (tên tự cắt "…", huy hiệu giữ nguyên) và chủ đề Pro.
 TsuNameWithBadge(name: deviceName, badge: status.badge(now, display: savedBadgeChoice), style: titleStyle);
 final pro = tsuResolveProTheme(selectedId: savedThemeId, hasPro: status.isPro(now), highContrast: hc);
+
+// 5. Nhắc gia hạn / báo hết kỳ (7.6): MỘT controller cho cả tiến trình, nối vòng đời app.
+final renewal = ProRenewalController(store: store);
+final lifecycle = AppLifecycleListener(onStateChange: renewal.handleAppLifecycleState);
 await maybeShowProRenewal(context, controller: renewal, state: status, onRenew: openRenew);
+
+// 6. Màn mua Pro (3.7.3) - chỉ mở từ Cài đặt, Giới thiệu, hoặc nút của hộp thoại 7.6.
+if (await showProPurchaseSheet(
+  context,
+  benefits: {ProBenefit.badge, ProBenefit.proTheme},   // CHỈ quyền lợi đang chạy thật trong app
+  price: isPlayBuild ? playPrice : '490.000 ₫',          // web: giá đã gồm thuế; Play: giá cửa hàng trả về
+  onOpenPaymentPolicy: () => launchUrl(Uri.parse(TsuMindEndpoints.paymentPolicy)),
+  onOpenTerms: () => launchUrl(Uri.parse(TsuMindEndpoints.terms)),
+)) {
+  openBuy();
+}
 ```
 
 - Lựa chọn hiện/ẩn huy hiệu (`savedBadgeChoice`, PRODUCT_POLICY 4.1) do app lưu cục bộ.
-- Khoá lưu cục bộ: `tsu.licenses` (danh sách chuỗi `.tsulic`).
-- Đường mạng (`network-egress.json`): phần `.tsulic` không dùng mạng. Gói chỉ còn ba đường cũ, chỉ chạy khi app tự gọi: lấy JWS quyền lợi,
-  tải JWKS, xác nhận đăng nhập máy khác. Cả ba ngoài E1-E5 (ADR-0008), sẽ gỡ ở bản MAJOR. App mới không gọi chúng.
-
-### DPoP và JWS cho máy chủ sản phẩm
-
-```dart
-// Khoá P-256 của cài đặt này. Tốt nhất: cài DpopKey bằng kho khoá phần cứng (Keystore/Secure Enclave);
-// dự phòng: SoftwareDpopKey lưu trong kho BÍ MẬT của hệ điều hành (không phải shared_preferences).
-final dpop = DpopSigner(await SoftwareDpopKey.getOrCreate(secureStore));
-final api = TsuMindEntitlementsApi(client: client, accessToken: ..., installationId: ..., dpop: dpop);
-final repo = EntitlementsRepository(verifier: ..., store: store, fetchJws: api.fetch, dpop: dpop);
-
-// Gọi máy chủ sản phẩm nhận JWS làm thẻ (TsuMIND Sync đã ngừng từ v7.0.0): JWS > 23 giờ tự lấy mới; 401 stale ⇒ lấy mới, thử lại 1 lần.
-final url = Uri.parse('https://api.<san-pham>.${TsuMindEndpoints.domain}/v1/...');
-final res = await repo.sendWithServerJws(
-  (jws) async => client.get(url, headers: await repo.serverAuthHeaders(jws, 'GET', url)),
-);
-if (res == null) { /* chưa có JWS dùng được: hoãn tính năng cần máy chủ */ }
-else if (res.statusCode == 402) { /* pro_required: hiện màn Pro, không thử lại */ }
-```
-
-- Bản Google Play: `onSeePro` `MUST` mở Play Billing, `MUST NOT` mở trang thanh toán web (PRODUCT_POLICY 4.3).
-- Đăng xuất và xoá dữ liệu cục bộ: `repo.clear()` + `InstallationId.clear(store)`.
-- Mỗi lần khởi động (gọi lại vô hại): `removeLegacyLocalKeys(store)` - xoá khoá ProNotice cũ (PRODUCT_POLICY 7.3) và
-  `tsu.signin_reminder.*` của lời nhắc LG3 (AUTH_AND_ACCOUNT 14.4.2 điểm 6, từ v0.11.0).
-- Khoá lưu cục bộ: `tsu.installation_id`, `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.pro_expired.notified_until` (7.6), `tsu.pro_renewal.seen_pro_until` (nội bộ: thiết bị từng thấy Pro còn hạn);
-  kho bí mật: `tsu.dpop.key` (chỉ khi dùng `SoftwareDpopKey`).
-
-### Mục Tài khoản trong Cài đặt (từ v0.11.0, AUTH_AND_ACCOUNT 14.4)
-
-```dart
-TsuAccountTile(
-  state: session == null
-      ? (sessionExpired ? TsuAccountState.sessionExpired : TsuAccountState.signedOut)
-      : TsuAccountState.signedIn,
-  displayName: session?.name,
-  email: session?.email,
-  status: session?.status ?? TsuAccountStatus.active, // do IdP trả, KHÔNG tự suy luận
-  statusReason: session?.statusReason,
-  onAppeal: () => openInSystemBrowser(appealUrl),
-  onSignIn: startOidcInSystemBrowser, // PKCE S256 + state + nonce, KHÔNG WebView
-  onOpenAccountPage: () => openInSystemBrowser(accountPageUrl),
-  onOpenWhy: () => openInSystemBrowser(TsuAccountStrings.whyUrl),
-  onSignOut: signOut,
-  onDeleteAccount: requestAccountDeletion,
-)
-```
-
-- Chỉ đặt trong Cài đặt (hoặc sau biểu tượng người dùng). `MUST NOT` tự mở bất kỳ bề mặt mời đăng nhập nào (N1-N6).
-- Chức năng cần tài khoản (mua Pro, Ủng hộ, hồ sơ, báo cáo gắn tài khoản) gọi thẳng `startOidcInSystemBrowser` khi người
-  dùng bấm chức năng đó (14.4.2 điểm 2); app không dựng màn/hộp chọn lối vào (mục 2.1).
-
-### Xác nhận đăng nhập máy khác bằng QR - vai xác nhận Đ2 (từ v0.5.0)
-
-App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsumind.xd` (xin IdP
-cấp - phiếu điều phối) và app xin scope đó lúc đăng nhập. Từ 01/12/2026 IdP công bố `tsumind.entitlements`/`tsumind.xd`
-song song tên cũ `tsudev.*` tới TM11 (TMNC-EXCEPTION: tên scope do IdP quy định), cùng quyền; client có một tên xin được
-tên kia. App mới xin tên `tsumind.*`; JSON 403 vẫn trả tên cũ trong `scope`, `WWW-Authenticate` liệt kê cả hai.
-
-Từ v0.12.0 `TsuXdLink.parse` nhận đúng hai tiền tố viết cứng `TsuXdLink.hosts` - tên miền cũ và `tsumind.com`
-(CROSS_DEVICE_LOGIN 4.0, giai đoạn chuyển D-15), không phụ thuộc `--dart-define`; subdomain, cổng khác, host lạ bị từ chối.
-
-```dart
-final link = TsuXdLink.parse(await scanQr());
-if (link == null) return showError('Mã QR này không phải của TsuMIND.');
-if (link.flow == TsuXdFlow.push) return openInSystemBrowser(link.uri); // Đ1: app là thiết bị mới
-Navigator.push(context, MaterialPageRoute(builder: (_) => TsuXdApproveScreen(
-  link: link,
-  approver: TsuXdApprover(accessToken: auth.freshAccessToken), // scope tsumind.xd
-  unlock: () => appLock.authenticate(reason: 'Xác nhận đăng nhập máy khác'), // BẮT BUỘC (T8)
-)));
-```
-
-`unlock` trả `true` chỉ khi người dùng mở khoá được (vd. `local_auth` hay khoá ứng dụng sẵn có). Gói không tự kéo
-`local_auth`.
+- Bản Google Play: `onRenew`/mua `MUST` mở Play Billing, `MUST NOT` mở trang thanh toán web (PRODUCT_POLICY 4.3).
+- `removeLegacyLocalKeys(store)` xoá: `tsu.pro_notice.last_shown` (7.3), `tsu.signin_reminder.*` (AUTH_AND_ACCOUNT 14.4.2 điểm 6),
+  `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.installation_id` (ADR-0008, từ v1.0.0). Khoá `tsu.dpop.key` ở kho bí mật của
+  hệ điều hành (chỉ có khi app từng dùng `SoftwareDpopKey`) do app tự xoá.
+- Khoá lưu cục bộ: `tsu.licenses` (danh sách chuỗi `.tsulic`), `tsu.pro_expired.notified_until` (7.6), `tsu.pro_renewal.seen_pro_until`
+  (nội bộ: thiết bị từng thấy Pro còn hạn).
 
 ### Thanh điều hướng không bị biểu tượng trắng (từ v0.3.0)
 
@@ -219,7 +118,7 @@ flutter pub get
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --fatal-infos
 dart run scripts/gen_pro_themes.dart   # sinh lại chủ đề Pro sau khi sync bộ quy ước (test bắt lệch)
-flutter test                    # 173 test, gồm golden Sáng/Tối, khổ hẹp/rộng và fuzz bộ kiểm JWS
+flutter test                    # gồm golden Sáng/Tối, khổ hẹp/rộng và fuzz bộ kiểm `.tsulic`
 ```
 
 Golden chỉ khớp trên Linux với đúng Flutter ghim trong CI (`3.47.8`); phông Roboto lấy từ Flutter SDK lúc test.
@@ -235,20 +134,16 @@ Practices: [`docs/best-practices.json`](docs/best-practices.json).
   aware, with screen reader labels in Vietnamese and English.
 - **Pro renewal** (`ProRenewal*`): the Pro renewal / expiry reminders, with the exact policy texts in Vietnamese and
   English.
-- **Account tile** (`TsuAccountTile`): the passive Settings › Account entry - neutral "Not signed in" status, a "Sign in
-  with browser" button and "Open account page", "Why sign in?", server-provided `restricted`/`suspended` status. It never
-  shows itself. The old sign-in reminder and `TsuSignInScreen` (deprecated since 0.11.0) were removed in TM11.
 - **Pro purchase sheet** (`ProPurchaseSheet`, `showProPurchaseSheet`): TsuMIND apps are free and projects labelled OPEN
   publish their source code; Pro is an optional plan to support the author. The sheet shows the positioning sentence, the benefits that actually work in
   the app, the 1-year non-renewing terms and an unticked confirmation box that enables the buy button.
 - **Pro themes** (`TsuProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame`): the five Pro colour themes generated from
   the standards' `pro-themes.json` (WCAG-checked), a Settings → Appearance picker and a gradient avatar frame. High
   contrast always wins; without Pro the app keeps its default colours.
-- **Entitlements** (`EntitlementVerifier`, `EntitlementsRepository`): verifies the ES256-signed entitlement JWS from
-  the TsuMIND IdP (`TsuMindEndpoints`) against its JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), caches it for at most 7 days and falls back
-  to the free tier on any error; `jwsForServer()` for product servers.
-- **DPoP** (`DpopSigner`, RFC 9449 / RFC 7638) with a per-installation P-256 key, and a random 128-bit
-  **installation id**.
+- **On-device entitlements** (`TsuLicenseVerifier`, `TsuLicenseStore`, `TsuProStatus`): offline Ed25519 `.tsulic`
+  licences checked against public keys pinned by the app, merged with the store state. No network, no account, no
+  installation id (ADR-0008). The former JWS/JWKS, DPoP, installation id, cross-device sign-in and account tile were
+  removed in 1.0.0.
 
 Install by pinning a git tag in the app's `pubspec.yaml` (see *Cài* above). Build and test with `flutter pub get`,
 `flutter analyze --fatal-infos` and `flutter test`; details in [CONTRIBUTING.md](CONTRIBUTING.md). Report

@@ -5,7 +5,7 @@ import 'package:cryptography/cryptography.dart'
     show KeyPairType, Signature, SimplePublicKey;
 import 'package:cryptography/dart.dart' show DartEd25519, DartSha512;
 
-import '../entitlements/base64url.dart';
+import 'base64url.dart';
 
 /// Loại giấy phép (`kind`).
 enum TsuLicenseKind { pro, donor }

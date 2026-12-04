@@ -5,25 +5,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tsumind_ui/tsumind_ui.dart';
 
-import 'support/jws_fixture.dart';
+import 'support/fixture.dart';
 
-/// Trạng thái quyền lợi qua đúng đường thật: JWS ký → repository → verifier.
-/// JWS mới mỗi lần mở app (`iat` = [now], sống 7 ngày).
-Future<EntitlementState> stateAt(
-  DateTime now, {
-  DateTime? proUntil,
-  bool offline = false,
-  String? cachedJws,
-}) {
-  final jws = cachedJws ?? signerA.sign(claims(iat: now, proUntil: proUntil));
-  return EntitlementsRepository(
-    verifier: testVerifier(),
-    store: InMemoryKeyValueStore({EntitlementsRepository.cacheKey: jws}),
-    fetchJws: () async =>
-        offline ? throw const SocketException('offline') : jws,
-    clock: () => now,
-  ).refresh();
-}
+/// Quyền lợi trên thiết bị (`.tsulic`/cửa hàng, ADR-0008) đọc lúc mở app ở [now].
+/// Giữ dạng `Future` như lúc đọc kho thật ([TsuLicenseStore.status]).
+Future<TsuProTerm> stateAt(DateTime now, {DateTime? proUntil}) async =>
+    TsuProStatus(proUntil: proUntil);
 
 void main() {
   group('PRODUCT_POLICY 7.6 - 6 ca bắt buộc', () {
@@ -148,21 +135,23 @@ void main() {
       expect(e2, ProRenewalDecision.expired(proUntil: second));
     });
 
-    test('6. ngoại tuyến với JWS hết hạn ⇒ không nhắc, không lỗi', () async {
-      final until = testNow.add(const Duration(days: 3));
-      final old = signerA.sign(claims(iat: testNow, proUntil: until));
-      expect(
-        (await c.check(await stateAt(now, cachedJws: old)))?.kind,
-        ProRenewalKind.reminder,
-      );
-      // 8 ngày sau, ngoại tuyến: JWS đệm quá exp ⇒ miễn phí, không hiện gì
-      // (kể cả báo hết kỳ - không có JWS còn hạn).
-      now = testNow.add(const Duration(days: 8));
-      coldStart();
-      final s = await stateAt(now, cachedJws: old, offline: true);
-      expect(s.source, EntitlementSource.none);
-      expect(await c.check(s), isNull);
-    });
+    test(
+      '6. quyền lợi hết hạn khi ngoại tuyến ⇒ không nhắc, không lỗi',
+      () async {
+        final until = testNow.add(const Duration(days: 3));
+        expect(
+          (await c.check(await stateAt(now, proUntil: until)))?.kind,
+          ProRenewalKind.reminder,
+        );
+        // 8 ngày sau, ngoại tuyến: `.tsulic` bị thu hồi theo bản kê đã lưu, hoặc cửa
+        // hàng không trả được giao dịch ⇒ không còn thời hạn ⇒ không hiện gì.
+        now = testNow.add(const Duration(days: 8));
+        coldStart();
+        expect(await c.check(await stateAt(now)), isNull);
+        // Cửa hàng báo còn Pro nhưng không có ngày hết hạn (Play Billing) ⇒ không nhắc.
+        expect(await c.check(const TsuProStatus.activeNow()), isNull);
+      },
+    );
   });
 
   group('điều kiện phụ', () {

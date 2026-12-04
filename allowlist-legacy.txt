@@ -17,6 +17,5 @@
 ^docs/adr/0001-[^:]*:[0-9]\+:.*Một gói `tsudev_ui`
 # Ghi chú chuyển đổi tên (nêu tên cũ để người dùng gói biết cách đổi).
 ^\(AGENTS\.md\|NOTICE\|README\.md\):[0-9]\+:.*\(formerly\|trước là\|Đổi tên từ\|TsudevEntitlementsApi. →\|compat/tsudev_ui\)
-^docs/best-practices\.\(json\|md\):[0-9]\+:.*https://tsudev\.com, moving to
 # Kế hoạch chuyển đổi (nêu tên cũ có chủ đích).
 ^docs/PLAN\.md:

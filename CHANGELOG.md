@@ -4,14 +4,23 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
-### PHÁ VỠ (TM11 - bản MAJOR; chỉ phát hành khi mọi app Flutter đã gỡ các API dưới)
+### PHÁ VỠ (bản MAJOR, TM11 + NB1; chỉ phát hành khi qulythuchi và sound-db báo xong phiếu HD-0012/HD-0013)
 
+- Gói KHÔNG còn gọi mạng (ADR-0008): bỏ JWS quyền lợi `Entitlement`, `EntitlementVerifier`, `EntitlementException`, `EntitlementError`,
+  `EntitlementsRepository`, `EntitlementState`, `EntitlementSource`, `EntitlementsHttpException`, `TsuMindEntitlementsApi` (`jwsForServer`, `sendWithServerJws`, `serverAuthHeaders`); JWKS `DiscoveryJwks`,
+  `StaticJwks`, `JwksSource`, `Es256PublicKey`, `parseJwks`; DPoP `DpopSigner`, `DpopKey`, `SoftwareDpopKey`, `jwkThumbprint`; mã cài đặt `InstallationId`;
+  đăng nhập chéo thiết bị `TsuXdLink`, `TsuXdFlow`, `TsuXdApprover`, `TsuXdApproveScreen`,
+  `TsuXdCode`, `TsuXdException`, `TsuXdRequester`, `TsuXdStrings`; mục Tài khoản `TsuAccountTile`,
+  `TsuAccountState`, `TsuAccountStatus`, `TsuAccountStrings`. Thay bằng `TsuLicenseStore` + `TsuProStatus` (từ v0.14.0).
+- `TsuMindEndpoints` chỉ còn `domain`, `nextDomain`, `origin`, `paymentPolicy`, `terms` (bỏ `legacyDomain`, `oidcIssuer`,
+  `entitlements`, `privacySignIn`).
+- Bỏ phụ thuộc `http`, `pointycastle`.
+- `removeLegacyLocalKeys` xoá thêm `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.installation_id` (`legacyAccountKeys`).
 - Bỏ gói tương thích `compat/tsudev_ui` (TMNC-EXCEPTION: tên gói cũ). App import `package:tsumind_ui/tsumind_ui.dart`.
-- Bỏ `typedef TsudevEntitlementsApi` (dùng `TsuMindEntitlementsApi`), getter `TsuXdStrings.notTsudev` (dùng `notTsuMind`),
-  `TsuXdLink.host` (dùng `TsuXdLink.hosts`). TMNC-EXCEPTION: tên API cũ nêu để app đổi.
+- Bỏ `typedef TsudevEntitlementsApi`, getter `TsuXdStrings.notTsudev`, `TsuXdLink.host` (TMNC-EXCEPTION: tên API cũ).
 - Bỏ `TsuSignInScreen`, `TsuSignInOption`, `TsuSignInStrings` (AUTH_AND_ACCOUNT 2.1: màn chọn lối vào chỉ cổng vẽ) và
   `TsuSignInReminder`, `SignInReminderPolicy`, `SignInReminderConditions`, `SignInReminderResult`, `SignInReminderStrings`
-  (AUTH_AND_ACCOUNT 14.4 v4.0.0, LG4). Dùng `TsuAccountTile`. `removeLegacyLocalKeys` GIỮ để xoá khoá cục bộ cũ.
+  (AUTH_AND_ACCOUNT 14.4 v4.0.0, LG4). `removeLegacyLocalKeys` GIỮ để xoá khoá cục bộ cũ.
 
 ## [0.14.0] - 04/12/2026
 
