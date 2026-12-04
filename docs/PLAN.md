@@ -42,6 +42,7 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       Phiếu bổ sung `20261201-UIF1B` (01/12/2026, ở repo `tsumind`, đã nhắn `tsudev-53`): 3 điều nghiệm thu đo được + xin mốc TM5
       (TM5 nằm trong phiếu `20261130-TM56`, còn việc 👤 OAuth callback).
       Mã SẴN: PR nháp #41 (`feat/tm7b-domain-tsumind`: domain mặc định + golden + test) - tín hiệu về thì rebase, đo lại 3 điều, gộp, phát hành MINOR.
+      04/12/2026: cả 3 điều ĐẠT (điều 3 do phiên repo `tsumind` đo 03/12, phiếu `UIF1B` mục 3, đã đóng). Còn: chủ dự án cho phép gộp #41 và phát hành.
 - [x] **Chữ hợp đồng** (v0.12.0, bộ quy ước v10.10.0, phiếu TM7XR): khi bộ quy ước đổi "TsuDEV Pro"/"Đã ủng hộ TsuDEV"/câu QR/thân 14.4.3 sang TsuMIND ⇒ đồng bộ
       `.standards`, sửa `lib/` + test cùng PR, xoá dòng allowlist tương ứng. Đề xuất đã gửi `tsumind-standards`
       (`logs/handover/20261201-TM7X_*`).

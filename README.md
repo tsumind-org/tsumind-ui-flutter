@@ -17,7 +17,7 @@ app-la-ban, lotus-share) dùng đúng một bản:
 | `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsuMindEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
 | `TsuLicenseVerifier`, `TsuLicense` | PRODUCT_POLICY 7.4, ADR-0002 | Kiểm giấy phép ngoại tuyến `.tsulic` (Ed25519, không mạng): khoá công khai do app ghim, `product`, `revoked_lic`; quyền Pro theo `isProActive(now)` |
 | `DpopSigner`, `DpopKey`, `SoftwareDpopKey` | PRODUCT_POLICY 7.4, RFC 9449/7638 | Bằng chứng DPoP bằng khoá P-256 riêng mỗi cài đặt; thumbprint `cnf.jkt` |
-| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); hôm nay `tsudev.com`, chuyển `tsumind.com` khi tên miền mới phục vụ (TMNC-EXCEPTION) |
+| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); mặc định `tsumind.com` (issuer theo host, TM5); tên miền cũ vẫn phục vụ issuer cũ tới TM11, quay về bằng `--dart-define=TSUMIND_DOMAIN` (TMNC-EXCEPTION) |
 | `InstallationId` | AUTH_AND_ACCOUNT 14.3 | Mã cài đặt ngẫu nhiên 128 bit, base64url 22 ký tự, header `X-Tsu-Installation` |
 
 Giấy phép: **AGPL-3.0-only** (như bộ hệ TsuMIND). Bộ quy ước: `.standards-version`.

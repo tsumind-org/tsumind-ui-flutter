@@ -33,4 +33,4 @@ TM5b (#457 `1101113`, ADR-0006 repo tsumind) đã lên production 03/12/2026: **
   (#460, #463 - trang đồng ý chưa từng hoàn tất từ 27/11; app nào thử đăng nhập trong khoảng đó đều kẹt ở "Cho phép"). Repo nhận tự
   quyết đổi mặc định issuer; chi tiết `tsumind-org/tsumind` `logs/handover/20261201-UIF1B_*.md` mục 3.
 
-**Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Đã đo discovery: issuer `https://tsumind.com/oidc`. CHƯA đo điều 3 (authorize + PKCE bằng app mẫu). PR #41 chờ gộp.
+**Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Đã đo discovery: issuer `https://tsumind.com/oidc`. Điều 3 đã đạt theo kết quả 03/12 ở trên, không phải đo lại. PR #41 chờ chủ dự án cho phép gộp.
