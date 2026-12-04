@@ -4,6 +4,10 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- `TsuLicenseVerifier`, `TsuLicense`: kiểm giấy phép ngoại tuyến `.tsulic` (PRODUCT_POLICY 7.4, ADR-0002). Phụ thuộc mới: `cryptography`.
+
 ### Đổi
 
 - Tài liệu + chú thích: scope OIDC khuyến nghị `tsumind.entitlements`/`tsumind.xd` (IdP công bố 01/12/2026, phiếu UIF1R);

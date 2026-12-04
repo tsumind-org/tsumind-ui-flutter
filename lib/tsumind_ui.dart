@@ -11,6 +11,7 @@ export 'src/entitlements/entitlements_repository.dart';
 export 'src/entitlements/jwks.dart'
     show DiscoveryJwks, Es256PublicKey, JwksSource, StaticJwks, parseJwks;
 export 'src/installation/installation_id.dart';
+export 'src/license/tsu_license.dart';
 export 'src/pro_purchase/pro_purchase.dart';
 export 'src/pro_theme/tsu_pro_theme.dart';
 export 'src/pro_theme/tsu_pro_widgets.dart';

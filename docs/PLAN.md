@@ -70,8 +70,8 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
 Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_repository.dart` (JWS quyền lợi), `entitlements/jwks.dart`
 (JWKS), `sign_in/tsu_xd_approver.dart` (đăng nhập chéo thiết bị). Cả ba ngoài E1-E5; hợp đồng JWS/DPoP là LỊCH SỬ (`PRODUCT_POLICY.md` 7.4.1).
 
-- [ ] ADR chọn thư viện Ed25519 cho Dart (so phụ thuộc, bảo trì, vector RFC 8032).
-- [ ] Bộ kiểm `.tsulic` ngoại tuyến (`PRODUCT_POLICY.md` 7.4): khoá công khai do app truyền vào, kiểm `product`, `pro_until`, `revoked_lic`.
+- [x] ADR chọn thư viện Ed25519 cho Dart (so phụ thuộc, bảo trì, vector RFC 8032) - `docs/adr/0002-*.md`: `cryptography`.
+- [x] Bộ kiểm `.tsulic` ngoại tuyến (`PRODUCT_POLICY.md` 7.4): khoá công khai do app truyền vào, kiểm `product`, `pro_until`, `revoked_lic`.
       Khoá ký thật do chủ dự án giữ; test chỉ dùng khoá giả.
 - [ ] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS.
 - [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
