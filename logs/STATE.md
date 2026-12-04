@@ -7,8 +7,6 @@
 
 - [ ] **TL3** (02/12/2026, từ tsulink): màn "Đồng bộ thiết bị" trong `tsumind_ui` dùng `tsulink` v0.8.1 (QR + so 6 số, đồng bộ,
   `.tsubak`) - phiếu `logs/handover/20261202-TL3_man-dong-bo-thiet-bi-tsumind-ui.md`. Phiên repo này nhận khi mở phiên.
-- [ ] **NN1** (02/12/2026, từ điều phối): ngôn ngữ mạnh / nền tảng theo giai đoạn / website riêng (bộ quy ước v11.0.0-v11.1.0) -
-  phiếu `logs/handover/20261202-NN1_ngon-ngu-manh-nen-tang-theo-giai-doan-website-rieng.md`; đồng bộ `.standards` lên `v11.3.0`.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
   của mỗi repo (phiếu con PRO1 mục 6) - việc của phiên từng repo, không làm ở đây.
 - [ ] Repo sản phẩm nâng `ref: v0.2.0` và gắn `maybeShowProRenewal` (7.6), `jwsForServer`/DPoP khi có đồng bộ - việc
@@ -20,6 +18,10 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 - NN1 + UT1 đóng: đồng bộ bộ quy ước v13.36.0; thêm `docs/ARCHITECTURE.md` (nền tảng: không áp dụng - thư viện),
+  `docs/THREAT_MODEL.md` (STRIDE), AGENTS.md B.1 đủ dòng mẫu. NB1 mục cuối: mã ở PR nháp #40 (CI xanh), chờ HD-0012/HD-0013.
+  Phiếu tsumind-standards `HD-0015` (ủy quyền toàn phần cho agent, mẫu quyền máy) đã gửi, đã nhận (PR #284 bộ quy ước).
 
 - 04/12/2026 - NB1: phát hành v0.14.0 (PR #51, tag + Release), `network-egress.json` đạt cổng. Phiếu đã gửi: qulythuchi `HD-0012`
   (phiên không chạy - phiếu nằm sẵn trong repo, chưa commit), sound-db `HD-0013` (đã nhắn `sound-db-65`). Phase NB1 còn đúng một mục,

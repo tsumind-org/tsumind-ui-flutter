@@ -1,4 +1,4 @@
-# PHÂN PHỐI VÀ CÀI ĐẶT BẰNG LỆNH (v1.6.0)
+# PHÂN PHỐI VÀ CÀI ĐẶT BẰNG LỆNH (v1.6.2)
 
 > Mọi app/tool TsuMIND có bản cài cho máy tính `SHOULD` cài được bằng **một lệnh terminal** qua trình quản lý gói
 > chính thống của từng hệ điều hành, với gói do chính TsuMIND đóng gói, ký và kiểm. Tài liệu này quy định kênh,
@@ -37,7 +37,7 @@ sẽ thành bản cũ có lỗ hổng mà người dùng vẫn tải.
 | Kênh | Khuôn | Ví dụ |
 | --- | --- | --- |
 | winget `PackageIdentifier` | `tsumind.<TenChuan>` (từ v1.5.0; bảng tên chuẩn `NAMING_CONVENTION.md`) | `tsumind.TsuTramon`, `tsumind.TsuFiles` |
-| Scoop, Homebrew, APT, RPM | `tsumind-<ten>` chữ thường, gạch nối ASCII; gói đã công bố `tsudev-<ten>` giữ theo mục 2.2 | `tsumind-<ten>` |
+| Scoop, Homebrew, APT, RPM | `tsumind-<ten>` chữ thường, gạch nối ASCII; gói đã công bố `tsudev-<ten>` giữ theo mục 2.2; khuôn mới chỉ áp cho gói tạo mới | gói mới `tsumind-<ten>`; đang có `tsudev-files`, `tsudev-sound-db` |
 | Scoop, Homebrew, APT, RPM - sản phẩm có **thương hiệu riêng** (mục 2.1) | tên thương hiệu chữ thường, gạch nối ASCII | `tsuswico`, `tsucontact`, `lotus-share` |
 | Android `applicationId` | `com.tsumind.<ten>`; mã đã phát hành `com.tsudev.<ten>` đổi theo `TSUMIND_MIGRATION.md` mục 0.5 | `com.tsumind.lotus` |
 
@@ -149,7 +149,7 @@ Không viết tay manifest từng kênh rồi để lệch nhau. Tệp sinh ra g
 3. Kho APT/RPM `MUST` ký bằng khóa GPG riêng cho kho (không dùng chung khóa ký APK, khóa cập nhật app hay khóa cá
    nhân). Khóa chính giữ ngoại tuyến bởi chủ project; CI chỉ giữ **khóa con ký** (subkey, hạn 2 năm) trong secret
    của GitHub Environment `packages` có bật yêu cầu duyệt. Khóa công khai công bố tại
-   `https://pkg.tsumind.com/tsudev-archive-keyring.gpg` và vân tay ghi trên trang `/apps` của tsumind.com.
+   `https://pkg.tsumind.com/tsumind-archive-keyring.gpg` (bản `.asc` cùng chỗ) và vân tay ghi trên trang `/apps` của tsumind.com.
 4. Windows chưa có chứng thư Authenticode thì SmartScreen vẫn cảnh báo; trang tải `MUST` nói rõ điều này và chỉ
    cách kiểm `SHA256SUMS`. Ký Authenticode miễn phí qua SignPath Foundation chỉ áp dụng cho repo có giấy phép OSI.
 
@@ -157,18 +157,21 @@ Không viết tay manifest từng kênh rồi để lệch nhau. Tệp sinh ra g
 
 - Lưu trên **Cloudflare R2** (gói miễn phí 10 GB, không tính phí băng thông ra) gắn tên miền `pkg.tsumind.com`;
   không cần máy chủ.
-- Host cũ `pkg.tsudev.com` chạy song song, `MUST NOT` đặt 301: máy đã thêm kho vẫn gọi mọi đường dẫn ở đó. Tên tệp `tsudev-archive-keyring.gpg` <!-- TMNC-EXCEPTION -->
-  và `rpm/tsudev.repo` giữ nguyên tới khi tệp tên `tsumind` được xuất bản (linux-packages báo).
+- Host cũ `pkg.tsudev.com` chạy song song, `MUST NOT` đặt 301: máy đã thêm kho vẫn gọi mọi đường dẫn ở đó. Tên tệp khoá và kho RPM mới:
+  `tsumind-archive-keyring.gpg`/`.asc`, `rpm/tsumind.repo` (đã xuất bản 04/12/2026, khoá giống từng byte bản cũ). Tên cũ vẫn phục vụ tới
+  Phase LP3 của linux-packages; tài liệu mới chỉ dùng tên mới.
 - Gói `.deb` / `.rpm` dựng bằng **nfpm** từ chính bản build Linux đã phát hành (không build lại), siêu dữ liệu kho
   sinh bằng `apt-ftparchive` (APT, ký `InRelease` + `Release.gpg`) và `createrepo_c` (RPM, ký `repomd.xml.asc`).
 - Lệnh thêm kho in trên website, dạng `signed-by` (không dùng `apt-key` đã bỏ):
 
 ```bash
-curl -fsSL https://pkg.tsumind.com/tsudev-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] https://pkg.tsumind.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsudev.list
-sudo apt update && sudo apt install tsudev-<ten>
+curl -fsSL https://pkg.tsumind.com/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list
+sudo apt update && sudo apt install lotus-share
 ```
 
+- Tên gói in trên website lấy từ `https://pkg.tsumind.com/catalog.json`, không suy từ khuôn: gói `tsudev-*` đang đóng băng theo ADR-0009 giữ
+  tên tới khi Linux mở lại (phiếu LO-0013).
 - Kho giữ **3 phiên bản gần nhất** mỗi gói; bản cũ hơn vẫn tải được từ GitHub Releases.
 - Đẩy lên R2 qua **API tương thích S3** bằng khóa R2 phạm vi một bucket (không dùng token Cloudflare toàn tài khoản).
 

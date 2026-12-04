@@ -41,6 +41,11 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Loại**: thư viện (gói Dart/Flutter `tsumind_ui`, trước là `tsudev_ui` - gói tương thích `compat/tsudev_ui`), dùng chung cho qulythuchi, tsuscan, sound-db, app-la-ban,
   lotus-share qua git dependency ghim tag/commit.
 - **Stack**: Flutter 3.47.8 (Dart 3.13), `pointycastle` (ECDSA P-256), `http`. Chi tiết: `docs/adr/0001-*.md`.
+- **Thứ tự nền tảng** (ADR-0009, `LANGUAGE_SELECTION.md` 5.3): không áp dụng (thư viện, không phát hành theo nền tảng); không job
+  dựng/đóng gói Linux/macOS/iOS. Chi tiết `docs/ARCHITECTURE.md`.
+- **Đường mạng** (ADR-0008): khai ở `network-egress.json`; ba đường cũ (JWS, JWKS, XD) gỡ ở bản MAJOR (PR #40).
+- **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): không áp dụng (thư viện).
+- **Token nền tảng** (`SECURITY_BASELINE.md` 12.6): không dùng (không deploy).
 - **Mức phân loại dữ liệu cao nhất**: D1 (JWS quyền lợi chứa `sub`, mã cài đặt) - không xử lý D2+.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND.
 

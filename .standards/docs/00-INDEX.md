@@ -29,6 +29,8 @@
   giao diện/bố cục (G) và lựa chọn quan trọng (Q). Chi tiết: [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md) mục 6.5.
 - [ADR-0019](adr/0019-agent-tu-xoay-bi-mat.md) - **agent tự xoay bí mật nhóm A/B ngay, bảo mật ưu tiên tuyệt đối**; nhóm C chủ dự án chỉ
   làm bước web, nhóm D (khoá ký) chỉ chủ dự án. Chi tiết: [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md) mục 12.3.
+- [ADR-0020](adr/0020-agent-tu-duyet-gop-ca-lan-c.md) - **agent tự duyệt và tự gộp mọi PR của máy, kể cả làn C** (cổng, workflow, cấu hình
+  ký) sau rà độc lập bằng subagent opus; PR của tài khoản ngoài máy báo chủ dự án ngay.
 - Các ADR khác: [`adr/`](adr/) (0001-0007, 0013-0017).
 
 ## Đọc theo vai trò
@@ -132,7 +134,7 @@
 | [`APP_INTEGRITY.md`](APP_INTEGRITY.md) | Toàn vẹn ứng dụng: bản kê có chữ ký, bắt buộc cập nhật (modal khoá), huy hiệu bản cũ, cập nhật một chạm, làm rối mã PRIVATE an toàn với antivirus | Bất khả xâm phạm |
 | [`INSTALL_LOCATIONS.md`](INSTALL_LOCATIONS.md) | Vị trí cài đặt và dữ liệu chuẩn: cài theo người dùng (không UAC), thư mục `TsuMIND\<Sp>` theo hệ điều hành, cấm Documents/OneDrive, tắt sao lưu đám mây | Bất khả xâm phạm |
 | [`CONTROL_PLANE.md`](CONTROL_PLANE.md) | Trạm điều hành `console.tsumind.com` (Cloudflare Access + 7 lớp khoá) và cổng xác thực tập trung `id.tsumind.com`; website công khai chỉ đọc; hợp đồng điều hành website sản phẩm | Bất khả xâm phạm |
-| [`DISK_AND_WSL_SAFETY.md`](DISK_AND_WSL_SAFETY.md) | An toàn ổ đĩa/VHDX/WSL: tiền kiểm, chờ có điều kiện, nhật ký TRƯỚC/SAU; agent không tắt WSL của chính mình; mục 5 terminal và tải máy (hàng đợi `nang`, tmux + `da`, `.wslconfig`) | Bất khả xâm phạm |
+| [`DISK_AND_WSL_SAFETY.md`](DISK_AND_WSL_SAFETY.md) | An toàn ổ đĩa/VHDX/WSL: tiền kiểm, chờ có điều kiện, nhật ký TRƯỚC/SAU; agent không tắt WSL của chính mình; mục 5 terminal và tải máy (hàng đợi `nang`, tmux tối giản + `da` + báo "cần xem", `.wslconfig`) | Bất khả xâm phạm |
 | [`LOCAL_SYNC.md`](LOCAL_SYNC.md) | TsuLink: đồng bộ trực tiếp giữa thiết bị qua Wi-Fi nội bộ/Bluetooth/QR, không internet; sao lưu `.tsubak` | Bất khả xâm phạm |
 | [`STORE_SUBMISSION.md`](STORE_SUBMISSION.md) | Nộp duyệt cửa hàng/nền tảng: phiên agent điền biểu mẫu trên trình duyệt | Bất khả xâm phạm |
 | [`CERTIFICATION.md`](CERTIFICATION.md) | Huy hiệu/chứng nhận/nhãn hiệu/bản quyền: danh mục theo loại sản phẩm, Kế hoạch huy hiệu, hồ sơ trong repo, sổ hồ sơ OpenSSF (ADR-0012) | Bất khả xâm phạm |
