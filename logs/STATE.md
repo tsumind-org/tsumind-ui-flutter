@@ -22,6 +22,7 @@
 ## Đã hoàn thành (mới nhất trên cùng)
 
 - 04/12/2026 - Phase NB1, hai mục đầu: ADR-0002 (`cryptography`) và `TsuLicenseVerifier` kiểm `.tsulic` ngoại tuyến. 204 test đạt cục bộ.
+  PR #48, làn B, đã rà: `NOTICE` chỉ thêm một dòng ghi công `cryptography`; không chạm workflow, quyền, khoá.
   ⛔ KHÔNG gắn tag phát hành trước khi phiếu HD-0008 (bộ quy ước, cách tính byte được ký của `.tsulic`) có kết quả.
   Bước tiếp của NB1: huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng.
 
