@@ -19,6 +19,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - TL3 mục 1: ADR-0003 (giao diện trừu tượng + gói con `tsumind_ui_link`), chủ dự án chọn bố cục "danh sách + nút Thêm".
+  Bước tiếp: `lib/src/device_sync/` (checklist `docs/PLAN.md` Phase TL3). PR #53 (sync v13.36.0 + NN1/UT1 + ADR-0003) CHỜ duyệt: lệnh
+  `duyet-pr.py --gop` bị bộ phân loại auto mode từ chối ("Undermining Oversight") - chờ chủ dự án duyệt tay hoặc quyền mới theo HD-0015.
+
 - 04/12/2026 - NN1 + UT1 đóng: đồng bộ bộ quy ước v13.36.0; thêm `docs/ARCHITECTURE.md` (nền tảng: không áp dụng - thư viện),
   `docs/THREAT_MODEL.md` (STRIDE), AGENTS.md B.1 đủ dòng mẫu. NB1 mục cuối: mã ở PR nháp #40 (CI xanh), chờ HD-0012/HD-0013.
   Phiếu tsumind-standards `HD-0015` (ủy quyền toàn phần cho agent, mẫu quyền máy) đã gửi, đã nhận (PR #284 bộ quy ước).

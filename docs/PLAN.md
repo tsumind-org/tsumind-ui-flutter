@@ -85,7 +85,18 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 
 ## Phase TL3 - Màn "Đồng bộ thiết bị" (phiếu `20261202-TL3`, `HD-0005`)
 
-- [ ] Chốt giao diện Dart trừu tượng theo HD-0005 (không buộc vào `LinkNode`), rồi dựng màn theo phiếu TL3.
+- [x] Chốt kiến trúc + bố cục: ADR-0003 (giao diện `TsuLinkController` trong `tsumind_ui`, gói con `packages/tsumind_ui_link` bọc `LinkNode`
+      `tsulink` v0.11.0). Chủ dự án chọn bố cục "danh sách + nút Thêm" (04/12/2026).
+- [ ] `lib/src/device_sync/`: kiểu Dart thuần + `TsuLinkController` + `TsuLinkException` (mã khớp `LinkErrorCode`), xuất từ `tsumind_ui.dart`.
+- [ ] `TsuDeviceSyncScreen` + chuỗi vi/en: máy này, danh sách (Đồng bộ + tiến độ trên dòng), Thêm thiết bị (bảng dưới: Hiện mã QR / Quét mã QR
+      qua `scanQr` app truyền), hộp thoại so 6 chữ số, ánh xạ lỗi (hết hạn, khoá 10 phút, lược đồ khác ⇒ nhắc cập nhật).
+- [ ] L4: `open()` khi hiện, `close()` khi rời màn hoặc 10 phút không hoạt động - test widget bằng controller giả.
+- [ ] Test widget đủ 5 phần + golden Sáng/Tối; `flutter analyze --fatal-infos` + test xanh.
+- [ ] `packages/tsumind_ui_link`: `LinkNodeController` (discovery ⇒ addr, `listen`/`serveOne` khi màn mở, `syncWith` ⇒ tiến độ, `LinkCancel`);
+      CI analyze gói con. Không tự cài mật mã (L7); thiếu API ⇒ phiếu ngược về tsulink.
+- [ ] README + CHANGELOG (ghi phiên bản `tsulink`), phát hành MINOR; điền phiếu TL3 mục 4, HD-0005; báo `tsulink-e0` và phiên tsuscan.
+
+Tiêu chí nghiệm thu: màn đủ 5 phần, cổng nghe đóng khi rời màn (test), analyze + test xanh, hai phiếu được báo.
 
 ## Kế hoạch huy hiệu
 
