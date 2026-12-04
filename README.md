@@ -32,7 +32,7 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.13.0
+      ref: v0.14.0
 ```
 
 **Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
@@ -42,7 +42,7 @@ dependencies:
   tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.13.0
+      ref: v0.14.0
       path: compat/tsudev_ui
 ```
 
@@ -127,6 +127,8 @@ await maybeShowProRenewal(context, controller: renewal, state: status, onRenew: 
 
 - Lựa chọn hiện/ẩn huy hiệu (`savedBadgeChoice`, PRODUCT_POLICY 4.1) do app lưu cục bộ.
 - Khoá lưu cục bộ: `tsu.licenses` (danh sách chuỗi `.tsulic`).
+- Đường mạng (`network-egress.json`): phần `.tsulic` không dùng mạng. Gói chỉ còn ba đường cũ, chỉ chạy khi app tự gọi: lấy JWS quyền lợi,
+  tải JWKS, xác nhận đăng nhập máy khác. Cả ba ngoài E1-E5 (ADR-0008), sẽ gỡ ở bản MAJOR. App mới không gọi chúng.
 
 ### DPoP và JWS cho máy chủ sản phẩm
 

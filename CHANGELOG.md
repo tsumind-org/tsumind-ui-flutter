@@ -4,6 +4,8 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.14.0] - 04/12/2026
+
 ### Thêm
 
 - `TsuProStatus`: quyền lợi trên thiết bị từ `.tsulic` hoặc cửa hàng (ADR-0008). Có `isPro`, `badge()` (lọc theo lựa chọn hiện/ẩn
@@ -11,6 +13,7 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
   có Pro, không nhắc gia hạn.
 - `TsuLicenseStore`: lưu `.tsulic` đã nhập (khoá `tsu.licenses`), kiểm lại chữ ký và `revoked_lic` mỗi lần đọc.
 - `TsuProTerm`: giao diện thời hạn Pro mà `ProRenewal*` cần.
+- `network-egress.json` (`kind: library`, không `update_hosts`); cổng `check-network-egress.sh` đạt (ADR-0008 bộ quy ước).
 
 ### Đổi
 
