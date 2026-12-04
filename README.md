@@ -16,6 +16,7 @@ app-la-ban, lotus-share) dùng đúng một bản:
 | `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuMIND Pro"); khung ảnh đại diện chuyển sắc |
 | `EntitlementVerifier`, `EntitlementsRepository`, `DiscoveryJwks`, `TsuMindEntitlementsApi` | PRODUCT_POLICY 7.4 | Kiểm JWS quyền lợi ES256 bằng JWKS (`iss`, `aud`, `exp`, `typ`, `cnf.jkt`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí; `jwsForServer()` cho máy chủ sản phẩm (`iat` ≤ 24 giờ, thử lại khi `401 stale`) |
 | `TsuLicenseVerifier`, `TsuLicense` | PRODUCT_POLICY 7.4, ADR-0002 | Kiểm giấy phép ngoại tuyến `.tsulic` (Ed25519, không mạng): khoá công khai do app ghim, `product`, `revoked_lic`; quyền Pro theo `isProActive(now)` |
+| `TsuLicenseStore`, `TsuProStatus` | PRODUCT_POLICY 3.6, 4.1, 7.4, 7.6; ADR-0008 | Quyền lợi trên thiết bị, không mạng: lưu `.tsulic` đã nhập, kiểm lại mỗi lần đọc, gộp với trạng thái cửa hàng; cấp `isPro` cho chủ đề Pro, `badge()` cho `TsuBadge`, `proUntil` cho `maybeShowProRenewal` |
 | `DpopSigner`, `DpopKey`, `SoftwareDpopKey` | PRODUCT_POLICY 7.4, RFC 9449/7638 | Bằng chứng DPoP bằng khoá P-256 riêng mỗi cài đặt; thumbprint `cnf.jkt` |
 | `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Một chỗ cấu hình tên miền (OIDC issuer, API quyền lợi, QR đăng nhập, trang chính sách); mặc định `tsumind.com` (issuer theo host, TM5); tên miền cũ vẫn phục vụ issuer cũ tới TM11, quay về bằng `--dart-define=TSUMIND_DOMAIN` (TMNC-EXCEPTION) |
 | `InstallationId` | AUTH_AND_ACCOUNT 14.3 | Mã cài đặt ngẫu nhiên 128 bit, base64url 22 ký tự, header `X-Tsu-Installation` |
@@ -96,6 +97,36 @@ if (await showProPurchaseSheet(
   isPlayBuild ? startPlayBilling('tsudev_pro', 'nam') : launchUrl(proWebUrl('qulythuchi-app'));
 }
 ```
+
+### Quyền lợi trên thiết bị, không tài khoản (từ v0.14.0, ADR-0008)
+
+Thay cho JWS ở trên (lịch sử, PRODUCT_POLICY 7.4.1). Không gọi mạng.
+
+```dart
+final licenses = TsuLicenseStore(
+  verifier: TsuLicenseVerifier(
+    product: 'qulythuchi',
+    publicKeys: {'tsu-lic-2026': kLicensePublicKey},   // khoá công khai THẬT ghim lúc dựng, không dùng khoá mẫu
+  ),
+  store: store,
+);
+final revoked = manifest.revokedLic;                    // `revoked_lic` của bản kê phiên bản ĐÃ kiểm chữ ký, lưu gần nhất
+
+// Nhập từ tệp / chuỗi dán / QR: lỗi ⇒ TsuLicenseException, không lưu gì.
+await licenses.add(text, revokedIds: revoked);
+
+// Mỗi lần mở app. Cửa hàng (Play Billing) không cho ngày hết hạn phía app ⇒ activeNow (có Pro, không nhắc gia hạn).
+var status = await licenses.status(revokedIds: revoked);
+if (playHasActivePro) status = status.merge(const TsuProStatus.activeNow());
+
+final now = DateTime.now();
+TsuNameWithBadge(name: deviceName, badge: status.badge(now, display: savedBadgeChoice), style: titleStyle);
+final pro = tsuResolveProTheme(selectedId: savedThemeId, hasPro: status.isPro(now), highContrast: hc);
+await maybeShowProRenewal(context, controller: renewal, state: status, onRenew: openRenew);
+```
+
+- Lựa chọn hiện/ẩn huy hiệu (`savedBadgeChoice`, PRODUCT_POLICY 4.1) do app lưu cục bộ.
+- Khoá lưu cục bộ: `tsu.licenses` (danh sách chuỗi `.tsulic`).
 
 ### DPoP và JWS cho máy chủ sản phẩm
 

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:pointycastle/export.dart';
 
+import '../badge/tsu_badge_kind.dart';
 import 'base64url.dart';
 import 'entitlement.dart';
 import 'jwks.dart';

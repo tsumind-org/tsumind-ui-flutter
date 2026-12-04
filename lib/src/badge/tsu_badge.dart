@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../entitlements/entitlement.dart';
+import 'tsu_badge_kind.dart';
 
 /// Màu lấy đúng từ `tsumind-standards/assets/badges/README.md` (v3.9.1).
 abstract final class TsuBadgeColors {

@@ -75,7 +75,8 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [x] Bộ kiểm `.tsulic` ngoại tuyến (`PRODUCT_POLICY.md` 7.4): khoá công khai do app truyền vào, kiểm `product`, `pro_until`, `revoked_lic`.
       Khoá ký thật do chủ dự án giữ; test chỉ dùng khoá giả.
 - [x] Chốt byte được ký theo phiếu HD-0008 (đóng 04/12/2026, bộ quy ước v13.32.0): giữ nguyên mã, thêm test vector chung.
-- [ ] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS.
+- [x] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS: `TsuProStatus`, `TsuLicenseStore`,
+      `ProRenewal*` nhận `TsuProTerm` (04/12/2026). Play Billing phía app không có ngày hết hạn ⇒ `TsuProStatus.activeNow()`.
 - [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
 - [ ] `network-egress.json` (`"kind": "library"`, `update_hosts: []`); `check-network-egress.sh` đạt.
 

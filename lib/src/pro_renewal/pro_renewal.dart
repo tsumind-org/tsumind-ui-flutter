@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../entitlements/entitlements_repository.dart';
+import '../license/tsu_pro_status.dart';
 import '../storage/key_value_store.dart';
 
 /// Loại hộp thoại của PRODUCT_POLICY 7.6.
@@ -141,7 +141,7 @@ class ProRenewalDecision {
 
   final ProRenewalKind kind;
 
-  /// `pro_until` của JWS (UTC).
+  /// `pro_until` của quyền lợi (UTC).
   final DateTime proUntil;
 
   /// `{n}` - số ngày còn lại làm tròn lên, ≥ 1 (chỉ với [ProRenewalKind.reminder]).
@@ -167,7 +167,7 @@ abstract final class ProRenewalPolicy {
   static const notifiedUntilKey = 'tsu.pro_expired.notified_until';
 
   /// `pro_until` lớn nhất mà thiết bị này từng thấy KHI Pro còn hạn (giây Unix) -
-  /// dùng cho điều kiện "JWS trước đó của thiết bị từng có Pro". Khoá nội bộ
+  /// dùng cho điều kiện "quyền lợi trước đó trên thiết bị từng có Pro". Khoá nội bộ
   /// của gói, không phải định danh hợp đồng.
   static const seenProUntilKey = 'tsu.pro_renewal.seen_pro_until';
 
@@ -192,20 +192,20 @@ abstract final class ProRenewalPolicy {
       backgroundedAt == null ||
       now.toUtc().difference(backgroundedAt.toUtc()) >= reopenAfter;
 
-  /// - Không có JWS còn hạn ⇒ không gì (coi như miễn phí, mục 3.4).
+  /// - Không có quyền lợi hợp lệ, hoặc không rõ ngày hết hạn ⇒ không gì.
   /// - Nhắc: 0 < `pro_until` - [now] ≤ 7 ngày và lần mở này chưa nhắc
   ///   ([openPending]).
   /// - Hết kỳ: `pro_until` ≤ [now], thiết bị từng thấy Pro còn hạn
   ///   ([seenProUntil] ≠ null) và chưa báo cho đúng giá trị `pro_until` này
   ///   ([notifiedUntil]).
   static ProRenewalDecision? decide({
-    required EntitlementState state,
+    required TsuProTerm state,
     required DateTime now,
     required bool openPending,
     int? notifiedUntil,
     int? seenProUntil,
   }) {
-    final proUntil = state.entitlement?.proUntil;
+    final proUntil = state.proUntil;
     if (proUntil == null) return null;
     final utcNow = now.toUtc();
     if (proUntil.isAfter(utcNow)) {
@@ -263,12 +263,12 @@ class ProRenewalController {
 
   /// Ghi nhận trạng thái quyền lợi (Pro còn hạn ⇒ nhớ thiết bị từng có Pro) rồi
   /// quyết định. Không ghi gì về "đã hiện" - gọi [markShown] khi thật sự hiện.
-  Future<ProRenewalDecision?> check(EntitlementState state) async {
+  Future<ProRenewalDecision?> check(TsuProTerm state) async {
     final now = _clock();
-    final e = state.entitlement;
+    final proUntil = state.proUntil;
     var seen = _int(await store.read(ProRenewalPolicy.seenProUntilKey));
-    if (e != null && e.isProActive(now)) {
-      final p = ProRenewalPolicy._seconds(e.proUntil!);
+    if (proUntil != null && proUntil.isAfter(now.toUtc())) {
+      final p = ProRenewalPolicy._seconds(proUntil);
       if (seen == null || p > seen) {
         await store.write(ProRenewalPolicy.seenProUntilKey, '$p');
         seen = p;
@@ -365,7 +365,7 @@ bool _isEditingText() {
 Future<ProRenewalAction?> maybeShowProRenewal(
   BuildContext context, {
   required ProRenewalController controller,
-  required EntitlementState state,
+  required TsuProTerm state,
   required VoidCallback onRenew,
   Locale? locale,
 }) async {

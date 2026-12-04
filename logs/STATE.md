@@ -21,6 +21,12 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - Phase NB1, mục "huy hiệu, chủ đề Pro, nhắc gia hạn đọc `.tsulic`/cửa hàng": `TsuProStatus`, `TsuLicenseStore`,
+  `ProRenewal*` nhận `TsuProTerm`; không phá vỡ API (CHANGELOG "Chưa phát hành", dự kiến v0.14.0). 224 test đạt cục bộ.
+  Play Billing phía app không trả ngày hết hạn (đã đọc tài liệu `Purchase`) ⇒ `TsuProStatus.activeNow()`: có Pro, không nhắc gia hạn.
+  Bước tiếp của NB1: phát hành v0.14.0, gửi phiếu `HD` cho qulythuchi + sound-db chuyển sang `.tsulic`; gỡ JWS/DPoP/đăng nhập ở bản MAJOR
+  sau khi hai app chuyển xong; `network-egress.json`.
+
 - 04/12/2026 - TM7b mục "Bật `tsumind.com`" xong: chủ dự án cho phép gộp #41 và phát hành v0.13.0. Bản này gồm cả `TsuLicenseVerifier`
   (HD-0008 đã đóng, test chạy vector chung) và bộ quy ước v13.32.0. TM7b còn TM11 (#40), chặn bởi `TsuSignInScreen` ở
   qulythuchi `onboarding.dart` (đo lại 04/12: vẫn còn). Bước tiếp: Phase NB1, mục huy hiệu + chủ đề Pro + nhắc gia hạn đọc `.tsulic`.
