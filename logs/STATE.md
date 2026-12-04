@@ -21,6 +21,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - NB1: phát hành v0.14.0 (PR #51, tag + Release), `network-egress.json` đạt cổng. Phiếu đã gửi: qulythuchi `HD-0012`
+  (phiên không chạy - phiếu nằm sẵn trong repo, chưa commit), sound-db `HD-0013` (đã nhắn `sound-db-65`). Phase NB1 còn đúng một mục,
+  CHỜ hai phiếu báo xong: gỡ JWS/JWKS/XD/mã cài đặt/đăng nhập chung bản MAJOR với TM11 (#40).
+
 - 04/12/2026 - Phase NB1, mục "huy hiệu, chủ đề Pro, nhắc gia hạn đọc `.tsulic`/cửa hàng": `TsuProStatus`, `TsuLicenseStore`,
   `ProRenewal*` nhận `TsuProTerm`; không phá vỡ API (CHANGELOG "Chưa phát hành", dự kiến v0.14.0). 224 test đạt cục bộ.
   Play Billing phía app không trả ngày hết hạn (đã đọc tài liệu `Purchase`) ⇒ `TsuProStatus.activeNow()`: có Pro, không nhắc gia hạn.
