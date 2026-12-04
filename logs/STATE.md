@@ -5,6 +5,10 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **TL3** (02/12/2026, từ tsulink): màn "Đồng bộ thiết bị" trong `tsumind_ui` dùng `tsulink` v0.8.1 (QR + so 6 số, đồng bộ,
+  `.tsubak`) - phiếu `logs/handover/20261202-TL3_man-dong-bo-thiet-bi-tsumind-ui.md`. Phiên repo này nhận khi mở phiên.
+- [ ] **NN1** (02/12/2026, từ điều phối): ngôn ngữ mạnh / nền tảng theo giai đoạn / website riêng (bộ quy ước v11.0.0-v11.1.0) -
+  phiếu `logs/handover/20261202-NN1_ngon-ngu-manh-nen-tang-theo-giai-doan-website-rieng.md`; đồng bộ `.standards` lên `v11.3.0`.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
   của mỗi repo (phiếu con PRO1 mục 6) - việc của phiên từng repo, không làm ở đây.
 - [ ] Repo sản phẩm nâng `ref: v0.2.0` và gắn `maybeShowProRenewal` (7.6), `jwsForServer`/DPoP khi có đồng bộ - việc
@@ -16,6 +20,18 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - Phiên `tsudev-ui-flutter-4c` ĐÓNG (lần 2). Chủ dự án đã thêm callback Google OAuth (`tsumind.com`, `id.tsumind.com`);
+  Turnstile đã thêm `tsumind.com`; GitHub tạm giữ cầu OAuth qua tên miền cũ. TM7b CHỜ TÍN HIỆU, mã sẵn ở PR nháp:
+  (1) #41 domain `tsumind.com` ⇐ phiếu tsumind `20261201-UIF1` mục 4.2 "issuer theo host: BẬT" (đo 3 điều ở `UIF1B` mục 1);
+  (2) #40 TM11 ⇐ qulythuchi xong LG4 màn chào (phiếu qulythuchi `UIF3`, hẹn ≤ 04/12). Phiên repo khác ghi tín hiệu vào ĐÂY.
+  Phiên sau: đo lại (`curl` discovery `tsumind.com/oidc`; `git grep TsuSignInScreen` ở qulythuchi `origin/main`), rebase PR
+  tương ứng, bỏ nháp, gộp, chọn số phiên bản (TM11: 1.0.0 hay 0.13.0 - hỏi chủ dự án), gắn tag, báo app nâng `ref`.
+  Chưa commit ở repo khác: phần bổ sung phiếu qulythuchi `UIF3` (đã nhờ `qulythuchi-8b`), phần bổ sung tsumind `UIF1C`.
+
+- 01/12/2026 - TM7b: mã của hai mục còn chờ đã SẴN dạng PR nháp - #41 (domain `tsumind.com`, chờ UIF1 "issuer theo host: BẬT")
+  và #40 (TM11 MAJOR, chờ LG4 qulythuchi ≤ 04/12). Phiên sau: nhận tín hiệu ⇒ rebase PR tương ứng, kiểm lại, bỏ nháp,
+  gộp, chọn số phiên bản, gắn tag, báo app nâng `ref`.
 
 - 01/12/2026 - TM7b: gửi phiếu chờ tín hiệu. Repo `tsumind`: `20261201-UIF1B` (issuer theo host, 3 điều nghiệm thu). Repo `qulythuchi`:
   `20261201-UIF3` (LG4 gỡ `TsuSignInScreen` trước TM11). Đã nhắn `tsudev-53`, `qulythuchi-fb`. Hai phiếu đặt ở repo đích, chưa commit.
