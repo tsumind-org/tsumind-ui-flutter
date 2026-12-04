@@ -14,4 +14,5 @@ Dependencies (fetched by pub, not bundled in this repository):
 - pointycastle (MIT, Copyright the Bouncy Castle / PointyCastle authors)
 - cryptography (Apache License 2.0, Copyright Gohilla)
 - http (BSD-3-Clause, Copyright the Dart project authors)
+- qr (BSD-3-Clause, Copyright the Dart QR project authors)
 Test-only: Roboto font is read from the Flutter SDK at test time (Apache License 2.0); it is not committed here.

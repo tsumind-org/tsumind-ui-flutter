@@ -130,6 +130,34 @@ await maybeShowProRenewal(context, controller: renewal, state: status, onRenew: 
 - Đường mạng (`network-egress.json`): phần `.tsulic` không dùng mạng. Gói chỉ còn ba đường cũ, chỉ chạy khi app tự gọi: lấy JWS quyền lợi,
   tải JWKS, xác nhận đăng nhập máy khác. Cả ba ngoài E1-E5 (ADR-0008), sẽ gỡ ở bản MAJOR. App mới không gọi chúng.
 
+### Màn "Đồng bộ thiết bị" (từ v0.15.0, LOCAL_SYNC.md mục 8, ADR-0003)
+
+Màn chung cho mọi app có đồng bộ trong mạng nội bộ: máy này, danh sách thiết bị đã ghép đôi (nút **Đồng bộ** + tiến độ trên dòng),
+nút **Thêm thiết bị** (Hiện mã QR / Quét mã QR / So mã số), hộp thoại so 6 chữ số. Màn mở cổng đồng bộ khi hiện và đóng khi rời màn,
+khi app chạy nền hoặc sau 10 phút không thao tác (L4).
+
+`tsumind_ui` chỉ có giao diện `TsuLinkController` (thuần Dart). App dùng plugin Dart `tsulink` thêm gói con cùng tag:
+
+```yaml
+  tsumind_ui_link:
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: v0.15.0
+      path: packages/tsumind_ui_link   # kéo tsulink v0.11.0
+```
+
+```dart
+await RustLib.init();
+final node = await LinkNode.open(dataDir: dir, app: 'qulythuchi', alias: tenMay, schemaVersion: 3, identity: id);
+Navigator.push(context, MaterialPageRoute(builder: (_) => TsuDeviceSyncScreen(
+  controller: LinkNodeController(node: node, alias: tenMay),
+  scanQr: (ctx) => moManQuetQr(ctx), // camera của app; bỏ trống ⇒ ẩn "Quét mã QR"
+)));
+```
+
+App có lõi Rust riêng (liên kết crate `tsulink` thẳng) tự cài `TsuLinkController` và dùng cùng màn. Lỗi mang `TsuLinkException.code`
+khớp `LinkErrorCode` của `tsulink`.
+
 ### DPoP và JWS cho máy chủ sản phẩm
 
 ```dart

@@ -4,6 +4,19 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- Màn "Đồng bộ thiết bị" `TsuDeviceSyncScreen` (LOCAL_SYNC.md mục 8, ADR-0003, phiếu TL3): máy này, danh sách thiết bị đã ghép đôi
+  (nút Đồng bộ + tiến độ trên dòng, gỡ thiết bị), nút "Thêm thiết bị" (Hiện mã QR có đếm ngược / Quét mã QR qua `scanQr` của app /
+  So mã số), hộp thoại so 6 chữ số. L4: `open()` khi hiện, `close()` khi rời màn, app chạy nền hoặc 10 phút không thao tác.
+- Giao diện thuần Dart `TsuLinkController`, `TsuLinkHost`, `TsuLinkSas`, `TsuLinkCancel`, `TsuLinkException` (mã khớp `LinkErrorCode`
+  của `tsulink` v0.11.0). `tsumind_ui` không kéo thư viện native; cài đặt bọc `tsulink` ở gói con `packages/tsumind_ui_link`.
+- `TsuQrView`: vẽ mã QR. Phụ thuộc mới: `qr` (BSD-3-Clause, thuần Dart).
+- Chuỗi của màn chỉ tiếng Việt (ADR-0021 bộ quy ước, phiếu HD-0018).
+- Gói con `packages/tsumind_ui_link` 0.15.0: `LinkNodeController` bọc `LinkNode` của `tsulink` **v0.11.0** (git tag). App dùng plugin
+  `tsulink` thêm phụ thuộc `tsumind_ui_link` (git, `path: packages/tsumind_ui_link`, cùng tag). `network-egress.json`: `local_network: true`
+  (E4 - đồng bộ trong mạng nội bộ qua `tsulink`).
+
 ## [0.14.0] - 04/12/2026
 
 ### Thêm

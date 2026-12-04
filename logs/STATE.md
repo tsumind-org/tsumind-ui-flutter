@@ -19,6 +19,13 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - TL3 mục 2-5: `lib/src/device_sync/` (giao diện `TsuLinkController` thuần Dart, `TsuDeviceSyncScreen`, `TsuQrView` dùng gói
+  `qr`), chuỗi chỉ tiếng Việt (HD-0018). Bảng "Thêm thiết bị" có thêm "So mã số" (ghi ADR-0003). L4: đóng khi rời màn, chạy nền, 10 phút
+  không thao tác - có test. 4 golden mới (Sáng/Tối, màn + hộp thoại so mã). Nhánh `feat/tl3-device-sync` (xếp trên #53).
+  Gói con `packages/tsumind_ui_link` (`LinkNodeController` bọc `LinkNode` tsulink v0.11.0, analyze sạch, bước CI mới), README, CHANGELOG,
+  `network-egress.json` `local_network: true`. 241 test đạt cục bộ. Chưa thử thật với thư viện native (cần 2 máy - bước của tsulink).
+  Bước tiếp: PR này chờ #53 gộp (chủ dự án duyệt) ⇒ phát hành v0.15.0 (MINOR) ⇒ điền phiếu TL3 mục 4 + HD-0005, nhắn tsulink + tsuscan.
+
 - 04/12/2026 - TL3 mục 1: ADR-0003 (giao diện trừu tượng + gói con `tsumind_ui_link`), chủ dự án chọn bố cục "danh sách + nút Thêm".
   Bước tiếp: `lib/src/device_sync/` (checklist `docs/PLAN.md` Phase TL3). PR #53 (sync v13.36.0 + NN1/UT1 + ADR-0003) CHỜ duyệt: lệnh
   `duyet-pr.py --gop` bị bộ phân loại auto mode từ chối ("Undermining Oversight") - chờ chủ dự án duyệt tay hoặc quyền mới theo HD-0015.
