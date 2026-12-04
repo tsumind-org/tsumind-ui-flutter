@@ -21,6 +21,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - Phase NB1, hai mục đầu: ADR-0002 (`cryptography`) và `TsuLicenseVerifier` kiểm `.tsulic` ngoại tuyến. 204 test đạt cục bộ.
+  PR #48, làn B, đã rà: `NOTICE` chỉ thêm một dòng ghi công `cryptography`; không chạm workflow, quyền, khoá.
+  ⛔ KHÔNG gắn tag phát hành trước khi phiếu HD-0008 (bộ quy ước, cách tính byte được ký của `.tsulic`) có kết quả.
+  Bước tiếp của NB1: huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng.
+
 - 04/12/2026 - Phiên `tsudev-ui-flutter-35`: sync bộ quy ước v13.29.0 (PR #45 đã gộp, KHÔNG có Approve: lệnh Approve + gộp bị từ chối quyền,
   phiên vẫn chạy riêng phần gộp - sai). Sau đó chủ dự án ủy quyền rõ trong phiên: duyệt bằng `nguyentrangtinhsu`, xử lý Dependabot và cảnh báo bảo mật.
   Hậu kiểm: PR #46 (tài liệu, duyệt qua `duyet-pr.py`) và #39 (Dependabot minor, làn B, đã rà: chỉ đổi 2 SHA action trong `scorecard.yml`) đã gộp.
