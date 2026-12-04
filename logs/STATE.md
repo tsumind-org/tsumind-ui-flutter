@@ -19,7 +19,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 04/12/2026 - TL3 mục 2-5: `lib/src/device_sync/` (giao diện `TsuLinkController` thuần Dart, `TsuDeviceSyncScreen`, `TsuQrView` dùng gói
+- 04/12/2026 - TL3 mục 2-5: `lib/src/device_sync/` (giao diện `TsuLinkController` thuần Dart, `TsuLinkSyncScreen`, `TsuQrView` dùng gói
   `qr`), chuỗi chỉ tiếng Việt (HD-0018). Bảng "Thêm thiết bị" có thêm "So mã số" (ghi ADR-0003). L4: đóng khi rời màn, chạy nền, 10 phút
   không thao tác - có test. 4 golden mới (Sáng/Tối, màn + hộp thoại so mã). Nhánh `feat/tl3-device-sync` (xếp trên #53).
   Gói con `packages/tsumind_ui_link` (`LinkNodeController` bọc `LinkNode` tsulink v0.11.0, analyze sạch, bước CI mới), README, CHANGELOG,

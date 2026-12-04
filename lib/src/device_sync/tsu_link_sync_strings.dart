@@ -1,9 +1,9 @@
 import 'tsu_link_controller.dart';
 
 /// Chữ của màn "Đồng bộ thiết bị". Chỉ tiếng Việt (ADR-0021 bộ quy ước); app truyền bản khác qua
-/// [TsuDeviceSyncScreen.strings] khi có Phase thêm ngôn ngữ.
-class TsuDeviceSyncStrings {
-  const TsuDeviceSyncStrings({
+/// [TsuLinkSyncScreen.strings] khi có Phase thêm ngôn ngữ.
+class TsuLinkSyncStrings {
+  const TsuLinkSyncStrings({
     required this.title,
     required this.thisDevice,
     required this.fingerprintPrefix,
@@ -53,7 +53,7 @@ class TsuDeviceSyncStrings {
     required this.errOther,
   });
 
-  static const vi = TsuDeviceSyncStrings(
+  static const vi = TsuLinkSyncStrings(
     title: 'Đồng bộ thiết bị',
     thisDevice: 'Máy này',
     fingerprintPrefix: 'Vân tay: ',

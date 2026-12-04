@@ -149,7 +149,7 @@ khi app chạy nền hoặc sau 10 phút không thao tác (L4).
 ```dart
 await RustLib.init();
 final node = await LinkNode.open(dataDir: dir, app: 'qulythuchi', alias: tenMay, schemaVersion: 3, identity: id);
-Navigator.push(context, MaterialPageRoute(builder: (_) => TsuDeviceSyncScreen(
+Navigator.push(context, MaterialPageRoute(builder: (_) => TsuLinkSyncScreen(
   controller: LinkNodeController(node: node, alias: tenMay),
   scanQr: (ctx) => moManQuetQr(ctx), // camera của app; bỏ trống ⇒ ẩn "Quét mã QR"
 )));

@@ -31,7 +31,7 @@ Chọn **B**.
   `LinkErrorCode`/C ABI, `kind` enum), giao diện `TsuLinkController` (`open()`/`close()` theo vòng đời màn - L4; `devices`, `removeDevice`,
   `startHost` ⇒ `TsuLinkHost` (`qr`, `acceptQr`, `acceptSas`, `close`), `joinQr`, `discover`, `joinSas`, `sync(fingerprint)` ⇒ `Stream` tiến độ,
   `cancel`). Không lộ kiểu sinh bởi FRB.
-- Widget `TsuDeviceSyncScreen(controller:, scanQr:, strings:)`: bố cục chủ dự án chọn 04/12/2026 - **danh sách + nút Thêm**:
+- Widget `TsuLinkSyncScreen(controller:, scanQr:, strings:)`: bố cục chủ dự án chọn 04/12/2026 - **danh sách + nút Thêm**:
   dòng "Máy này" (tên + vân tay rút gọn); danh sách thiết bị đã ghép đôi, mỗi dòng có lần đồng bộ gần nhất, nút **Đồng bộ** và thanh tiến độ
   ngay trên dòng; nút **Thêm thiết bị** mở bảng dưới với **Hiện mã QR** / **Quét mã QR**; so 6 chữ số là hộp thoại **Khớp** / **Không khớp**.
   Quét QR do app truyền `scanQr` (gói không kéo plugin camera). Bảng dưới thêm mục **So mã số** (tìm máy cùng mạng ⇒ `joinSas`) cho

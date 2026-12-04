@@ -105,12 +105,12 @@ void main() {
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: ThemeData(brightness: b, fontFamily: 'Roboto'),
-            home: TsuDeviceSyncScreen(controller: c),
+            home: TsuLinkSyncScreen(controller: c),
           ),
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text(TsuDeviceSyncStrings.vi.sync).first);
+      await tester.tap(find.text(TsuLinkSyncStrings.vi.sync).first);
       await tester.pump();
       c.syncCtl['aa11']!.add(
         const TsuLinkProgress(item: 'rows', done: 2, total: 5),
@@ -121,12 +121,12 @@ void main() {
         matchesGoldenFile('goldens/device_sync_$name.png'),
       );
 
-      await tester.tap(find.text(TsuDeviceSyncStrings.vi.addDevice));
+      await tester.tap(find.text(TsuLinkSyncStrings.vi.addDevice));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(TsuDeviceSyncStrings.vi.showQr));
+      await tester.tap(find.text(TsuLinkSyncStrings.vi.showQr));
       await tester.pump();
       await tester.pump();
-      await tester.tap(find.text(TsuDeviceSyncStrings.vi.useCodeInstead));
+      await tester.tap(find.text(TsuLinkSyncStrings.vi.useCodeInstead));
       await tester.pump();
       c.host!.acceptSasResult.complete(FakeSas());
       await tester.pumpAndSettle();

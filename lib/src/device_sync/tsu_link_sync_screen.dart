@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import 'tsu_device_sync_strings.dart';
+import 'tsu_link_sync_strings.dart';
 import 'tsu_link_controller.dart';
 import 'tsu_qr_view.dart';
 
@@ -15,12 +15,12 @@ typedef TsuQrScanner = Future<String?> Function(BuildContext context);
 ///
 /// L4: gọi [TsuLinkController.open] khi hiện; [TsuLinkController.close] khi rời màn, khi app chạy nền hoặc sau
 /// [idleTimeout] không có thao tác (chạm, tiến độ đồng bộ). Màn không giữ dịch vụ nền.
-class TsuDeviceSyncScreen extends StatefulWidget {
-  const TsuDeviceSyncScreen({
+class TsuLinkSyncScreen extends StatefulWidget {
+  const TsuLinkSyncScreen({
     super.key,
     required this.controller,
     this.scanQr,
-    this.strings = TsuDeviceSyncStrings.vi,
+    this.strings = TsuLinkSyncStrings.vi,
     this.idleTimeout = const Duration(minutes: 10),
   });
 
@@ -29,13 +29,13 @@ class TsuDeviceSyncScreen extends StatefulWidget {
   /// Quét QR bằng camera do app cung cấp (gói này không kéo plugin camera); `null` ⇒ ẩn "Quét mã QR".
   final TsuQrScanner? scanQr;
 
-  final TsuDeviceSyncStrings strings;
+  final TsuLinkSyncStrings strings;
 
   /// LOCAL_SYNC L4: 10 phút không hoạt động ⇒ đóng cổng nghe.
   final Duration idleTimeout;
 
   @override
-  State<TsuDeviceSyncScreen> createState() => _TsuDeviceSyncScreenState();
+  State<TsuLinkSyncScreen> createState() => _TsuLinkSyncScreenState();
 }
 
 enum _Phase { opening, open, paused, failed }
@@ -74,7 +74,7 @@ class _Outcome {
   final Object? error;
 }
 
-class _TsuDeviceSyncScreenState extends State<TsuDeviceSyncScreen>
+class _TsuLinkSyncScreenState extends State<TsuLinkSyncScreen>
     with WidgetsBindingObserver {
   _Phase _phase = _Phase.opening;
   _PauseReason? _pause;
@@ -88,7 +88,7 @@ class _TsuDeviceSyncScreenState extends State<TsuDeviceSyncScreen>
   int _generation = 0;
 
   TsuLinkController get _c => widget.controller;
-  TsuDeviceSyncStrings get _s => widget.strings;
+  TsuLinkSyncStrings get _s => widget.strings;
   bool get _isOpen => _phase == _Phase.open;
 
   @override
@@ -574,7 +574,7 @@ class _HostDialog extends StatefulWidget {
   });
 
   final TsuLinkController controller;
-  final TsuDeviceSyncStrings strings;
+  final TsuLinkSyncStrings strings;
   final String selfAlias;
 
   @override
@@ -590,7 +590,7 @@ class _HostDialogState extends State<_HostDialog> {
   bool _handedOver = false;
   int _gen = 0;
 
-  TsuDeviceSyncStrings get _s => widget.strings;
+  TsuLinkSyncStrings get _s => widget.strings;
 
   @override
   void initState() {
@@ -745,7 +745,7 @@ class _PeerPickerDialog extends StatefulWidget {
   const _PeerPickerDialog({required this.controller, required this.strings});
 
   final TsuLinkController controller;
-  final TsuDeviceSyncStrings strings;
+  final TsuLinkSyncStrings strings;
 
   @override
   State<_PeerPickerDialog> createState() => _PeerPickerDialogState();
@@ -758,7 +758,7 @@ class _PeerPickerDialogState extends State<_PeerPickerDialog> {
   final _peers = <String, TsuLinkPeer>{};
   TsuLinkPeer? _joining;
 
-  TsuDeviceSyncStrings get _s => widget.strings;
+  TsuLinkSyncStrings get _s => widget.strings;
 
   @override
   void initState() {
@@ -840,7 +840,7 @@ class _SasDialog extends StatefulWidget {
   const _SasDialog({required this.sas, required this.strings});
 
   final TsuLinkSas sas;
-  final TsuDeviceSyncStrings strings;
+  final TsuLinkSyncStrings strings;
 
   @override
   State<_SasDialog> createState() => _SasDialogState();

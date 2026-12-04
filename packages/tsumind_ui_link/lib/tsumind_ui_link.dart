@@ -3,7 +3,7 @@
 /// ```dart
 /// await RustLib.init();
 /// final node = await LinkNode.open(...);
-/// TsuDeviceSyncScreen(controller: LinkNodeController(node: node, alias: 'Máy của An'), scanQr: ...);
+/// TsuLinkSyncScreen(controller: LinkNodeController(node: node, alias: 'Máy của An'), scanQr: ...);
 /// ```
 library;
 

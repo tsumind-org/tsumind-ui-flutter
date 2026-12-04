@@ -88,7 +88,7 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [x] Chốt kiến trúc + bố cục: ADR-0003 (giao diện `TsuLinkController` trong `tsumind_ui`, gói con `packages/tsumind_ui_link` bọc `LinkNode`
       `tsulink` v0.11.0). Chủ dự án chọn bố cục "danh sách + nút Thêm" (04/12/2026).
 - [x] `lib/src/device_sync/`: kiểu Dart thuần + `TsuLinkController` + `TsuLinkException` (mã khớp `LinkErrorCode`), xuất từ `tsumind_ui.dart`.
-- [x] `TsuDeviceSyncScreen` + chuỗi (chỉ tiếng Việt - HD-0018/ADR-0021): máy này, danh sách (Đồng bộ + tiến độ trên dòng), Thêm thiết bị (bảng dưới: Hiện mã QR / Quét mã QR
+- [x] `TsuLinkSyncScreen` + chuỗi (chỉ tiếng Việt - HD-0018/ADR-0021): máy này, danh sách (Đồng bộ + tiến độ trên dòng), Thêm thiết bị (bảng dưới: Hiện mã QR / Quét mã QR
       qua `scanQr` app truyền), hộp thoại so 6 chữ số, ánh xạ lỗi (hết hạn, khoá 10 phút, lược đồ khác ⇒ nhắc cập nhật).
 - [x] L4: `open()` khi hiện, `close()` khi rời màn hoặc 10 phút không hoạt động - test widget bằng controller giả.
 - [x] Test widget đủ 5 phần + golden Sáng/Tối; `flutter analyze --fatal-infos` + test xanh.

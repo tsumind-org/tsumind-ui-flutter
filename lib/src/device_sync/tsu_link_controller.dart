@@ -109,7 +109,7 @@ abstract interface class TsuLinkHost {
   Future<void> close();
 }
 
-/// Phần nối màn [TsuDeviceSyncScreen] với thư viện đồng bộ.
+/// Phần nối màn [TsuLinkSyncScreen] với thư viện đồng bộ.
 ///
 /// L4: màn gọi [open] khi hiện (mở cổng đồng bộ, rao máy này, phục vụ máy khác) và [close] khi rời màn hoặc 10 phút
 /// không hoạt động. Ngoài khoảng đó cài đặt KHÔNG được giữ cổng nghe hay khám phá. Lỗi ném [TsuLinkException].

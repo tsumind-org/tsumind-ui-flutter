@@ -5,7 +5,7 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 import 'support/fake_link_controller.dart';
 
 void main() {
-  const s = TsuDeviceSyncStrings.vi;
+  const s = TsuLinkSyncStrings.vi;
 
   Future<void> pumpScreen(
     WidgetTester tester,
@@ -14,7 +14,7 @@ void main() {
   }) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: TsuDeviceSyncScreen(controller: c, scanQr: scanQr),
+        home: TsuLinkSyncScreen(controller: c, scanQr: scanQr),
       ),
     );
     await tester.pumpAndSettle();
