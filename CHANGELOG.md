@@ -13,11 +13,7 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 - `TsuMindEndpoints.domain` mặc định `tsumind.com` (issuer `https://tsumind.com/oidc`, API quyền lợi, trang chính sách, chữ
   "Bạn sẽ đăng nhập tại" của `TsuAccountTile` + golden). IdP trả issuer theo host, JWKS chung; app đã cài vẫn dùng tên
-  miền cũ tới TM11. Quay về: `--dart-define=TSUMIND_DOMAIN=<tên miền cũ>`. Chỉ phát hành khi phiếu UIF1 ghi
-  "issuer theo host: BẬT".
-
-### Đổi
-
+  miền cũ tới TM11. Quay về: `--dart-define=TSUMIND_DOMAIN=<tên miền cũ>`.
 - Tài liệu + chú thích: scope OIDC khuyến nghị `tsumind.entitlements`/`tsumind.xd` (IdP công bố 01/12/2026, phiếu UIF1R);
   tên cũ `tsudev.*` vẫn nhận tới TM11 (TMNC-EXCEPTION: tên scope do IdP quy định). Không đổi mã.
 
