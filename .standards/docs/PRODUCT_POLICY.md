@@ -1,7 +1,9 @@
-# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v5.4.0)
+# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v5.5.0)
 
 > Áp dụng cho MỌI phần mềm / tool / app / trò chơi / website sản phẩm của hệ sinh thái TsuMIND, ở mọi giai đoạn xây
 > dựng và phát triển. Quyết định của chủ dự án ngày **19/11/2026**. Tài liệu này nói **sản phẩm phải như thế nào**;
+> **v5.5.0** (04/12/2026, bộ quy ước v13.32.0, phiếu `HD-0008`): mục 7.4 - chốt byte được ký, lược đồ và vector kiểm chéo của `.tsulic`.
+>
 > **v5.4.0** (03/12/2026, bộ quy ước v13.10.0, phiếu `KN5`): mục 2 - Windows một target `x64` (ARM64 chỉ ngoại lệ a/b/c, ADR-0009
 > mục 2.2.1); mục 2.2 tinh gọn không đổi lấy độ chính xác.
 >
@@ -441,6 +443,17 @@ tách (`kid` = `tsu-lic-<năm>`), đóng gói `base64url(payload).base64url(sig)
 `product`, `pro_until` và danh sách `revoked_lic` trong bản kê phiên bản. Nhập bằng chọn tệp, dán chuỗi hoặc quét QR. Không email/tên/
 định danh thiết bị trong giấy phép. Trang mua web `tsumind.com/pro` (VietQR) - chủ dự án đối soát rồi gửi `.tsulic`; app chỉ mở trang
 này bằng trình duyệt, không kèm tham số định danh.
+
+Quy tắc kiểm `.tsulic` (`MUST`, v5.5.0, phiếu `HD-0008`), giống nhau ở mọi ngôn ngữ:
+
+1. Chữ ký Ed25519 tính trên **byte của payload** (JSON chuẩn hoá), không phải trên chuỗi base64url. Cả ba phần dùng base64url không đệm
+   (trừ `kid` để nguyên). Kiểm chữ ký xong mới đọc JSON.
+2. Payload có đúng sáu trường ở trên và đã chuẩn hoá. Trường lạ, thiếu trường hoặc chưa chuẩn hoá ⇒ từ chối. Thêm hay đổi trường ⇒ tăng `v`.
+3. `pro_until`, `issued_at` là giây Unix. Giấy phép hết hạn vẫn đọc được để nhắc gia hạn nhưng không mở Pro.
+4. Từ chối khoá công khai bậc nhỏ ngay khi nạp, kể cả 32 byte 0 giữ chỗ: ai cũng giả được chữ ký cho khoá đó. Từ chối chữ ký có
+   `S` >= bậc nhóm (RFC 8032 mục 5.1.7).
+5. Công cụ ký và mọi bộ kiểm chạy đạt [`templates/tsulic/vectors.json`](../templates/tsulic/vectors.json) trong CI. Khoá mẫu trong tệp đó
+   công khai, `MUST NOT` ghim vào app.
 
 #### 7.4.1. (LỊCH SỬ - không áp dụng từ v5.0.0, ADR-0008) Hợp đồng máy chủ quyền lợi
 

@@ -31,7 +31,7 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
 
 ## Phase TM7b - Phần chờ mở khoá
 
-- [ ] **Bật `tsumind.com`**: đổi `TsuMindEndpoints.domain` mặc định sang `nextDomain` khi CẢ HAI đạt:
+- [x] **Bật `tsumind.com`** (PR #41, gộp 04/12/2026, phát hành ở v0.13.0): đổi `TsuMindEndpoints.domain` mặc định sang `nextDomain` khi CẢ HAI đạt:
       `curl -sI https://tsumind.com/oidc/.well-known/openid-configuration` trả `200` với `issuer` mới (TM4 + TM5 + TM6
       của repo `tsumind`), VÀ bộ quy ước đổi tiền tố QR `CROSS_DEVICE_LOGIN.md` mục 3 T9. Đo 01/12/2026 09:20: `tsumind.com/oidc/.well-known/...`
       đã 200 nhưng `issuer` vẫn `https://tsudev.com/oidc` (chờ TM5); bản nháp T9 ở `tsumind-standards` nhận CẢ HAI tiền tố
@@ -42,7 +42,7 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       Phiếu bổ sung `20261201-UIF1B` (01/12/2026, ở repo `tsumind`, đã nhắn `tsudev-53`): 3 điều nghiệm thu đo được + xin mốc TM5
       (TM5 nằm trong phiếu `20261130-TM56`, còn việc 👤 OAuth callback).
       Mã SẴN: PR nháp #41 (`feat/tm7b-domain-tsumind`: domain mặc định + golden + test) - tín hiệu về thì rebase, đo lại 3 điều, gộp, phát hành MINOR.
-      04/12/2026: cả 3 điều ĐẠT (điều 3 do phiên repo `tsumind` đo 03/12, phiếu `UIF1B` mục 3, đã đóng). Còn: chủ dự án cho phép gộp #41 và phát hành.
+      04/12/2026: cả 3 điều ĐẠT (điều 3 do phiên repo `tsumind` đo 03/12, phiếu `UIF1B` mục 3, đã đóng).
 - [x] **Chữ hợp đồng** (v0.12.0, bộ quy ước v10.10.0, phiếu TM7XR): khi bộ quy ước đổi "TsuDEV Pro"/"Đã ủng hộ TsuDEV"/câu QR/thân 14.4.3 sang TsuMIND ⇒ đồng bộ
       `.standards`, sửa `lib/` + test cùng PR, xoá dòng allowlist tương ứng. Đề xuất đã gửi `tsumind-standards`
       (`logs/handover/20261201-TM7X_*`).
@@ -74,7 +74,7 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [x] ADR chọn thư viện Ed25519 cho Dart (so phụ thuộc, bảo trì, vector RFC 8032) - `docs/adr/0002-*.md`: `cryptography`.
 - [x] Bộ kiểm `.tsulic` ngoại tuyến (`PRODUCT_POLICY.md` 7.4): khoá công khai do app truyền vào, kiểm `product`, `pro_until`, `revoked_lic`.
       Khoá ký thật do chủ dự án giữ; test chỉ dùng khoá giả.
-- [ ] Chốt byte được ký theo kết quả phiếu HD-0008 (chặn gắn tag phát hành), sửa `TsuLicenseVerifier` nếu khác.
+- [x] Chốt byte được ký theo phiếu HD-0008 (đóng 04/12/2026, bộ quy ước v13.32.0): giữ nguyên mã, thêm test vector chung.
 - [ ] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS.
 - [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
 - [ ] `network-egress.json` (`"kind": "library"`, `update_hosts: []`); `check-network-egress.sh` đạt.

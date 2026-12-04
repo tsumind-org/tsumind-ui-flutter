@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -207,6 +208,37 @@ void main() {
       () => TsuLicenseVerifier(product: '*', publicKeys: {}),
       throwsArgumentError,
     );
+  });
+
+  group('Vector chung của bộ quy ước (.standards/templates/tsulic)', () {
+    final doc = jsonDecode(
+      File('.standards/templates/tsulic/vectors.json').readAsStringSync(),
+    ) as Map<String, Object?>;
+    final kid = doc['kid']! as String;
+    TsuLicenseVerifier make(String hex) => TsuLicenseVerifier(
+      product: doc['product']! as String,
+      publicKeys: {kid: _hex(hex)},
+    );
+
+    for (final c in (doc['ca']! as List).cast<Map<String, Object?>>()) {
+      test(c['ten']! as String, () async {
+        final result = make(doc['ed25519_pub_hex']! as String)
+            .verify(c['tsulic']! as String);
+        if (c['hop_le']! as bool) {
+          await expectLater(result, completion(isA<TsuLicense>()));
+        } else {
+          await expectLater(result, throwsA(isA<TsuLicenseException>()));
+        }
+      });
+    }
+
+    test('từ chối mọi khoá bậc nhỏ', () {
+      final points = (doc['diem_bac_nho_hex']! as List).cast<String>();
+      expect(points, isNotEmpty);
+      for (final p in points) {
+        expect(() => make(p), throwsArgumentError, reason: p);
+      }
+    });
   });
 
   test('fuzz: chỉ nhận đúng bản gốc, chỉ ném TsuLicenseException', () async {
