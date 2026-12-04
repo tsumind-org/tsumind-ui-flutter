@@ -4,10 +4,12 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.13.0] - 04/12/2026
+
 ### Thêm
 
 - `TsuLicenseVerifier`, `TsuLicense`: kiểm giấy phép ngoại tuyến `.tsulic` (PRODUCT_POLICY 7.4, ADR-0002). Phụ thuộc mới: `cryptography`.
-  Byte được ký còn TẠM THỜI: không gắn tag trước khi phiếu HD-0008 có kết quả.
+  Test chạy bộ vector chung của bộ quy ước v13.32.0.
 
 ### Đổi
 
@@ -16,6 +18,7 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
   miền cũ tới TM11. Quay về: `--dart-define=TSUMIND_DOMAIN=<tên miền cũ>`.
 - Tài liệu + chú thích: scope OIDC khuyến nghị `tsumind.entitlements`/`tsumind.xd` (IdP công bố 01/12/2026, phiếu UIF1R);
   tên cũ `tsudev.*` vẫn nhận tới TM11 (TMNC-EXCEPTION: tên scope do IdP quy định). Không đổi mã.
+- Bộ quy ước v10.10.0 → v13.32.0.
 
 ## [0.12.0] - 01/12/2026
 
