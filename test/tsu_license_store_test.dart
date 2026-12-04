@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tsumind_ui/tsumind_ui.dart';
 
-import 'support/jws_fixture.dart' show b64, secs, testNow;
+import 'support/fixture.dart';
 
 const _kid = 'tsu-lic-2026';
 

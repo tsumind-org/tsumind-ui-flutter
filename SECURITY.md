@@ -8,15 +8,14 @@ Gửi kèm: thành phần, phiên bản (tag), cách tái hiện, tác động. 
 
 ## Phạm vi và cam kết
 
-- **Kiểm JWS quyền lợi**: chỉ `ES256`, header `typ` = `tsu-ent+jwt`, khoá chọn theo `kid` từ JWKS lấy qua discovery
-  (`issuer` khớp, `jwks_uri` https cùng máy chủ); không bao giờ dùng khoá nhúng trong header (`jwk`/`jku`/`x5u`/`x5c`);
-  từ chối `crit`; khoá JWK phải nằm trên đường cong P-256; kiểm `iss`, `aud`, `exp` (không nới), `iat`, và
-  `exp` ≤ `iat` + 7 ngày. Mọi lỗi ⇒ trạng thái miễn phí, không ném ra giao diện.
-- **Ranh giới tin cậy**: kết quả kiểm ở app chỉ để ẩn/hiện nút. Máy chủ đồng bộ `MUST` tự kiểm Pro (PRODUCT_POLICY
-  7.1 N4) - người kiểm soát thiết bị có thể sửa kho cục bộ.
-- **Mã cài đặt**: 128 bit từ `Random.secure()`, không suy ra từ định danh phần cứng; chỉ gửi khi đã đăng nhập.
-- **Mật mã**: ECDSA P-256/SHA-256 của `pointycastle` (ghim phiên bản qua pub, Dependabot theo dõi); không tự cài đặt
-  thuật toán. Log không chứa JWS, token hay mã cài đặt.
+- **Không gọi mạng** (ADR-0008, `network-egress.json`): gói không có tài khoản, máy chủ quyền lợi, mã cài đặt hay telemetry.
+- **Kiểm `.tsulic`**: chữ ký Ed25519 trên byte JSON của `payload` (không phải trên chuỗi base64url); khoá chọn theo `kid` trong danh sách
+  khoá công khai do app ghim lúc dựng, không bao giờ lấy khoá từ chính giấy phép; kiểm `v`, `product`, `revoked_lic`. Mọi lỗi ⇒
+  `TsuLicenseException` có mã, kho bỏ qua giấy phép hỏng ⇒ trạng thái miễn phí. Fuzz đột biến seed cố định kiểm chỉ nhận đúng bản gốc.
+- **Ranh giới tin cậy**: người kiểm soát thiết bị có thể sửa kho cục bộ hoặc mã app; kết quả kiểm chỉ để bật quyền lợi trên thiết bị đó
+  (PRODUCT_POLICY 7.4).
+- **Mật mã**: Ed25519/SHA-512 của `cryptography` (cài đặt Dart thuần, ghim qua pub, Dependabot theo dõi - ADR-0002); không tự cài đặt
+  thuật toán. Log không chứa nội dung giấy phép.
 
 ## English summary
 
@@ -24,11 +23,10 @@ Gửi kèm: thành phần, phiên bản (tag), cách tái hiện, tác động. 
   [private vulnerability reporting](https://github.com/tsumind-org/tsumind-ui-flutter/security/advisories/new) with the
   affected component, version (tag), steps to reproduce and impact. We reply within 7 days and ship a fix for serious
   issues within 30 days; fixed vulnerabilities are named in [CHANGELOG.md](CHANGELOG.md).
-- **Entitlement JWS**: only `ES256`, `typ` = `tsu-ent+jwt`, key selected by `kid` from the JWKS found through OIDC
-  discovery (matching `issuer`, https `jwks_uri` on the same host); keys embedded in the header (`jwk`, `jku`, `x5u`,
-  `x5c`) are never used; `crit` is rejected; JWK points must lie on P-256; `iss`, `aud`, `exp`, `iat` and
-  `exp` ≤ `iat` + 7 days are checked. Any failure means the free tier. A seeded mutation fuzz test checks that
-  arbitrary input only ever yields the original entitlement or a known rejection.
-- **Trust boundary**: the client-side result only shows or hides UI; servers must verify Pro themselves.
-- **Installation id**: 128 bits from `Random.secure()`, never derived from hardware identifiers.
-- **Cryptography**: ECDSA P-256 / SHA-256 from `pointycastle`; no home-made primitives; tokens and ids are never logged.
+- **No network**: the package has no account, entitlement server, installation id or telemetry (ADR-0008).
+- **`.tsulic` licences**: Ed25519 signature over the JSON payload bytes; the key is chosen by `kid` from the public keys
+  pinned by the app, never taken from the licence; `v`, `product` and `revoked_lic` are checked. Any failure is a typed
+  `TsuLicenseException` and the store ignores the licence. A seeded mutation fuzz test checks that arbitrary input only
+  ever yields the original licence or a known rejection.
+- **Trust boundary**: whoever controls the device can change local storage; the result only unlocks features on that device.
+- **Cryptography**: Ed25519 / SHA-512 from `cryptography` (pure Dart); no home-made primitives; licence contents are never logged.

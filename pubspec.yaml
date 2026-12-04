@@ -1,8 +1,8 @@
 name: tsumind_ui
 description: >-
   Thành phần giao diện và quyền lợi dùng chung của hệ TsuMIND cho Flutter: huy hiệu Pro/Ủng hộ (TsuBadge),
-  mục Tài khoản thụ động (TsuAccountTile), nhắc gia hạn/báo hết kỳ Pro (ProRenewal), kiểm JWS
-  quyền lợi ES256 + JWKS, DPoP và mã cài đặt 128 bit.
+  nhắc gia hạn/báo hết kỳ Pro (ProRenewal), màn mua Pro, chủ đề Pro, kiểm giấy phép ngoại tuyến .tsulic
+  (Ed25519). Không gọi mạng.
 version: 0.14.0
 repository: https://github.com/tsumind-org/tsumind-ui-flutter
 issue_tracker: https://github.com/tsumind-org/tsumind-ui-flutter/issues
@@ -16,8 +16,6 @@ dependencies:
   flutter:
     sdk: flutter
   cryptography: ^2.9.0
-  http: ^1.6.0
-  pointycastle: ^4.0.0
 
 dev_dependencies:
   flutter_test:

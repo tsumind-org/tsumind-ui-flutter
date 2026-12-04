@@ -2,8 +2,8 @@
 
 _Tiếng Việt: mọi đóng góp đều được chào đón. Bạn có thể viết issue và pull request bằng tiếng Việt hoặc tiếng Anh._
 
-`tsumind_ui` is the shared Flutter package of the TsuMIND apps: Pro / Supporter badges, the Pro notices, and the
-client side of TsuMIND entitlements (ES256 JWS + JWKS verification, DPoP, installation id). See [README.md](README.md)
+`tsumind_ui` is the shared Flutter package of the TsuMIND apps: Pro / Supporter badges, the Pro notices, Pro themes and
+on-device entitlements from offline Ed25519 `.tsulic` licences. It makes no network calls (ADR-0008). See [README.md](README.md)
 for what each component does and [docs/adr/](docs/adr/) for the design decisions.
 
 ## Reporting bugs and requesting features
@@ -30,7 +30,7 @@ flutter test                                                # unit, widget, gold
 
 Golden images only match on Linux with the Flutter version pinned in CI (`FLUTTER_VERSION` in
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)). The fuzz tests use a fixed seed; run them with another seed
-using `flutter test --dart-define=FUZZ_SEED=<number> test/entitlement_verifier_fuzz_test.dart`.
+using `flutter test --dart-define=FUZZ_SEED=<number> test/tsu_license_test.dart`.
 
 ## Pull request requirements
 
@@ -39,12 +39,13 @@ Every change goes through a pull request into `main` (direct pushes are blocked)
 1. **One change per pull request**, with a description of what and why. Commit messages follow
    [Conventional Commits](https://www.conventionalcommits.org/) (`feat: ...`, `fix: ...`, `docs: ...`).
 2. **Tests**: every change in behaviour comes with tests in the same pull request. A bug fix comes with a regression
-   test that fails without the fix. Changes to the entitlement verifier, DPoP or the installation id also need a
+   test that fails without the fix. Changes to the licence verifier also need a
    negative test (tampered or malformed input is rejected).
 3. **CI must be green**: formatting, `flutter analyze --fatal-infos` (strict-casts, strict-inference,
    strict-raw-types), all tests, gitleaks, and the TsuMIND standards check.
-4. **Cryptography**: use the published algorithms through `pointycastle` only (ECDSA P-256 / SHA-256); never implement
-   a primitive yourself, never accept keys from the token header, never log tokens or the installation id.
+4. **Cryptography**: use the published algorithms through `cryptography` only (Ed25519 / SHA-512, ADR-0002); never
+   implement a primitive yourself, never take keys from the licence itself, never log licence contents. No network
+   calls (ADR-0008): a change that adds one needs an ADR and an update of `network-egress.json`.
 5. **Changelog**: user-visible changes get an entry in [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog, SemVer).
 6. Dependencies and GitHub Actions are pinned (pub lock ranges, Actions by commit SHA) and updated by Dependabot.
 

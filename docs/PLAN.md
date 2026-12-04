@@ -80,6 +80,10 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
       Đã gửi phiếu (04/12/2026, sau v0.14.0): qulythuchi `HD-0012`, sound-db `HD-0013`. CHỜ hai phiếu báo xong. Gỡ chung một bản MAJOR
       với TM11 (PR nháp #40) để app chỉ phải nâng một lần.
+      Mã SẴN (04/12/2026) trên nhánh `feat/tm11-major` (PR nháp #40, đã rebase lên v0.14.0): gỡ JWS/JWKS/DPoP/`InstallationId`/XD/
+      `TsuAccountTile`, bỏ `http` + `pointycastle`, `removeLegacyLocalKeys` xoá thêm khoá cũ; 109 test đạt, cổng tên + đường mạng đạt.
+      sound-db nhận HD-0013 (Phase S8 của sound-db, sau S4). Còn: hai phiếu báo xong ⇒ bỏ nháp, chọn số phiên bản (1.0.0 dự kiến -
+      hỏi chủ dự án), gộp, gắn tag, báo app.
 - [x] `network-egress.json` (`"kind": "library"`, `update_hosts: []`); `check-network-egress.sh` đạt (04/12/2026, v0.14.0). Cổng quét tĩnh
       không thấy URL ghép chuỗi của ba đường cũ ⇒ README ghi rõ ba đường này cho tới bản MAJOR.
 

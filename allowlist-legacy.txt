@@ -15,10 +15,7 @@
 ^README\.md:[0-9]\+:.*startPlayBilling.'tsudev_pro'
 # Quyết định lịch sử (ADR giữ nguyên văn lúc quyết định).
 ^docs/adr/0001-[^:]*:[0-9]\+:.*Một gói `tsudev_ui`
-# Ghi chú chuyển đổi tên (nêu tên cũ để người dùng gói biết cách đổi) + gói tương thích compat/tsudev_ui.
+# Ghi chú chuyển đổi tên (nêu tên cũ để người dùng gói biết cách đổi).
 ^\(AGENTS\.md\|NOTICE\|README\.md\):[0-9]\+:.*\(formerly\|trước là\|Đổi tên từ\|TsudevEntitlementsApi. →\|compat/tsudev_ui\)
-^\.github/workflows/ci\.yml:[0-9]\+:.*compat/tsudev_ui
-^docs/best-practices\.\(json\|md\):[0-9]\+:.*https://tsudev\.com, moving to
-# Gói tương thích tên cũ (bỏ ở TM11) và kế hoạch chuyển đổi (nêu tên cũ có chủ đích).
-^compat/tsudev_ui/
+# Kế hoạch chuyển đổi (nêu tên cũ có chủ đích).
 ^docs/PLAN\.md:
