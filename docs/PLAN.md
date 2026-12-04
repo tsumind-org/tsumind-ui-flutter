@@ -78,6 +78,8 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [x] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS: `TsuProStatus`, `TsuLicenseStore`,
       `ProRenewal*` nhận `TsuProTerm` (04/12/2026). Play Billing phía app không có ngày hết hạn ⇒ `TsuProStatus.activeNow()`.
 - [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
+      Đã gửi phiếu (04/12/2026, sau v0.14.0): qulythuchi `HD-0012`, sound-db `HD-0013`. CHỜ hai phiếu báo xong. Gỡ chung một bản MAJOR
+      với TM11 (PR nháp #40) để app chỉ phải nâng một lần.
 - [x] `network-egress.json` (`"kind": "library"`, `update_hosts: []`); `check-network-egress.sh` đạt (04/12/2026, v0.14.0). Cổng quét tĩnh
       không thấy URL ghép chuỗi của ba đường cũ ⇒ README ghi rõ ba đường này cho tới bản MAJOR.
 
