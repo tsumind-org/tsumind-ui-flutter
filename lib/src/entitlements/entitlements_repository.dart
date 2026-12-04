@@ -5,7 +5,9 @@ import '../endpoints/tsu_mind_endpoints.dart';
 
 import 'package:http/http.dart' as http;
 
+import '../badge/tsu_badge_kind.dart';
 import '../installation/installation_id.dart';
+import '../license/tsu_pro_status.dart';
 import '../storage/key_value_store.dart';
 import 'dpop.dart';
 import 'entitlement.dart';
@@ -24,13 +26,16 @@ enum EntitlementSource {
 }
 
 /// Trạng thái quyền lợi mà giao diện dùng. Không có [entitlement] ⇒ miễn phí.
-class EntitlementState {
+class EntitlementState implements TsuProTerm {
   const EntitlementState._(this.entitlement, this.source);
 
   const EntitlementState.free() : this._(null, EntitlementSource.none);
 
   final Entitlement? entitlement;
   final EntitlementSource source;
+
+  @override
+  DateTime? get proUntil => entitlement?.proUntil;
 
   bool isPro(DateTime now) => entitlement?.isProActive(now) ?? false;
   TsuBadgeKind get badge => entitlement?.badge ?? TsuBadgeKind.none;

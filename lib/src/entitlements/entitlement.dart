@@ -1,21 +1,4 @@
-/// Huy hiệu SAU khi máy chủ đã áp `badge_display` (PRODUCT_POLICY 7.4).
-enum TsuBadgeKind {
-  none,
-  pro,
-  donor,
-  both;
-
-  /// Giá trị lạ ⇒ [none] (đóng an toàn: không tự hiện huy hiệu không rõ).
-  static TsuBadgeKind parse(Object? raw) => switch (raw) {
-    'pro' => pro,
-    'donor' => donor,
-    'both' => both,
-    _ => none,
-  };
-
-  bool get showsPro => this == pro || this == both;
-  bool get showsDonor => this == donor || this == both;
-}
+import '../badge/tsu_badge_kind.dart';
 
 /// Nội dung JWS quyền lợi đã kiểm chữ ký, `iss`, `aud`, `exp`.
 class Entitlement {

@@ -3,6 +3,7 @@ library;
 
 export 'src/account/tsu_account_tile.dart';
 export 'src/badge/tsu_badge.dart';
+export 'src/badge/tsu_badge_kind.dart';
 export 'src/endpoints/tsu_mind_endpoints.dart';
 export 'src/entitlements/dpop.dart';
 export 'src/entitlements/entitlement.dart';
@@ -12,6 +13,8 @@ export 'src/entitlements/jwks.dart'
     show DiscoveryJwks, Es256PublicKey, JwksSource, StaticJwks, parseJwks;
 export 'src/installation/installation_id.dart';
 export 'src/license/tsu_license.dart';
+export 'src/license/tsu_license_store.dart';
+export 'src/license/tsu_pro_status.dart';
 export 'src/pro_purchase/pro_purchase.dart';
 export 'src/pro_theme/tsu_pro_theme.dart';
 export 'src/pro_theme/tsu_pro_widgets.dart';

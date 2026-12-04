@@ -93,7 +93,7 @@ class TsuProTheme {
 
 /// Chủ đề Pro thực sự được áp, hoặc `null` = dùng bảng mặc định của sản phẩm.
 ///
-/// Trả `null` khi: không có Pro ([hasPro] lấy từ JWS quyền lợi), bật tương phản cao (của hệ điều hành -
+/// Trả `null` khi: không có Pro ([hasPro] lấy từ `TsuProStatus.isPro`), bật tương phản cao (của hệ điều hành -
 /// `MediaQuery.highContrastOf` - hoặc của app; tương phản cao luôn thắng), hoặc [selectedId] không còn tồn tại.
 /// Hết hạn Pro ⇒ về mặc định nhưng app VẪN giữ [selectedId] đã lưu để dùng lại khi gia hạn.
 TsuProTheme? tsuResolveProTheme({

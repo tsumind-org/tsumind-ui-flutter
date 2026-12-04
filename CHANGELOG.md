@@ -4,6 +4,20 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- `TsuProStatus`: quyền lợi trên thiết bị từ `.tsulic` hoặc cửa hàng (ADR-0008). Có `isPro`, `badge()` (lọc theo lựa chọn hiện/ẩn
+  của PRODUCT_POLICY 4.1), `merge()`. `TsuProStatus.activeNow()` cho cửa hàng không trả ngày hết hạn ở phía app (Play Billing):
+  có Pro, không nhắc gia hạn.
+- `TsuLicenseStore`: lưu `.tsulic` đã nhập (khoá `tsu.licenses`), kiểm lại chữ ký và `revoked_lic` mỗi lần đọc.
+- `TsuProTerm`: giao diện thời hạn Pro mà `ProRenewal*` cần.
+
+### Đổi
+
+- `maybeShowProRenewal`, `ProRenewalController.check`, `ProRenewalPolicy.decide` nhận `TsuProTerm` thay `EntitlementState`.
+  `EntitlementState` vẫn dùng được (đã cài `TsuProTerm`), nên không phá vỡ app cũ.
+- `TsuBadgeKind` chuyển sang `lib/src/badge/tsu_badge_kind.dart`; vẫn xuất từ `package:tsumind_ui/tsumind_ui.dart`.
+
 ## [0.13.0] - 04/12/2026
 
 ### Thêm
