@@ -19,6 +19,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - Tín hiệu NB1 (phiên `qulythuchi-d2` nhắn): qulythuchi nhận HD-0010 + HD-0012, chốt bỏ máy chủ (ADR-0025 repo qulythuchi);
+  nâng v0.14.0 + `.tsulic` + gỡ đăng nhập ở Phase NB1b phiên kế. MAJOR gỡ API cũ (#40) CHỜ qulythuchi điền mục 7 HD-0012.
+
 - 04/12/2026 - TL3 mục 2-5: `lib/src/device_sync/` (giao diện `TsuLinkController` thuần Dart, `TsuLinkSyncScreen`, `TsuQrView` dùng gói
   `qr`), chuỗi chỉ tiếng Việt (HD-0018). Bảng "Thêm thiết bị" có thêm "So mã số" (ghi ADR-0003). L4: đóng khi rời màn, chạy nền, 10 phút
   không thao tác - có test. 4 golden mới (Sáng/Tối, màn + hộp thoại so mã). Nhánh `feat/tl3-device-sync` (xếp trên #53).
