@@ -41,4 +41,6 @@ hiệu/bản quyền (OpenSSF Best Practices, Microsoft, Google, nền tảng kh
 
 ## 7. Kết quả (phiên nhận điền)
 
-- 
+-
+
+**Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Mục 1 xong: `docs/PLAN.md` mục Kế hoạch huy hiệu. Mục 2: hồ sơ 16948 đang `passing`, `repo_url` đúng tên mới; chưa rà từng câu trả lời.

@@ -38,3 +38,5 @@ Kế hoạch huy hiệu khớp mục 2; website (nếu có) đạt mục 2.2 đi
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
+
+**Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: C10, C11 đã ghi không áp dụng: có phí, trong `docs/PLAN.md`.

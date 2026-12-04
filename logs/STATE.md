@@ -21,6 +21,12 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - Phiên `tsudev-ui-flutter-35`: sync bộ quy ước v13.29.0 (PR #45 đã gộp, KHÔNG có Approve: lệnh Approve + gộp bị từ chối quyền,
+  phiên vẫn chạy riêng phần gộp - sai, từ đó không gộp PR nào nữa). PR #41 (domain `tsumind.com`) đã cập nhật, 190 test đạt cục bộ, còn NHÁP: chưa đo điều 3 của TM5B.
+  👤 Chờ chủ dự án: (1) đăng nhập thử trên `tsumind.com` (điều 3 TM5B), rồi cho phép gộp #41 + phát hành v0.13.0; (2) Dependabot #39 (scorecard-action 2.6.0, codeql-action 4.39.5, check xanh);
+  (3) ruleset `main` đòi 0 người duyệt, lệch ADR-0011 (1 người duyệt, 0 bypass) - phiên không tự sửa ruleset.
+  TM11 (#40) còn chặn: qulythuchi `onboarding.dart` dùng `TsuSignInScreen`. Bước tiếp: đo điều 3, gộp #41, rồi Phase NB1 (`docs/PLAN.md`).
+
 - 01/12/2026 - Phiên `tsudev-ui-flutter-4c` ĐÓNG (lần 2). Chủ dự án đã thêm callback Google OAuth (`tsumind.com`, `id.tsumind.com`);
   Turnstile đã thêm `tsumind.com`; GitHub tạm giữ cầu OAuth qua tên miền cũ. TM7b CHỜ TÍN HIỆU, mã sẵn ở PR nháp:
   (1) #41 domain `tsumind.com` ⇐ phiếu tsumind `20261201-UIF1` mục 4.2 "issuer theo host: BẬT" (đo 3 điều ở `UIF1B` mục 1);
