@@ -20,7 +20,7 @@
 ## Đã hoàn thành (mới nhất trên cùng)
 
 - 05/12/2026 - Sự cố: PR #54 (TL3) gộp vào `chore/sync-v13-36` 2 giây sau khi #53 gộp (PR xếp chồng) ⇒ mã TL3 KHÔNG lên `main`.
-  Khắc phục: PR #55 (`fix/tl3-vao-main`, cùng cây với `cb697b7` + gộp `origin/main`), 241 test đạt cục bộ. Bước tiếp: #55 gộp ⇒ v0.15.0.
+  Khắc phục: PR #55 (`fix/tl3-vao-main`, cùng cây với `cb697b7` + gộp `origin/main`), 241 test đạt cục bộ, CI xanh. `duyet-pr.py --gop` bị auto mode từ chối ⇒ CHỜ chủ dự án duyệt + gộp #55, rồi v0.15.0.
   Tín hiệu NB1: sound-db xong HD-0013 (PR sound-db #89); 3 ghi chú ở mục 7 phiếu đó, ghi chú (1) - `removeLegacyLocalKeys` xoá thêm
   `tsu.entitlements.jws|jwks`, `tsu.installation_id`, `tsu.dpop.key` - gộp vào bản MAJOR #40. Còn chờ qulythuchi (HD-0012).
 
