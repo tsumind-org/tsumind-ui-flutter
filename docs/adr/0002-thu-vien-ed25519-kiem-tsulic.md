@@ -29,7 +29,8 @@ Không phương án nào từ chối khoá công khai bậc nhỏ.
 Chọn **A**, gọi thẳng `DartEd25519` với `DartSha512`: kết quả giống nhau ở mọi nền tảng, không phụ thuộc WebCrypto hay plugin. Đo được
 khoảng 20 ms mỗi lần kiểm trên VM, 0,2-0,5 giây trên JS (lần đầu 1,4 giây) - chấp nhận được vì chỉ kiểm khi nhập và khi mở app.
 
-Cách đọc hợp đồng 7.4 (bộ quy ước chưa nói rõ, công cụ ký `MUST` làm giống):
+Cách đọc hợp đồng 7.4 dưới đây là **TẠM THỜI**: bộ quy ước chưa nói rõ và đang xử lý ở phiếu `HD-0008` (repo `tsumind-standards`).
+`MUST NOT` gắn tag phát hành có `TsuLicenseVerifier` hay cấp `.tsulic` thật trước khi phiếu có kết quả; kết quả khác thì sửa mã theo.
 
 1. Chữ ký tính trên **byte của payload** (JSON chuẩn hoá), không phải trên chuỗi base64url.
 2. Payload có đúng sáu trường của 7.4; trường lạ, khoá trùng hoặc JSON chưa chuẩn hoá ⇒ từ chối.

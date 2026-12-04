@@ -73,6 +73,7 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [x] ADR chọn thư viện Ed25519 cho Dart (so phụ thuộc, bảo trì, vector RFC 8032) - `docs/adr/0002-*.md`: `cryptography`.
 - [x] Bộ kiểm `.tsulic` ngoại tuyến (`PRODUCT_POLICY.md` 7.4): khoá công khai do app truyền vào, kiểm `product`, `pro_until`, `revoked_lic`.
       Khoá ký thật do chủ dự án giữ; test chỉ dùng khoá giả.
+- [ ] Chốt byte được ký theo kết quả phiếu HD-0008 (chặn gắn tag phát hành), sửa `TsuLicenseVerifier` nếu khác.
 - [ ] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS.
 - [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
 - [ ] `network-egress.json` (`"kind": "library"`, `update_hosts: []`); `check-network-egress.sh` đạt.

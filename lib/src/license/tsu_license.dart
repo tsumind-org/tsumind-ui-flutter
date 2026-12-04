@@ -64,7 +64,8 @@ class TsuLicenseException implements Exception {
 /// Kiểm giấy phép ngoại tuyến `.tsulic` (PRODUCT_POLICY 7.4, ADR-0002).
 ///
 /// `base64url(payload).base64url(sig).kid`; chữ ký Ed25519 tính trên byte của
-/// `payload` (JSON chuẩn hoá), KHÔNG phải trên chuỗi base64url. Không dùng mạng.
+/// `payload` (JSON chuẩn hoá), KHÔNG phải trên chuỗi base64url - cách tính này
+/// TẠM THỜI, chờ phiếu HD-0008; chưa phát hành. Không dùng mạng.
 class TsuLicenseVerifier {
   /// [publicKeys]: `kid` (`tsu-lic-<năm>`) → khoá công khai Ed25519 32 byte, app
   /// ghim lúc dựng. Khoá sai độ dài hoặc bậc nhỏ (kể cả 32 byte 0 giữ chỗ - ai
