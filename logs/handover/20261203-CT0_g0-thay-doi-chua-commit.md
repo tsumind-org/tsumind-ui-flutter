@@ -58,3 +58,5 @@ Worktree:
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
+
+**Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Các phiếu chưa commit đã vào `main` qua PR #45.

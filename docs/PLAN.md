@@ -55,6 +55,7 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       ⇒ QUYẾT ĐỊNH: không đổi tên, gỡ cùng `TsuSignInScreen` ở bản MAJOR (TM11).
       Xong 01/12/2026: IdP deploy (tsumind PR #439 `1fb942d`, đo `scopes_supported` ở cả hai host có `tsumind.*`) ⇒ README +
       chú thích khuyến nghị `tsumind.entitlements`/`tsumind.xd`, tên cũ còn nhận tới TM11 (không đổi mã - thư viện không tự xin scope).
+      04/12/2026: discovery `https://tsumind.com/oidc` trả issuer mới (phiếu `20261203-TM5B`); PR #41 đã cập nhật theo `main`. Còn chờ đo điều 3: authorize + PKCE bằng app mẫu ⇒ `iss` mới.
 - [ ] **TM11**: bỏ `compat/tsudev_ui`, `typedef TsudevEntitlementsApi`, getter `notTsudev` (bản MAJOR kế tiếp), khi mọi app
       Flutter đã chuyển `tsumind_ui`. Đo 01/12/2026: còn `qulythuchi`, `sound-db` (`tsudev_ui` v0.4.0) - phiếu `20261201-UIF2` ở hai repo đó.
       UIF2 `qulythuchi` xong 01/12/2026 (phiên `qulythuchi-fb`): ghim `tsumind_ui` v0.12.0, hết `tsudev_ui`/compat - PR qulythuchi#106
@@ -63,3 +64,29 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       `qulythuchi` còn dùng hai lớp này (gỡ theo LG4 của qulythuchi) ⇒ báo trước phiên `qulythuchi` để LG4 xong trước bản MAJOR. ĐÃ báo 01/12/2026: phiếu `20261201-UIF3` ở qulythuchi (chưa commit) + nhắn `qulythuchi-fb`. Bổ sung nghiệm thu `git grep` + mục phản hồi (mốc LG4).
       Mã SẴN: PR nháp #40 (`feat/tm11-major`); qulythuchi thử trước bằng `ref: feat/tm11-major`. Còn gãy ở qulythuchi:
       `onboarding.dart` + nhóm test `qr_sign_in_test.dart:95`. sound-db tương thích.
+
+## Phase NB1 - Dữ liệu tuyệt đối ở thiết bị (phiếu `20261202-NB1R`, ADR-0008 bộ quy ước)
+
+Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_repository.dart` (JWS quyền lợi), `entitlements/jwks.dart`
+(JWKS), `sign_in/tsu_xd_approver.dart` (đăng nhập chéo thiết bị). Cả ba ngoài E1-E5; hợp đồng JWS/DPoP là LỊCH SỬ (`PRODUCT_POLICY.md` 7.4.1).
+
+- [ ] ADR chọn thư viện Ed25519 cho Dart (so phụ thuộc, bảo trì, vector RFC 8032).
+- [ ] Bộ kiểm `.tsulic` ngoại tuyến (`PRODUCT_POLICY.md` 7.4): khoá công khai do app truyền vào, kiểm `product`, `pro_until`, `revoked_lic`.
+      Khoá ký thật do chủ dự án giữ; test chỉ dùng khoá giả.
+- [ ] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS.
+- [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
+- [ ] `network-egress.json` (`"kind": "library"`, `update_hosts: []`); `check-network-egress.sh` đạt.
+
+## Phase TL3 - Màn "Đồng bộ thiết bị" (phiếu `20261202-TL3`, `HD-0005`)
+
+- [ ] Chốt giao diện Dart trừu tượng theo HD-0005 (không buộc vào `LinkNode`), rồi dựng màn theo phiếu TL3.
+
+## Kế hoạch huy hiệu
+
+| Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
+| --- | --- | --- | --- | --- | --- |
+| C1 | OpenSSF Best Practices | đạt passing (16948) ⇒ silver | `docs/best-practices.md` | 31/01/2027 | agent |
+| C2 | OpenSSF Scorecard | 6.9 (đo 04/12/2026), đích >= 7 | `.github/workflows/scorecard.yml` | 31/01/2027 | agent |
+| C3 | Chữ ký + chứng thực bản phát hành | chưa (Release v0.12.0 không có tệp đính kèm) | - | 31/01/2027 | agent |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
