@@ -64,3 +64,5 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
 - **Điều kiện ADR-0011 2.4** (`nguoi-duyet` có `write`? PR mở bị ảnh hưởng?):
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
+
+**Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Đo 04/12/2026: Dependabot 0, secret 0, code scanning 4 (Scorecard: CodeReview, Maintained, Fuzzing, BranchProtection). Chưa rà quét sâu mã.

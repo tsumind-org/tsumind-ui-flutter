@@ -34,3 +34,5 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
 ## Kết quả (phiên repo điền)
 
 -
+
+**Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Đã kiểm kê đường mạng trong `lib/` và lập Phase NB1 ở `docs/PLAN.md`. Chưa gỡ, chưa có `network-egress.json`.

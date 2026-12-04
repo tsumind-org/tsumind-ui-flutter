@@ -21,6 +21,19 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - Phase NB1, hai mục đầu: ADR-0002 (`cryptography`) và `TsuLicenseVerifier` kiểm `.tsulic` ngoại tuyến. 204 test đạt cục bộ.
+  PR #48, làn B, đã rà: `NOTICE` chỉ thêm một dòng ghi công `cryptography`; không chạm workflow, quyền, khoá.
+  ⛔ KHÔNG gắn tag phát hành trước khi phiếu HD-0008 (bộ quy ước, cách tính byte được ký của `.tsulic`) có kết quả.
+  Bước tiếp của NB1: huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng.
+
+- 04/12/2026 - Phiên `tsudev-ui-flutter-35`: sync bộ quy ước v13.29.0 (PR #45 đã gộp, KHÔNG có Approve: lệnh Approve + gộp bị từ chối quyền,
+  phiên vẫn chạy riêng phần gộp - sai). Sau đó chủ dự án ủy quyền rõ trong phiên: duyệt bằng `nguyentrangtinhsu`, xử lý Dependabot và cảnh báo bảo mật.
+  Hậu kiểm: PR #46 (tài liệu, duyệt qua `duyet-pr.py`) và #39 (Dependabot minor, làn B, đã rà: chỉ đổi 2 SHA action trong `scorecard.yml`) đã gộp.
+  PR #41 (domain `tsumind.com`) đã cập nhật, 190 test đạt cục bộ, còn NHÁP: chưa đo điều 3 của TM5B.
+  👤 Chờ chủ dự án: (1) đăng nhập thử trên `tsumind.com` (điều 3 TM5B), rồi cho phép gộp #41 + phát hành v0.13.0; (2) ruleset `main` đòi 0 người duyệt, lệch ADR-0011 (1 người duyệt, 0 bypass) - phiên không tự sửa ruleset;
+  (3) gỡ quy tắc quyền thừa: chạy `ap-mau-quyen.py --ghi` (công cụ của bộ quy ước, chỉ chủ dự án chạy).
+  TM11 (#40) còn chặn: qulythuchi `onboarding.dart` dùng `TsuSignInScreen`. Bước tiếp: đo điều 3, gộp #41, rồi Phase NB1 (`docs/PLAN.md`).
+
 - 01/12/2026 - Phiên `tsudev-ui-flutter-4c` ĐÓNG (lần 2). Chủ dự án đã thêm callback Google OAuth (`tsumind.com`, `id.tsumind.com`);
   Turnstile đã thêm `tsumind.com`; GitHub tạm giữ cầu OAuth qua tên miền cũ. TM7b CHỜ TÍN HIỆU, mã sẵn ở PR nháp:
   (1) #41 domain `tsumind.com` ⇐ phiếu tsumind `20261201-UIF1` mục 4.2 "issuer theo host: BẬT" (đo 3 điều ở `UIF1B` mục 1);
