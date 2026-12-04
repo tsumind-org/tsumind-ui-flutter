@@ -2,7 +2,7 @@
 
 - **Trạng thái**: ĐÃ CHẤP NHẬN
 - **Ngày**: 04/12/2026
-- **Người quyết định**: chủ dự án TsuMIND (bố cục), phiên `tsudev-ui-flutter` (kiến trúc, AGENT_PROTOCOL 6.5)
+- **Người quyết định**: chủ dự án TsuMIND (bố cục), phiên repo `tsumind-ui-flutter` (kiến trúc, AGENT_PROTOCOL 6.5)
 - **Liên quan**: phiếu `20261202-TL3`, `HD-0005` (tsuscan), `LOCAL_SYNC.md` mục 1 (L1-L7), 8, 10; `tsulink` v0.11.0
 
 ## 1. Bối cảnh
@@ -31,7 +31,7 @@ Chọn **B**.
   `LinkErrorCode`/C ABI, `kind` enum), giao diện `TsuLinkController` (`open()`/`close()` theo vòng đời màn - L4; `devices`, `removeDevice`,
   `startHost` ⇒ `TsuLinkHost` (`qr`, `acceptQr`, `acceptSas`, `close`), `joinQr`, `discover`, `joinSas`, `sync(fingerprint)` ⇒ `Stream` tiến độ,
   `cancel`). Không lộ kiểu sinh bởi FRB.
-- Widget `TsuDeviceSyncScreen(controller:, scanQr:, strings:)`: bố cục chủ dự án chọn 04/12/2026 - **danh sách + nút Thêm**:
+- Widget `TsuLinkSyncScreen(controller:, scanQr:, strings:)`: bố cục chủ dự án chọn 04/12/2026 - **danh sách + nút Thêm**:
   dòng "Máy này" (tên + vân tay rút gọn); danh sách thiết bị đã ghép đôi, mỗi dòng có lần đồng bộ gần nhất, nút **Đồng bộ** và thanh tiến độ
   ngay trên dòng; nút **Thêm thiết bị** mở bảng dưới với **Hiện mã QR** / **Quét mã QR**; so 6 chữ số là hộp thoại **Khớp** / **Không khớp**.
   Quét QR do app truyền `scanQr` (gói không kéo plugin camera). Lỗi ánh xạ theo `code` sang vi/en (L5: lược đồ khác ⇒ nhắc cập nhật app).
