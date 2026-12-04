@@ -2,7 +2,7 @@
 
 - **Trạng thái**: ĐÃ CHẤP NHẬN
 - **Ngày**: 04/12/2026
-- **Người quyết định**: chủ dự án TsuMIND (bố cục), phiên `tsudev-ui-flutter` (kiến trúc, AGENT_PROTOCOL 6.5)
+- **Người quyết định**: chủ dự án TsuMIND (bố cục), phiên repo `tsumind-ui-flutter` (kiến trúc, AGENT_PROTOCOL 6.5)
 - **Liên quan**: phiếu `20261202-TL3`, `HD-0005` (tsuscan), `LOCAL_SYNC.md` mục 1 (L1-L7), 8, 10; `tsulink` v0.11.0
 
 ## 1. Bối cảnh
