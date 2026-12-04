@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "product": "tsumind_ui",
+  "kind": "library",
+  "update_hosts": [],
+  "store": [],
+  "local_network": false,
+  "allow_open_in_browser": ["tsumind.com"],
+  "exceptions": [],
+  "os_components": [],
+  "scan_exclude": []
+}
