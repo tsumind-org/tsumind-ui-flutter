@@ -16,6 +16,86 @@ class TsuLinkSelf {
   final String fingerprint;
 }
 
+/// Kiểu quyền GHI của một thiết bị ở máy này (`LinkAccessMode` của `tsulink`, ADR-0008 của tsulink).
+enum TsuLinkAccessMode {
+  /// Nhận mọi bản ghi, mọi tài liệu từ thiết bị đó (mặc định).
+  readWrite,
+
+  /// Không nhận thay đổi nào từ thiết bị đó; thiết bị đó vẫn nhận dữ liệu của máy này.
+  readOnly,
+
+  /// Chỉ nhận bản ghi của [TsuLinkAccess.tables] và tài liệu có mã trong [TsuLinkAccess.docs].
+  limited,
+}
+
+/// Máy này nhận gì từ một thiết bị đã ghép. Kiểm ở bên NHẬN (máy này), không phụ thuộc máy kia.
+class TsuLinkAccess {
+  const TsuLinkAccess({
+    required this.mode,
+    this.tables = const [],
+    this.docs = const [],
+  });
+
+  /// Đọc và ghi (mặc định của `tsulink`).
+  static const readWrite = TsuLinkAccess(mode: TsuLinkAccessMode.readWrite);
+
+  /// Chỉ đọc.
+  static const readOnly = TsuLinkAccess(mode: TsuLinkAccessMode.readOnly);
+
+  final TsuLinkAccessMode mode;
+
+  /// Bảng được ghi; chỉ dùng khi [mode] là [TsuLinkAccessMode.limited].
+  final List<String> tables;
+
+  /// Mã tài liệu Automerge được ghi; chỉ dùng khi [mode] là [TsuLinkAccessMode.limited].
+  final List<String> docs;
+
+  @override
+  bool operator ==(Object other) =>
+      other is TsuLinkAccess &&
+      other.mode == mode &&
+      _sameSet(other.tables, tables) &&
+      _sameSet(other.docs, docs);
+
+  @override
+  int get hashCode => Object.hash(
+    mode,
+    Object.hashAllUnordered(tables.toSet()),
+    Object.hashAllUnordered(docs.toSet()),
+  );
+
+  static bool _sameSet(List<String> a, List<String> b) {
+    final x = a.toSet();
+    final y = b.toSet();
+    return x.length == y.length && x.containsAll(y);
+  }
+}
+
+/// Một mục app cho phép chọn khi đặt quyền "Giới hạn": một bảng hoặc một tài liệu, kèm tên hiện cho người dùng.
+class TsuLinkAccessItem {
+  /// Bảng `tsulink` có tên [id].
+  const TsuLinkAccessItem.table(this.id, this.label) : isDoc = false;
+
+  /// Tài liệu Automerge có mã [id].
+  const TsuLinkAccessItem.doc(this.id, this.label) : isDoc = true;
+
+  final String id;
+
+  /// Tên dễ hiểu, vd. "Sổ thu chi".
+  final String label;
+
+  /// `true` ⇒ tài liệu, `false` ⇒ bảng.
+  final bool isDoc;
+}
+
+/// Cài đặt [TsuLinkController] nào đặt được quyền theo thiết bị thì cài thêm giao diện này; màn
+/// [TsuLinkSyncScreen] khi đó hiện mục "Quyền của thiết bị". Tách riêng để không phá cài đặt cũ.
+abstract interface class TsuLinkAccessControl {
+  /// Đặt quyền GHI của thiết bị [fingerprint] ở máy này; `false` nếu không có thiết bị đó. Có hiệu lực từ phiên
+  /// đồng bộ kế tiếp (thư viện tải lại nhật ký của thiết bị đó từ đầu).
+  Future<bool> setDeviceAccess(String fingerprint, TsuLinkAccess access);
+}
+
 /// Thiết bị đã ghép đôi.
 class TsuLinkDevice {
   const TsuLinkDevice({
@@ -23,6 +103,7 @@ class TsuLinkDevice {
     required this.alias,
     required this.pairedAt,
     this.lastSyncAt,
+    this.access = TsuLinkAccess.readWrite,
   });
 
   final String fingerprint;
@@ -33,6 +114,9 @@ class TsuLinkDevice {
 
   /// Lần đồng bộ gần nhất, `null` nếu chưa đồng bộ lần nào.
   final DateTime? lastSyncAt;
+
+  /// Máy này nhận gì từ thiết bị đó.
+  final TsuLinkAccess access;
 }
 
 /// Thiết bị nghe thấy trong mạng nội bộ qua khám phá.

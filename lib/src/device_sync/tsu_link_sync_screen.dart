@@ -22,6 +22,7 @@ class TsuLinkSyncScreen extends StatefulWidget {
     this.scanQr,
     this.strings = TsuLinkSyncStrings.vi,
     this.idleTimeout = const Duration(minutes: 10),
+    this.accessItems = const [],
   });
 
   final TsuLinkController controller;
@@ -33,6 +34,10 @@ class TsuLinkSyncScreen extends StatefulWidget {
 
   /// LOCAL_SYNC L4: 10 phút không hoạt động ⇒ đóng cổng nghe.
   final Duration idleTimeout;
+
+  /// Bảng/tài liệu người dùng chọn được khi đặt quyền "Giới hạn" cho một thiết bị. Rỗng ⇒ chỉ có "Đọc và ghi" và
+  /// "Chỉ đọc". Mục "Quyền của thiết bị" chỉ hiện khi [controller] cài [TsuLinkAccessControl].
+  final List<TsuLinkAccessItem> accessItems;
 
   @override
   State<TsuLinkSyncScreen> createState() => _TsuLinkSyncScreenState();
@@ -282,6 +287,35 @@ class _TsuLinkSyncScreenState extends State<TsuLinkSyncScreen>
     await _reload();
   }
 
+  Future<void> _editAccess(TsuLinkDevice d) async {
+    final control = _c;
+    if (control is! TsuLinkAccessControl) return;
+    final setter = control as TsuLinkAccessControl;
+    final access = await showModalBottomSheet<TsuLinkAccess>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) =>
+          _AccessSheet(device: d, items: widget.accessItems, strings: _s),
+    );
+    if (access == null || access == d.access || !_isOpen) return;
+    try {
+      await setter.setDeviceAccess(d.fingerprint, access);
+      _say('${_s.accessSavedPrefix}${d.alias}.');
+    } catch (e) {
+      _report(e);
+    }
+    await _reload();
+  }
+
+  /// Nhãn quyền trên dòng thiết bị; `null` với "Đọc và ghi" (mặc định, không cần nhắc).
+  String? _accessLabel(TsuLinkAccess a) => switch (a.mode) {
+    TsuLinkAccessMode.readWrite => null,
+    TsuLinkAccessMode.readOnly => _s.accessReadOnly,
+    TsuLinkAccessMode.limited =>
+      '${_s.accessLimitedPrefix}${_limitedNames(a, widget.accessItems).join(', ')}',
+  };
+
   Future<void> _add() async {
     final choice = await showModalBottomSheet<_AddChoice>(
       context: context,
@@ -431,16 +465,47 @@ class _TsuLinkSyncScreenState extends State<TsuLinkSyncScreen>
   Widget _deviceTile(TsuLinkDevice d) {
     final job = _jobs[d.fingerprint];
     final last = d.lastSyncAt;
+    final accessLabel = _accessLabel(d.access);
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ListTile(
           leading: const Icon(Icons.devices_other),
           title: Text(d.alias),
-          subtitle: Text(
-            last == null
-                ? _s.neverSynced
-                : '${_s.lastSyncPrefix}${_formatTime(last)}',
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                last == null
+                    ? _s.neverSynced
+                    : '${_s.lastSyncPrefix}${_formatTime(last)}',
+              ),
+              if (accessLabel != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Row(
+                    children: [
+                      Icon(
+                        d.access.mode == TsuLinkAccessMode.readOnly
+                            ? Icons.visibility_outlined
+                            : Icons.rule,
+                        size: 16,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          accessLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: theme.colorScheme.primary),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
@@ -459,6 +524,11 @@ class _TsuLinkSyncScreenState extends State<TsuLinkSyncScreen>
               PopupMenuButton<void>(
                 enabled: _isOpen,
                 itemBuilder: (_) => [
+                  if (_c is TsuLinkAccessControl)
+                    PopupMenuItem(
+                      onTap: () => _editAccess(d),
+                      child: Text(_s.deviceAccess),
+                    ),
                   PopupMenuItem(
                     onTap: () => _remove(d),
                     child: Text(_s.removeDevice),
@@ -474,6 +544,168 @@ class _TsuLinkSyncScreenState extends State<TsuLinkSyncScreen>
             child: LinearProgressIndicator(value: job.progress?.fraction),
           ),
       ],
+    );
+  }
+}
+
+/// Tên các mục được ghi của quyền "Giới hạn": tên app khai ở [items], mã thô với mục app không khai.
+List<String> _limitedNames(TsuLinkAccess a, List<TsuLinkAccessItem> items) {
+  String name(String id, bool isDoc) {
+    for (final i in items) {
+      if (i.id == id && i.isDoc == isDoc) return i.label;
+    }
+    return id;
+  }
+
+  return [
+    for (final t in a.tables) name(t, false),
+    for (final d in a.docs) name(d, true),
+  ];
+}
+
+/// Bảng dưới "Quyền của thiết bị": Đọc và ghi / Chỉ đọc / Giới hạn (chọn mục). Trả quyền mới khi "Lưu".
+class _AccessSheet extends StatefulWidget {
+  const _AccessSheet({
+    required this.device,
+    required this.items,
+    required this.strings,
+  });
+
+  final TsuLinkDevice device;
+  final List<TsuLinkAccessItem> items;
+  final TsuLinkSyncStrings strings;
+
+  @override
+  State<_AccessSheet> createState() => _AccessSheetState();
+}
+
+class _AccessSheetState extends State<_AccessSheet> {
+  late TsuLinkAccessMode _mode = widget.device.access.mode;
+  late final Set<String> _tables = widget.device.access.tables.toSet();
+  late final Set<String> _docs = widget.device.access.docs.toSet();
+
+  /// Mục chọn được: app khai + mục quyền hiện có mà app không khai (để không âm thầm mất khi lưu).
+  late final List<TsuLinkAccessItem> _items = [
+    ...widget.items,
+    for (final t in widget.device.access.tables)
+      if (!widget.items.any((i) => !i.isDoc && i.id == t))
+        TsuLinkAccessItem.table(t, t),
+    for (final d in widget.device.access.docs)
+      if (!widget.items.any((i) => i.isDoc && i.id == d))
+        TsuLinkAccessItem.doc(d, d),
+  ];
+
+  bool get _canLimit => _items.isNotEmpty;
+
+  bool get _valid =>
+      _mode != TsuLinkAccessMode.limited ||
+      _tables.isNotEmpty ||
+      _docs.isNotEmpty;
+
+  Set<String> _setOf(TsuLinkAccessItem i) => i.isDoc ? _docs : _tables;
+
+  TsuLinkAccess _result() => switch (_mode) {
+    TsuLinkAccessMode.readWrite => TsuLinkAccess.readWrite,
+    TsuLinkAccessMode.readOnly => TsuLinkAccess.readOnly,
+    TsuLinkAccessMode.limited => TsuLinkAccess(
+      mode: TsuLinkAccessMode.limited,
+      tables: [
+        for (final i in _items)
+          if (!i.isDoc && _tables.contains(i.id)) i.id,
+      ],
+      docs: [
+        for (final i in _items)
+          if (i.isDoc && _docs.contains(i.id)) i.id,
+      ],
+    ),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.strings;
+    final theme = Theme.of(context);
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
+                child: Text(s.deviceAccess, style: theme.textTheme.titleLarge),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                child: Text(
+                  '${s.accessIntroPrefix}${widget.device.alias}'
+                  '${s.accessIntroSuffix}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              RadioGroup<TsuLinkAccessMode>(
+                groupValue: _mode,
+                onChanged: (m) => setState(() => _mode = m ?? _mode),
+                child: Column(
+                  children: [
+                    RadioListTile<TsuLinkAccessMode>(
+                      value: TsuLinkAccessMode.readWrite,
+                      title: Text(s.accessReadWrite),
+                      subtitle: Text(s.accessReadWriteHint),
+                    ),
+                    RadioListTile<TsuLinkAccessMode>(
+                      value: TsuLinkAccessMode.readOnly,
+                      title: Text(s.accessReadOnly),
+                      subtitle: Text(s.accessReadOnlyHint),
+                    ),
+                    if (_canLimit)
+                      RadioListTile<TsuLinkAccessMode>(
+                        value: TsuLinkAccessMode.limited,
+                        title: Text(s.accessLimited),
+                        subtitle: Text(s.accessLimitedHint),
+                      ),
+                  ],
+                ),
+              ),
+              if (_canLimit && _mode == TsuLinkAccessMode.limited)
+                for (final i in _items)
+                  CheckboxListTile(
+                    contentPadding: const EdgeInsets.only(left: 56, right: 16),
+                    value: _setOf(i).contains(i.id),
+                    title: Text(i.label),
+                    onChanged: (v) => setState(() {
+                      v == true ? _setOf(i).add(i.id) : _setOf(i).remove(i.id);
+                    }),
+                  ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(s.cancel),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      onPressed: _valid
+                          ? () => Navigator.pop(context, _result())
+                          : null,
+                      child: Text(s.save),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

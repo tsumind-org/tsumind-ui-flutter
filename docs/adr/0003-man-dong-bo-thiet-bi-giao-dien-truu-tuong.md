@@ -45,3 +45,15 @@ Chọn **B**.
 - Thêm: app lõi Rust riêng (tsuscan) dùng được màn chung; app không đồng bộ không kéo native.
 - Bớt: hai gói phải ghim cùng tag; CI phải `flutter analyze` cả `packages/tsumind_ui_link`.
 - Báo tsuscan (HD-0005) và tsulink (TL3) khi phát hành.
+
+## 5. Bổ sung 05/12/2026 - quyền GHI theo thiết bị (TL5, tsulink v0.12.0)
+
+Chủ dự án ủy quyền agent chọn phương án (05/12/2026). Quyết định:
+
+- **Giao diện tuỳ chọn `TsuLinkAccessControl`** (một phương thức `setDeviceAccess`), KHÔNG thêm vào `TsuLinkController`: thêm phương thức
+  trừu tượng vào giao diện sẽ làm hỏng mọi cài đặt sẵn có (tsuscan tự cài). Màn kiểm `controller is TsuLinkAccessControl` để hiện mục.
+- **Kiểu thuần Dart** `TsuLinkAccess`/`TsuLinkAccessMode` (khớp `LinkAccess` của tsulink), `TsuLinkDevice.access` mặc định "Đọc và ghi".
+- **Bố cục**: dòng thiết bị chỉ ghi nhãn khi khác mặc định ("Chỉ đọc", "Giới hạn: ..."), để danh sách gọn; đổi quyền ở menu ⋮ → bảng dưới
+  (cùng kiểu "Thêm thiết bị") gồm ba lựa chọn có câu giải thích. "Giới hạn" chỉ hiện khi app khai `accessItems` (tên bảng/tài liệu dễ
+  hiểu) - màn không tự đoán tên bảng; mục quyền hiện có mà app không khai vẫn giữ (hiện mã thô) để không âm thầm mất khi lưu.
+  "Giới hạn" phải chọn ít nhất một mục. Đã loại: công tắc ngay trên dòng (chật ở khổ hẹp, dễ bấm nhầm một thay đổi bảo mật).

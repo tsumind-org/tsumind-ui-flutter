@@ -6,7 +6,7 @@
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] **TL4b** (05/12/2026): nâng `tsulink` lên v0.13.0 (sửa `Replica::merge` kẹt `ClockSkew`, `Clock::tick` tràn số; không đổi API)
-  khi tsulink gắn tag - bản vá v0.16.x. 👤 Hỏi chủ dự án: có hiện quyền thiết bị (Đọc-ghi/Chỉ đọc/Giới hạn) trên màn "Đồng bộ thiết bị" không, bố cục nào.
+  khi tsulink gắn tag - bản vá sau.
 - [x] **[OWNER]** Dòng `autoMode.allow` cho `duyet-pr.py` (XD-0006): chủ dự án thêm tay 05/12/2026 09:48; `--gop` chạy được (#56, #57).
   Bản `duyet-pr.py` 13.38.0 (chặn PR xếp chồng, KN-0024) cần chủ dự án cài lại vào thư mục hook của máy.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
@@ -20,6 +20,10 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - **TL5**: quyền GHI theo thiết bị trên màn "Đồng bộ thiết bị" (chủ dự án ủy quyền agent chọn phương án; ghi ADR-0003 mục 5):
+  `TsuLinkAccessControl` tuỳ chọn (không phá cài đặt cũ), nhãn trên dòng khi khác mặc định, bảng ba lựa chọn ở menu ⋮, "Giới hạn" theo
+  `accessItems`. 4 test widget + 2 golden mới (Sáng/Tối), golden màn chính cập nhật (dòng "Chỉ đọc"). Phát hành v0.17.0.
 
 - 05/12/2026 - **TL4**: gói con `tsumind_ui_link` ghim `tsulink` v0.12.0 (SHA `808c630`; v0.13.0 chưa có tag), phiên bản 0.16.0,
   README ví dụ dùng `LinkNode.openEncrypted` + ghi chú `setDeviceAccess`. Không đổi API `tsumind_ui`. PR #59 gộp (`duyet-pr.py --gop`),

@@ -4,6 +4,18 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.17.0] - 05/12/2026
+
+### Thêm
+
+- Quyền GHI theo thiết bị trên màn "Đồng bộ thiết bị" (TL5, ADR-0003 mục 5): kiểu `TsuLinkAccess`, `TsuLinkAccessMode`, `TsuLinkAccessItem`;
+  `TsuLinkDevice.access` (mặc định "Đọc và ghi"); giao diện tuỳ chọn `TsuLinkAccessControl.setDeviceAccess`. Dòng thiết bị ghi "Chỉ đọc" /
+  "Giới hạn: ..." khi khác mặc định; menu ⋮ → "Quyền của thiết bị" mở bảng ba lựa chọn. `TsuLinkSyncScreen.accessItems` khai mục cho
+  "Giới hạn". Chuỗi mới trong `TsuLinkSyncStrings` có giá trị mặc định. Không phá vỡ API: controller cũ không cài `TsuLinkAccessControl`
+  thì màn ẩn mục.
+- Gói con `tsumind_ui_link` 0.17.0: `LinkNodeController` cài `TsuLinkAccessControl` (bọc `LinkNode.setDeviceAccess`) và đọc
+  `LinkDevice.access`.
+
 ## [0.16.0] - 05/12/2026
 
 ### Đổi

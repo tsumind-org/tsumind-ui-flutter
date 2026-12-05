@@ -9,12 +9,17 @@ void main() {
 
   Future<void> pumpScreen(
     WidgetTester tester,
-    FakeLinkController c, {
+    TsuLinkController c, {
     TsuQrScanner? scanQr,
+    List<TsuLinkAccessItem> accessItems = const [],
   }) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: TsuLinkSyncScreen(controller: c, scanQr: scanQr),
+        home: TsuLinkSyncScreen(
+          controller: c,
+          scanQr: scanQr,
+          accessItems: accessItems,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -304,6 +309,95 @@ void main() {
     await leave(tester);
   });
 
+  Future<void> openAccess(WidgetTester tester, String alias) async {
+    final row = find.ancestor(
+      of: find.text(alias),
+      matching: find.byType(ListTile),
+    );
+    await tester.tap(
+      find.descendant(of: row, matching: find.byType(PopupMenuButton<void>)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(s.deviceAccess));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('quyền: dòng chỉ ghi nhãn khi khác "Đọc và ghi"', (tester) async {
+    final c = FakeLinkController(devices: List.of(sampleDevices));
+    await pumpScreen(tester, c);
+    expect(find.text(s.accessReadOnly), findsOneWidget);
+    expect(find.text(s.accessReadWrite), findsNothing);
+    await leave(tester);
+  });
+
+  testWidgets('quyền: đổi sang Chỉ đọc ⇒ setDeviceAccess + báo + nhãn', (
+    tester,
+  ) async {
+    final c = FakeLinkController(devices: List.of(sampleDevices));
+    await pumpScreen(tester, c);
+    await openAccess(tester, 'Điện thoại của An');
+    // Không khai mục ⇒ không có "Giới hạn".
+    expect(find.text(s.accessLimited), findsNothing);
+    await tester.tap(find.text(s.accessReadOnlyHint));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(s.save));
+    await tester.pumpAndSettle();
+    expect(c.calls, contains('access:aa11:readOnly::'));
+    expect(
+      find.text('${s.accessSavedPrefix}Điện thoại của An.'),
+      findsOneWidget,
+    );
+    expect(find.text(s.accessReadOnly), findsNWidgets(2));
+    await leave(tester);
+  });
+
+  testWidgets('quyền: Giới hạn cần chọn ít nhất một mục; Huỷ không đổi', (
+    tester,
+  ) async {
+    final c = FakeLinkController(devices: List.of(sampleDevices));
+    await pumpScreen(tester, c, accessItems: sampleAccessItems);
+    await openAccess(tester, 'Điện thoại của An');
+    await tester.tap(find.text(s.accessLimitedHint));
+    await tester.pumpAndSettle();
+    final save = find.widgetWithText(FilledButton, s.save);
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+    await tester.tap(find.text('Sổ thu chi'));
+    await tester.tap(find.text('Ghi chú'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(c.calls, contains('access:aa11:limited:giao_dich:ghi_chu'));
+    expect(
+      find.text('${s.accessLimitedPrefix}Sổ thu chi, Ghi chú'),
+      findsOneWidget,
+    );
+
+    // Mở lại: giữ lựa chọn; Huỷ ⇒ không gọi thêm.
+    c.calls.clear();
+    await openAccess(tester, 'Điện thoại của An');
+    final box = find.widgetWithText(CheckboxListTile, 'Sổ thu chi');
+    expect(tester.widget<CheckboxListTile>(box).value, isTrue);
+    await tester.tap(find.text(s.cancel));
+    await tester.pumpAndSettle();
+    expect(c.calls.where((x) => x.startsWith('access:')), isEmpty);
+    await leave(tester);
+  });
+
+  testWidgets('quyền: controller không cài TsuLinkAccessControl ⇒ ẩn mục', (
+    tester,
+  ) async {
+    final c = _NoAccessController(
+      FakeLinkController(devices: List.of(sampleDevices)),
+    );
+    await pumpScreen(tester, c);
+    await tester.tap(find.byType(PopupMenuButton<void>).first);
+    await tester.pumpAndSettle();
+    expect(find.text(s.deviceAccess), findsNothing);
+    expect(find.text(s.removeDevice), findsOneWidget);
+    await leave(tester);
+  });
+
   testWidgets('open() lỗi ⇒ thông báo + Thử lại', (tester) async {
     final c = FakeLinkController()
       ..openError = const TsuLinkException(TsuLinkException.storageKey);
@@ -349,4 +443,36 @@ void main() {
     expect(n, 2);
     expect(t.isCancelled, isTrue);
   });
+}
+
+/// Controller cũ không đặt được quyền (chỉ cài [TsuLinkController]).
+class _NoAccessController implements TsuLinkController {
+  _NoAccessController(this._f);
+
+  final FakeLinkController _f;
+
+  @override
+  Future<TsuLinkSelf> open() => _f.open();
+  @override
+  Future<void> close() => _f.close();
+  @override
+  Stream<void> get changes => _f.changes;
+  @override
+  Future<List<TsuLinkDevice>> devices() => _f.devices();
+  @override
+  Future<bool> removeDevice(String fingerprint) => _f.removeDevice(fingerprint);
+  @override
+  Future<TsuLinkHost> startHost() => _f.startHost();
+  @override
+  Future<TsuLinkDevice> joinQr(String uri, {TsuLinkCancel? cancel}) =>
+      _f.joinQr(uri, cancel: cancel);
+  @override
+  Stream<TsuLinkPeer> discover({TsuLinkCancel? cancel}) =>
+      _f.discover(cancel: cancel);
+  @override
+  Future<TsuLinkSas> joinSas(TsuLinkPeer peer, {TsuLinkCancel? cancel}) =>
+      _f.joinSas(peer, cancel: cancel);
+  @override
+  Stream<TsuLinkProgress> sync(String fingerprint, {TsuLinkCancel? cancel}) =>
+      _f.sync(fingerprint, cancel: cancel);
 }

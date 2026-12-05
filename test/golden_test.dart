@@ -137,6 +137,43 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    // Bảng "Quyền của thiết bị" (TL5, quyền GHI theo thiết bị của tsulink): Giới hạn, đã chọn hai mục.
+    testWidgets('Quyền của thiết bị - $name', (tester) async {
+      tester.view.physicalSize = const Size(400, 820);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      const key = ValueKey('man');
+      final c = FakeLinkController(devices: List.of(sampleDevices));
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: key,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(brightness: b, fontFamily: 'Roboto'),
+            home: TsuLinkSyncScreen(
+              controller: c,
+              accessItems: sampleAccessItems,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(PopupMenuButton<void>).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(TsuLinkSyncStrings.vi.deviceAccess));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(TsuLinkSyncStrings.vi.accessLimitedHint));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sổ thu chi'));
+      await tester.tap(find.text('Ghi chú'));
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byKey(key),
+        matchesGoldenFile('goldens/device_access_$name.png'),
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
     // Mục Tài khoản thụ động (AUTH_AND_ACCOUNT 14.4.2): chưa đăng nhập, hết phiên, đã đăng nhập bị tạm khoá.
     testWidgets('mục Tài khoản - $name', (tester) async {
       tester.view.physicalSize = const Size(360, 820);
