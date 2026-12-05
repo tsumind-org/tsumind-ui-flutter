@@ -3,7 +3,7 @@
 name: tsumind_ui_link
 description: >-
   LinkNodeController: cài đặt TsuLinkController của tsumind_ui bằng LinkNode của tsulink (đồng bộ thiết bị qua mạng nội bộ).
-version: 0.15.0
+version: 0.16.0
 repository: https://github.com/tsumind-org/tsumind-ui-flutter
 publish_to: none
 
@@ -16,11 +16,11 @@ dependencies:
     sdk: flutter
   tsumind_ui:
     path: ../..
-  # Ghim tag; đổi tag ⇒ ghi CHANGELOG của tsumind_ui (phiếu TL3).
+  # Ghim SHA của tag (thẻ có thể bị dời); đổi ⇒ ghi CHANGELOG của tsumind_ui (phiếu TL3).
   tsulink:
     git:
       url: https://github.com/tsumind-org/tsulink.git
-      ref: v0.11.0
+      ref: 808c630bda4b9e030b822ba57f94add5b0f0168a # v0.12.0
       path: bindings/dart
 
 dev_dependencies:

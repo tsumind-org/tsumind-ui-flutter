@@ -32,7 +32,7 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.15.0
+      ref: v0.16.0
 ```
 
 **Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
@@ -42,7 +42,7 @@ dependencies:
   tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.15.0
+      ref: v0.16.0
       path: compat/tsudev_ui
 ```
 
@@ -142,13 +142,15 @@ khi app chạy nền hoặc sau 10 phút không thao tác (L4).
   tsumind_ui_link:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.15.0
-      path: packages/tsumind_ui_link   # kéo tsulink v0.11.0
+      ref: v0.16.0
+      path: packages/tsumind_ui_link   # kéo tsulink v0.12.0
 ```
 
 ```dart
 await RustLib.init();
-final node = await LinkNode.open(dataDir: dir, app: 'qulythuchi', alias: tenMay, schemaVersion: 3, identity: id);
+// Kho mã hoá (tsulink v0.12.0, ADR-0007): khoá 32 byte từ `generateStorageKey()`, cất trong kho khoá hệ điều hành.
+final node = await LinkNode.openEncrypted(
+    dataDir: dir, app: 'qulythuchi', alias: tenMay, schemaVersion: 3, identity: id, storageKey: khoaKho);
 Navigator.push(context, MaterialPageRoute(builder: (_) => TsuLinkSyncScreen(
   controller: LinkNodeController(node: node, alias: tenMay),
   scanQr: (ctx) => moManQuetQr(ctx), // camera của app; bỏ trống ⇒ ẩn "Quét mã QR"
@@ -157,6 +159,9 @@ Navigator.push(context, MaterialPageRoute(builder: (_) => TsuLinkSyncScreen(
 
 App có lõi Rust riêng (liên kết crate `tsulink` thẳng) tự cài `TsuLinkController` và dùng cùng màn. Lỗi mang `TsuLinkException.code`
 khớp `LinkErrorCode` của `tsulink`.
+
+Quyền GHI theo thiết bị (tsulink v0.12.0, ADR-0008 của tsulink): app gọi thẳng `node.setDeviceAccess(fingerprint: ..., access: LinkAccess(...))`;
+màn "Đồng bộ thiết bị" chưa hiện quyền (chờ chủ dự án chốt bố cục).
 
 ### DPoP và JWS cho máy chủ sản phẩm
 
