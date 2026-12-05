@@ -23,7 +23,8 @@
 
 - 05/12/2026 - **TL5**: quyền GHI theo thiết bị trên màn "Đồng bộ thiết bị" (chủ dự án ủy quyền agent chọn phương án; ghi ADR-0003 mục 5):
   `TsuLinkAccessControl` tuỳ chọn (không phá cài đặt cũ), nhãn trên dòng khi khác mặc định, bảng ba lựa chọn ở menu ⋮, "Giới hạn" theo
-  `accessItems`. 4 test widget + 2 golden mới (Sáng/Tối), golden màn chính cập nhật (dòng "Chỉ đọc"). Phát hành v0.17.0.
+  `accessItems`. 4 test widget + 2 golden mới (Sáng/Tối), golden màn chính cập nhật (dòng "Chỉ đọc"). Phát hành v0.17.0 (PR #61, tag + Release). Phiếu: HD-0028 (sound-db, cập nhật
+  sang v0.17.0, đã nhắn `sound-db-65`), HD-0030 (tsuscan cài `TsuLinkAccessControl` - phiên tsuscan không chạy, phiếu nằm sẵn trong repo).
 
 - 05/12/2026 - **TL4**: gói con `tsumind_ui_link` ghim `tsulink` v0.12.0 (SHA `808c630`; v0.13.0 chưa có tag), phiên bản 0.16.0,
   README ví dụ dùng `LinkNode.openEncrypted` + ghi chú `setDeviceAccess`. Không đổi API `tsumind_ui`. PR #59 gộp (`duyet-pr.py --gop`),
