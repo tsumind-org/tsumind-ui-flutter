@@ -7,9 +7,12 @@
 
 - [ ] **TL4** (05/12/2026): nâng gói con `packages/tsumind_ui_link` lên `tsulink` **v0.12.0** (bản vá bảo mật: quyền theo thiết bị
   `setDeviceAccess`/`LinkAccess`, kho mã hoá `openEncrypted`, panic không còn làm sập app, tiến độ đúng thứ tự); cân nhắc hiện quyền
-  thiết bị trên màn. sound-db Phase S6 đang chờ (đã nhắn `sound-db-65`). Phát hành MINOR v0.16.0.
-- [ ] **[OWNER]** Thêm dòng `autoMode.allow` cho `duyet-pr.py` (phiếu bộ quy ước XD-0006): hook `quyen-guard` chặn agent đụng
-  `~/.claude/settings.json`. Kịch bản sẵn để chủ dự án tự chạy: xem báo cáo phiên 05/12/2026.
+  thiết bị trên màn. sound-db Phase S6 đang chờ (đã nhắn `sound-db-65`). Phát hành MINOR v0.16.0 ⇒ gửi phiếu `HD` vào
+  `sound-db/logs/handover/` + nhắn (đã hứa 05/12). Lưu ý tsulink (05/12): PR tsulink #49 (Phase N3) sửa `Replica::merge` kẹt `ClockSkew`
+  khi chỉnh giờ lùi và `Clock::tick` tràn số với mốc HLC cực đại, không đổi API Dart/C ABI - có ở tsulink **0.13.0**. Mở TL4 thì kiểm
+  `git -C ~/projects/tsulink tag`: đã có v0.13.0 ⇒ ghim v0.13.0; chưa có ⇒ ghim v0.12.0, đổi lên 0.13.0 ở bản vá sau.
+- [x] **[OWNER]** Dòng `autoMode.allow` cho `duyet-pr.py` (XD-0006): chủ dự án thêm tay 05/12/2026 09:48; `--gop` chạy được (#56, #57).
+  Bản `duyet-pr.py` 13.38.0 (chặn PR xếp chồng, KN-0024) cần chủ dự án cài lại vào thư mục hook của máy.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
   của mỗi repo (phiếu con PRO1 mục 6) - việc của phiên từng repo, không làm ở đây.
 - [ ] Repo sản phẩm nâng `ref: v0.2.0` và gắn `maybeShowProRenewal` (7.6), `jwsForServer`/DPoP khi có đồng bộ - việc
