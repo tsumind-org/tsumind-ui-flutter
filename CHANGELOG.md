@@ -4,6 +4,15 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.16.0] - 05/12/2026
+
+### Đổi
+
+- Gói con `packages/tsumind_ui_link` 0.16.0 ghim `tsulink` **v0.12.0** (SHA `808c630`, thẻ có thể bị dời) - bản vá bảo mật của tsulink:
+  quyền GHI theo thiết bị kiểm ở bên nhận (`LinkNode.setDeviceAccess`, `LinkDevice.access`, ADR-0008 của tsulink), kho mã hoá
+  `LinkNode.openEncrypted` + `generateStorageKey` (ADR-0007), panic trong lõi không còn làm sập app, tiến độ đúng thứ tự. App dùng thẳng
+  `LinkNode` cho hai API mới; `LinkNodeController` nhận cả node mở bằng `openEncrypted`. Không đổi API của `tsumind_ui`.
+
 ## [0.15.0] - 05/12/2026
 
 ### Thêm

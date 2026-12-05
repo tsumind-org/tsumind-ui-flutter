@@ -5,12 +5,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **TL4** (05/12/2026): nâng gói con `packages/tsumind_ui_link` lên `tsulink` **v0.12.0** (bản vá bảo mật: quyền theo thiết bị
-  `setDeviceAccess`/`LinkAccess`, kho mã hoá `openEncrypted`, panic không còn làm sập app, tiến độ đúng thứ tự); cân nhắc hiện quyền
-  thiết bị trên màn. sound-db Phase S6 đang chờ (đã nhắn `sound-db-65`). Phát hành MINOR v0.16.0 ⇒ gửi phiếu `HD` vào
-  `sound-db/logs/handover/` + nhắn (đã hứa 05/12). Lưu ý tsulink (05/12): PR tsulink #49 (Phase N3) sửa `Replica::merge` kẹt `ClockSkew`
-  khi chỉnh giờ lùi và `Clock::tick` tràn số với mốc HLC cực đại, không đổi API Dart/C ABI - có ở tsulink **0.13.0**. Mở TL4 thì kiểm
-  `git -C ~/projects/tsulink tag`: đã có v0.13.0 ⇒ ghim v0.13.0; chưa có ⇒ ghim v0.12.0, đổi lên 0.13.0 ở bản vá sau.
+- [ ] **TL4b** (05/12/2026): nâng `tsulink` lên v0.13.0 (sửa `Replica::merge` kẹt `ClockSkew`, `Clock::tick` tràn số; không đổi API)
+  khi tsulink gắn tag - bản vá v0.16.x. 👤 Hỏi chủ dự án: có hiện quyền thiết bị (Đọc-ghi/Chỉ đọc/Giới hạn) trên màn "Đồng bộ thiết bị" không, bố cục nào.
 - [x] **[OWNER]** Dòng `autoMode.allow` cho `duyet-pr.py` (XD-0006): chủ dự án thêm tay 05/12/2026 09:48; `--gop` chạy được (#56, #57).
   Bản `duyet-pr.py` 13.38.0 (chặn PR xếp chồng, KN-0024) cần chủ dự án cài lại vào thư mục hook của máy.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
@@ -24,6 +20,9 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - **TL4**: gói con `tsumind_ui_link` ghim `tsulink` v0.12.0 (SHA `808c630`; v0.13.0 chưa có tag), phiên bản 0.16.0,
+  README ví dụ dùng `LinkNode.openEncrypted` + ghi chú `setDeviceAccess`. Không đổi API `tsumind_ui`. Nhánh `feat/tl4-tsulink-0-12`.
 
 - 05/12/2026 - **TL3 xong, phát hành v0.15.0** (PR #55 + #56 gộp bằng `duyet-pr.py` do chủ dự án chạy/cho phép, tag + Release `v0.15.0`).
   Phiếu TL3 + HD-0005 HOÀN THÀNH, đã báo tsulink + tsuscan. Bước tiếp: TL4 (tsulink v0.12.0).
