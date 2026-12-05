@@ -51,6 +51,19 @@ class TsuLinkSyncStrings {
     required this.errInvalid,
     required this.errStorage,
     required this.errOther,
+    this.deviceAccess = 'Quyền của thiết bị',
+    this.accessIntroPrefix = 'Máy này nhận gì từ ',
+    this.accessIntroSuffix =
+        '. Quyền được kiểm trên máy này và áp dụng từ lần đồng bộ kế tiếp.',
+    this.accessReadWrite = 'Đọc và ghi',
+    this.accessReadWriteHint = 'Nhận mọi thay đổi từ thiết bị này.',
+    this.accessReadOnly = 'Chỉ đọc',
+    this.accessReadOnlyHint = 'Thiết bị này chỉ nhận dữ liệu, không thay đổi được dữ liệu trên máy này.',
+    this.accessLimited = 'Giới hạn',
+    this.accessLimitedHint = 'Chỉ nhận thay đổi của các mục đã chọn.',
+    this.accessLimitedPrefix = 'Giới hạn: ',
+    this.save = 'Lưu',
+    this.accessSavedPrefix = 'Đã lưu quyền của ',
   });
 
   static const vi = TsuLinkSyncStrings(
@@ -163,6 +176,24 @@ class TsuLinkSyncStrings {
   final String errInvalid;
   final String errStorage;
   final String errOther;
+  final String deviceAccess;
+  final String accessIntroPrefix;
+
+  /// Ghép sau tên máy kia.
+  final String accessIntroSuffix;
+  final String accessReadWrite;
+  final String accessReadWriteHint;
+  final String accessReadOnly;
+  final String accessReadOnlyHint;
+  final String accessLimited;
+  final String accessLimitedHint;
+
+  /// Trước danh sách mục trên dòng thiết bị.
+  final String accessLimitedPrefix;
+  final String save;
+
+  /// Ghép với tên máy kia.
+  final String accessSavedPrefix;
 
   /// Thông điệp cho lỗi; `null` khi người dùng tự huỷ (không báo).
   String? error(Object e) {

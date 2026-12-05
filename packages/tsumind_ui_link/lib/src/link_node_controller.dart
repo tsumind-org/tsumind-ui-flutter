@@ -7,7 +7,7 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 ///
 /// App mở [LinkNode] (sau `RustLib.init()`) rồi truyền vào; gói này KHÔNG tự cài mật mã hay giao thức (L7).
 /// L4: chỉ trong khoảng [open] .. [close] mới có cổng đồng bộ (`listen` + `serveOne`), rao/khám phá và cổng ghép đôi.
-class LinkNodeController implements TsuLinkController {
+class LinkNodeController implements TsuLinkController, TsuLinkAccessControl {
   LinkNodeController({
     required this.node,
     required this.alias,
@@ -177,6 +177,28 @@ class LinkNodeController implements TsuLinkController {
   }
 
   @override
+  Future<bool> setDeviceAccess(String fingerprint, TsuLinkAccess access) async {
+    try {
+      final ok = await node.setDeviceAccess(
+        fingerprint: fingerprint,
+        access: LinkAccess(
+          mode: switch (access.mode) {
+            TsuLinkAccessMode.readWrite => LinkAccessMode.readWrite,
+            TsuLinkAccessMode.readOnly => LinkAccessMode.readOnly,
+            TsuLinkAccessMode.limited => LinkAccessMode.limited,
+          },
+          tables: access.tables,
+          docs: access.docs,
+        ),
+      );
+      _changes.add(null);
+      return ok;
+    } catch (e) {
+      throw _map(e);
+    }
+  }
+
+  @override
   Future<TsuLinkHost> startHost() async {
     _requireOpen();
     try {
@@ -317,6 +339,15 @@ class LinkNodeController implements TsuLinkController {
     lastSyncAt: d.lastSyncAt <= 0
         ? null
         : DateTime.fromMillisecondsSinceEpoch(d.lastSyncAt * 1000),
+    access: TsuLinkAccess(
+      mode: switch (d.access.mode) {
+        LinkAccessMode.readWrite => TsuLinkAccessMode.readWrite,
+        LinkAccessMode.readOnly => TsuLinkAccessMode.readOnly,
+        LinkAccessMode.limited => TsuLinkAccessMode.limited,
+      },
+      tables: d.access.tables,
+      docs: d.access.docs,
+    ),
   );
 
   static Object _map(Object e) => switch (e) {

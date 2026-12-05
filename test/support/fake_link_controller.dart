@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:tsumind_ui/tsumind_ui.dart';
 
 /// [TsuLinkController] giả cho test widget: ghi lại mọi lời gọi, test điều khiển kết quả qua `Completer`/`StreamController`.
-class FakeLinkController implements TsuLinkController {
+class FakeLinkController implements TsuLinkController, TsuLinkAccessControl {
   FakeLinkController({List<TsuLinkDevice>? devices})
     : deviceList = devices ?? [];
 
@@ -50,6 +50,24 @@ class FakeLinkController implements TsuLinkController {
   Future<bool> removeDevice(String fingerprint) async {
     calls.add('remove:$fingerprint');
     deviceList.removeWhere((d) => d.fingerprint == fingerprint);
+    return true;
+  }
+
+  @override
+  Future<bool> setDeviceAccess(String fingerprint, TsuLinkAccess access) async {
+    final i = deviceList.indexWhere((d) => d.fingerprint == fingerprint);
+    calls.add(
+      'access:$fingerprint:${access.mode.name}:${access.tables.join('+')}:${access.docs.join('+')}',
+    );
+    if (i < 0) return false;
+    final d = deviceList[i];
+    deviceList[i] = TsuLinkDevice(
+      fingerprint: d.fingerprint,
+      alias: d.alias,
+      pairedAt: d.pairedAt,
+      lastSyncAt: d.lastSyncAt,
+      access: access,
+    );
     return true;
   }
 
@@ -157,5 +175,13 @@ final sampleDevices = [
     fingerprint: 'bb22',
     alias: 'Máy tính bảng',
     pairedAt: DateTime.utc(2026, 11, 20),
+    access: TsuLinkAccess.readOnly,
   ),
+];
+
+/// Mục app khai cho quyền "Giới hạn".
+const sampleAccessItems = [
+  TsuLinkAccessItem.table('giao_dich', 'Sổ thu chi'),
+  TsuLinkAccessItem.table('danh_muc', 'Danh mục'),
+  TsuLinkAccessItem.doc('ghi_chu', 'Ghi chú'),
 ];
