@@ -32,7 +32,7 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.14.0
+      ref: v0.15.0
 ```
 
 **Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
@@ -42,7 +42,7 @@ dependencies:
   tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.14.0
+      ref: v0.15.0
       path: compat/tsudev_ui
 ```
 

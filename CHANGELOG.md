@@ -4,6 +4,8 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [0.15.0] - 05/12/2026
+
 ### Thêm
 
 - Màn "Đồng bộ thiết bị" `TsuLinkSyncScreen` (LOCAL_SYNC.md mục 8, ADR-0003, phiếu TL3): máy này, danh sách thiết bị đã ghép đôi

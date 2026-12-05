@@ -94,7 +94,7 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [x] Test widget đủ 5 phần + golden Sáng/Tối; `flutter analyze --fatal-infos` + test xanh.
 - [x] `packages/tsumind_ui_link`: `LinkNodeController` (discovery ⇒ addr, `listen`/`serveOne` khi màn mở, `syncWith` ⇒ tiến độ, `LinkCancel`);
       CI analyze gói con. Không tự cài mật mã (L7); thiếu API ⇒ phiếu ngược về tsulink.
-- [ ] README + CHANGELOG (ghi phiên bản `tsulink`), phát hành MINOR; điền phiếu TL3 mục 4, HD-0005; báo `tsulink-e0` và phiên tsuscan.
+- [x] README + CHANGELOG (ghi phiên bản `tsulink`), phát hành MINOR (v0.15.0, 05/12/2026 - sau sự cố #54 lỡ đích, PR #55); điền phiếu TL3 mục 4, HD-0005; báo `tsulink-e0` và phiên tsuscan.
 
 Tiêu chí nghiệm thu: màn đủ 5 phần, cổng nghe đóng khi rời màn (test), analyze + test xanh, hai phiếu được báo.
 
