@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0005 (`HD` hợp đồng dùng chung)
 - **Từ**: tsuscan (phiên agent-scan, Phase SYN1) - **Đến**: tsumind-ui-flutter (`~/projects/tsudev-ui-flutter`)
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: vừa - trước khi chốt API màn TL3 (tsuscan cần ở Phase P9)
 - **AKB**: không
 
@@ -20,12 +20,12 @@ thẳng `LinkNode` của gói Dart `tsulink`, app có lõi Rust riêng (tsuscan;
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Màn TL3 nhận một giao diện Dart trừu tượng (vd. `TsuLinkController`: `startHost()` ⇒ URI QR + hạn, `joinQr(uri)`,
+- [x] Màn TL3 nhận một giao diện Dart trừu tượng (vd. `TsuLinkController`: `startHost()` ⇒ URI QR + hạn, `joinQr(uri)`,
       `startSas()`/`confirmSas(bool)` ⇒ 6 chữ số, `devices()`/`removeDevice(fp)`, `sync(fp)` ⇒ `Stream` tiến độ, `cancel()`,
       `close()` khi rời màn, mã lỗi ổn định như `tsulink`), kèm cài đặt sẵn bọc `LinkNode` cho app dùng gói Dart.
-- [ ] Kiểu dữ liệu trên giao diện là kiểu Dart thuần (chuỗi vân tay, số, enum lỗi), không lộ kiểu sinh bởi
+- [x] Kiểu dữ liệu trên giao diện là kiểu Dart thuần (chuỗi vân tay, số, enum lỗi), không lộ kiểu sinh bởi
       `flutter_rust_bridge` của gói `tsulink` - để app tự cài bằng cầu FRB của mình.
-- [ ] Ghi hợp đồng này trong README/CHANGELOG của `tsumind_ui`; báo lại tsuscan khi có bản (tsuscan bắt đầu P9 sau P8).
+- [x] Ghi hợp đồng này trong README/CHANGELOG của `tsumind_ui`; báo lại tsuscan khi có bản (tsuscan bắt đầu P9 sau P8).
 
 ## 3. Bằng chứng
 
@@ -49,3 +49,11 @@ thẳng `LinkNode` của gói Dart `tsulink`, app có lõi Rust riêng (tsuscan;
 
 - `tsumind_ui` có màn "Đồng bộ thiết bị" nhận giao diện trừu tượng, có cài đặt sẵn cho gói Dart `tsulink`, test widget
   bằng cài đặt giả; tsuscan được báo phiên bản.
+
+## 7. Kết quả (phiên `tsudev-ui-flutter` điền)
+
+- `tsumind_ui` **v0.15.0** (05/12/2026): `TsuLinkSyncScreen` nhận `TsuLinkController` (thuần Dart: `TsuLinkHost`, `TsuLinkSas`, `TsuLinkCancel`,
+  `TsuLinkException` với mã khớp `LinkErrorCode` tsulink v0.11.0) - không lộ kiểu FRB; tsuscan tự cài `TsuLinkController` bằng cầu FRB riêng.
+- Cài đặt sẵn: gói con `packages/tsumind_ui_link` (`LinkNodeController`) cho app dùng gói Dart `tsulink`. Test widget bằng controller giả.
+- Hợp đồng ghi ở README (mục "Đồng bộ thiết bị") + CHANGELOG 0.15.0, ADR-0003. Đã báo tsuscan.
+

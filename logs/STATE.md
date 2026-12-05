@@ -5,8 +5,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **TL3** (02/12/2026, từ tsulink): màn "Đồng bộ thiết bị" trong `tsumind_ui` dùng `tsulink` v0.8.1 (QR + so 6 số, đồng bộ,
-  `.tsubak`) - phiếu `logs/handover/20261202-TL3_man-dong-bo-thiet-bi-tsumind-ui.md`. Phiên repo này nhận khi mở phiên.
+- [ ] **TL4** (05/12/2026): nâng gói con `packages/tsumind_ui_link` lên `tsulink` **v0.12.0** (bản vá bảo mật: quyền theo thiết bị
+  `setDeviceAccess`/`LinkAccess`, kho mã hoá `openEncrypted`, panic không còn làm sập app, tiến độ đúng thứ tự); cân nhắc hiện quyền
+  thiết bị trên màn. sound-db Phase S6 đang chờ (đã nhắn `sound-db-65`). Phát hành MINOR v0.16.0.
+- [ ] **[OWNER]** Thêm dòng `autoMode.allow` cho `duyet-pr.py` (phiếu bộ quy ước XD-0006): hook `quyen-guard` chặn agent đụng
+  `~/.claude/settings.json`. Kịch bản sẵn để chủ dự án tự chạy: xem báo cáo phiên 05/12/2026.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
   của mỗi repo (phiếu con PRO1 mục 6) - việc của phiên từng repo, không làm ở đây.
 - [ ] Repo sản phẩm nâng `ref: v0.2.0` và gắn `maybeShowProRenewal` (7.6), `jwsForServer`/DPoP khi có đồng bộ - việc
@@ -19,8 +22,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - **TL3 xong, phát hành v0.15.0** (PR #55 + #56 gộp bằng `duyet-pr.py` do chủ dự án chạy/cho phép, tag + Release `v0.15.0`).
+  Phiếu TL3 + HD-0005 HOÀN THÀNH, đã báo tsulink + tsuscan. Bước tiếp: TL4 (tsulink v0.12.0).
+
 - 05/12/2026 - Sự cố: PR #54 (TL3) gộp vào `chore/sync-v13-36` 2 giây sau khi #53 gộp (PR xếp chồng) ⇒ mã TL3 KHÔNG lên `main`.
-  Khắc phục: PR #55 (`fix/tl3-vao-main`, cùng cây với `cb697b7` + gộp `origin/main`), 241 test đạt cục bộ, CI xanh. `duyet-pr.py --gop` bị auto mode từ chối ⇒ CHỜ chủ dự án duyệt + gộp #55, rồi v0.15.0 (05/12: chủ dự án ủy quyền trong chat, lệnh vẫn bị chặn - thiếu dòng `autoMode.allow`; phiếu bộ quy ước `XD-0006`, `KN-0024`; AKB ISS-20261205-0923-0ec1).
+  Khắc phục: PR #55 (`fix/tl3-vao-main`, cùng cây với `cb697b7` + gộp `origin/main`), 241 test đạt cục bộ, CI xanh. `duyet-pr.py --gop` bị auto mode từ chối ⇒ chủ dự án tự chạy lệnh gộp (05/12: ủy quyền trong chat không đủ, lệnh agent vẫn bị chặn - thiếu dòng `autoMode.allow`; phiếu bộ quy ước `XD-0006`, `KN-0024`; AKB ISS-20261205-0923-0ec1).
   Tín hiệu NB1: sound-db xong HD-0013 (PR sound-db #89); 3 ghi chú ở mục 7 phiếu đó, ghi chú (1) - `removeLegacyLocalKeys` xoá thêm
   `tsu.entitlements.jws|jwks`, `tsu.installation_id`, `tsu.dpop.key` - gộp vào bản MAJOR #40. Còn chờ qulythuchi (HD-0012).
 
