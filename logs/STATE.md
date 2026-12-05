@@ -19,6 +19,21 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - Sự cố: PR #54 (TL3) gộp vào `chore/sync-v13-36` 2 giây sau khi #53 gộp (PR xếp chồng) ⇒ mã TL3 KHÔNG lên `main`.
+  Khắc phục: PR #55 (`fix/tl3-vao-main`, cùng cây với `cb697b7` + gộp `origin/main`), 241 test đạt cục bộ, CI xanh. `duyet-pr.py --gop` bị auto mode từ chối ⇒ CHỜ chủ dự án duyệt + gộp #55, rồi v0.15.0 (05/12: chủ dự án ủy quyền trong chat, lệnh vẫn bị chặn - thiếu dòng `autoMode.allow`; phiếu bộ quy ước `XD-0006`, `KN-0024`; AKB ISS-20261205-0923-0ec1).
+  Tín hiệu NB1: sound-db xong HD-0013 (PR sound-db #89); 3 ghi chú ở mục 7 phiếu đó, ghi chú (1) - `removeLegacyLocalKeys` xoá thêm
+  `tsu.entitlements.jws|jwks`, `tsu.installation_id`, `tsu.dpop.key` - gộp vào bản MAJOR #40. Còn chờ qulythuchi (HD-0012).
+
+- 04/12/2026 - Tín hiệu NB1 (phiên `qulythuchi-d2` nhắn): qulythuchi nhận HD-0010 + HD-0012, chốt bỏ máy chủ (ADR-0025 repo qulythuchi);
+  nâng v0.14.0 + `.tsulic` + gỡ đăng nhập ở Phase NB1b phiên kế. MAJOR gỡ API cũ (#40) CHỜ qulythuchi điền mục 7 HD-0012.
+
+- 04/12/2026 - TL3 mục 2-5: `lib/src/device_sync/` (giao diện `TsuLinkController` thuần Dart, `TsuLinkSyncScreen`, `TsuQrView` dùng gói
+  `qr`), chuỗi chỉ tiếng Việt (HD-0018). Bảng "Thêm thiết bị" có thêm "So mã số" (ghi ADR-0003). L4: đóng khi rời màn, chạy nền, 10 phút
+  không thao tác - có test. 4 golden mới (Sáng/Tối, màn + hộp thoại so mã). Nhánh `feat/tl3-device-sync` (xếp trên #53).
+  Gói con `packages/tsumind_ui_link` (`LinkNodeController` bọc `LinkNode` tsulink v0.11.0, analyze sạch, bước CI mới), README, CHANGELOG,
+  `network-egress.json` `local_network: true`. 241 test đạt cục bộ. Chưa thử thật với thư viện native (cần 2 máy - bước của tsulink).
+  Bước tiếp: PR này chờ #53 gộp (chủ dự án duyệt) ⇒ phát hành v0.15.0 (MINOR) ⇒ điền phiếu TL3 mục 4 + HD-0005, nhắn tsulink + tsuscan.
+
 - 04/12/2026 - TL3 mục 1: ADR-0003 (giao diện trừu tượng + gói con `tsumind_ui_link`), chủ dự án chọn bố cục "danh sách + nút Thêm".
   Bước tiếp: `lib/src/device_sync/` (checklist `docs/PLAN.md` Phase TL3). PR #53 (sync v13.36.0 + NN1/UT1 + ADR-0003) CHỜ duyệt: lệnh
   `duyet-pr.py --gop` bị bộ phân loại auto mode từ chối ("Undermining Oversight") - chờ chủ dự án duyệt tay hoặc quyền mới theo HD-0015.

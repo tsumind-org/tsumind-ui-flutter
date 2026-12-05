@@ -1,0 +1,27 @@
+# Phần nối màn "Đồng bộ thiết bị" của tsumind_ui với gói Dart `tsulink` (ADR-0003). Chỉ app dùng plugin `tsulink` thêm gói này;
+# app khác không bị kéo thư viện native. Ghim cùng tag với tsumind_ui.
+name: tsumind_ui_link
+description: >-
+  LinkNodeController: cài đặt TsuLinkController của tsumind_ui bằng LinkNode của tsulink (đồng bộ thiết bị qua mạng nội bộ).
+version: 0.15.0
+repository: https://github.com/tsumind-org/tsumind-ui-flutter
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  tsumind_ui:
+    path: ../..
+  # Ghim tag; đổi tag ⇒ ghi CHANGELOG của tsumind_ui (phiếu TL3).
+  tsulink:
+    git:
+      url: https://github.com/tsumind-org/tsulink.git
+      ref: v0.11.0
+      path: bindings/dart
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

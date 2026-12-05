@@ -4,7 +4,7 @@
   "kind": "library",
   "update_hosts": [],
   "store": [],
-  "local_network": false,
+  "local_network": true,
   "allow_open_in_browser": ["tsumind.com"],
   "exceptions": [],
   "os_components": [],

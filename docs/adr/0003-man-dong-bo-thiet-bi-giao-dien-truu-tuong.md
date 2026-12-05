@@ -34,7 +34,8 @@ Chọn **B**.
 - Widget `TsuLinkSyncScreen(controller:, scanQr:, strings:)`: bố cục chủ dự án chọn 04/12/2026 - **danh sách + nút Thêm**:
   dòng "Máy này" (tên + vân tay rút gọn); danh sách thiết bị đã ghép đôi, mỗi dòng có lần đồng bộ gần nhất, nút **Đồng bộ** và thanh tiến độ
   ngay trên dòng; nút **Thêm thiết bị** mở bảng dưới với **Hiện mã QR** / **Quét mã QR**; so 6 chữ số là hộp thoại **Khớp** / **Không khớp**.
-  Quét QR do app truyền `scanQr` (gói không kéo plugin camera). Lỗi ánh xạ theo `code` sang vi/en (L5: lược đồ khác ⇒ nhắc cập nhật app).
+  Quét QR do app truyền `scanQr` (gói không kéo plugin camera). Bảng dưới thêm mục **So mã số** (tìm máy cùng mạng ⇒ `joinSas`) cho
+  máy không camera; bên kia bấm "Dùng mã số" trong hộp thoại QR ⇒ `acceptSas` (bổ sung khi cài đặt, 04/12/2026 - cùng bố cục). Lỗi ánh xạ theo `code` sang vi/en (L5: lược đồ khác ⇒ nhắc cập nhật app).
 - `packages/tsumind_ui_link/`: `LinkNodeController implements TsuLinkController` bọc `LinkNode` (`tsulink` ghim tag), app gói Dart thêm
   phụ thuộc `path: packages/tsumind_ui_link`.
 - L4: màn gọi `open()` khi hiện, `close()` khi rời màn hoặc 10 phút không hoạt động; test widget kiểm.
