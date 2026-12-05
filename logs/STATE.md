@@ -22,7 +22,8 @@
 ## Đã hoàn thành (mới nhất trên cùng)
 
 - 05/12/2026 - **TL4**: gói con `tsumind_ui_link` ghim `tsulink` v0.12.0 (SHA `808c630`; v0.13.0 chưa có tag), phiên bản 0.16.0,
-  README ví dụ dùng `LinkNode.openEncrypted` + ghi chú `setDeviceAccess`. Không đổi API `tsumind_ui`. Nhánh `feat/tl4-tsulink-0-12`.
+  README ví dụ dùng `LinkNode.openEncrypted` + ghi chú `setDeviceAccess`. Không đổi API `tsumind_ui`. PR #59 gộp (`duyet-pr.py --gop`),
+  tag + Release **v0.16.0**. Phiếu `HD-0028` gửi sound-db (đã nhắn `sound-db-65`). Bước tiếp: TL4b khi tsulink gắn v0.13.0.
 
 - 05/12/2026 - **TL3 xong, phát hành v0.15.0** (PR #55 + #56 gộp bằng `duyet-pr.py` do chủ dự án chạy/cho phép, tag + Release `v0.15.0`).
   Phiếu TL3 + HD-0005 HOÀN THÀNH, đã báo tsulink + tsuscan. Bước tiếp: TL4 (tsulink v0.12.0).
