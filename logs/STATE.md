@@ -21,6 +21,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - Phiếu **HD-0028 ĐÓNG** (phiên `sound-db-65`): sound-db lên `tsumind_ui` + `tsumind_ui_link` v0.17.0 (ghim commit `024666b`),
+  `HistoryLinkController` cài `TsuLinkAccessControl`, sound-db PR #95 (Phase S6). Bài học của họ đưa vào README: ghim SHA commit của thẻ (`^{}`).
+
 - 05/12/2026 - **TL5**: quyền GHI theo thiết bị trên màn "Đồng bộ thiết bị" (chủ dự án ủy quyền agent chọn phương án; ghi ADR-0003 mục 5):
   `TsuLinkAccessControl` tuỳ chọn (không phá cài đặt cũ), nhãn trên dòng khi khác mặc định, bảng ba lựa chọn ở menu ⋮, "Giới hạn" theo
   `accessItems`. 4 test widget + 2 golden mới (Sáng/Tối), golden màn chính cập nhật (dòng "Chỉ đọc"). Phát hành v0.17.0 (PR #61, tag + Release). Phiếu: HD-0028 (sound-db, cập nhật

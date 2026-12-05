@@ -146,6 +146,9 @@ khi app chạy nền hoặc sau 10 phút không thao tác (L4).
       path: packages/tsumind_ui_link   # kéo tsulink v0.12.0
 ```
 
+Ghim theo SHA thay tên thẻ thì dùng SHA **commit** của thẻ (`git rev-parse v0.17.0^{}`), KHÔNG dùng SHA đối tượng thẻ
+(`git rev-parse v0.17.0`): `tsumind_ui` và `tsumind_ui_link` (phụ thuộc `path: ../..`) phải cùng một `ref`, lệch dạng SHA ⇒ pub báo xung đột.
+
 ```dart
 await RustLib.init();
 // Kho mã hoá (tsulink v0.12.0, ADR-0007): khoá 32 byte từ `generateStorageKey()`, cất trong kho khoá hệ điều hành.
