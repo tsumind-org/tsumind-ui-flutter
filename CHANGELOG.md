@@ -4,6 +4,16 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [1.2.0] - 17/12/2026
+
+Bản MINOR (HD9R): huy hiệu "bản cũ", `APP_INTEGRITY.md` mục 2.6. Không đổi API cũ.
+
+### Thêm
+
+- `demBanCham(current:, recent:, latest:)`: số bản app đang chậm, từ bản kê đã kiểm chữ ký.
+- `TsuUpdateBadge`: chấm than vàng (chậm 1 bản) / đỏ (từ 2 bản) ở góc dưới phải biểu tượng; bản tương phản cao; tooltip + nhãn trợ năng
+  tiếng Việt (ADR-0021). Ảnh huy hiệu đi kèm gói ở `assets/update_badge/`.
+
 ## [1.1.0] - 17/12/2026
 
 Bản MINOR (HD-0138, XD-0073): widget chuẩn giao diện app, `DESIGN_SYSTEM.md` mục 5.1 / ADR-0033. Không đổi API cũ.

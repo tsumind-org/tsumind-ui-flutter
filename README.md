@@ -86,6 +86,19 @@ ThemeData(
 
 `MediaQuery.highContrast` hoặc `glassEffects: false` ⇒ nền đặc, không làm mờ. Màu chính bất kỳ vẫn đủ tương phản chữ trên nút.
 
+## Huy hiệu "bản cũ" (`APP_INTEGRITY.md` mục 2.6)
+
+```dart
+// recent/latest lấy từ bản kê ĐÃ kiểm chữ ký; không gọi thêm lượt mạng.
+final k = demBanCham(current: phienBan, recent: banKe.recent, latest: banKe.latest);
+
+TsuUpdateBadge(soBanCham: k, size: 48, child: Image.asset('assets/icon.png'))
+```
+
+`k` = 0 không huy hiệu, 1 vàng, từ 2 đỏ; tự dùng bản nhỏ (huy hiệu ≤ 24) và bản tương phản cao, kèm tooltip + nhãn trợ năng tiếng Việt.
+Huy hiệu không thay modal khoá mục 2.2. Ảnh trong `assets/update_badge/` lấy từ `.standards/templates/update-badge/` (bản `-small` là
+SVG dùng chung dựng ở 72 px). Biểu tượng khay, thanh tác vụ, ảnh lớn thông báo vẫn do app tự ghép bằng `ghep-huy-hieu.mjs`.
+
 ## Đồng bộ thiết bị
 
 `tsumind_ui` chỉ chứa giao diện và kiểu Dart thuần; app dùng plugin `tsulink` thêm gói con (cùng SHA):

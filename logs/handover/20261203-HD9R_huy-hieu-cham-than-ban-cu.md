@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD9R (`HD` - quy tắc mới áp mọi repo sản phẩm, phiếu gốc `20261203-HD9` ở bộ quy ước)
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: tsudev-ui-flutter
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: vừa - TRƯỚC bản phát hành kế tiếp có cổng phiên bản (cổng 5e báo LƯU Ý khi thiếu `update_gate.badge`)
 - **AKB**: không
 
@@ -47,6 +47,6 @@ Chủ dự án chốt 03/12/2026 (qua tsuguard): app chưa lên bản mới nh�
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: `demBanCham` + `TsuUpdateBadge` + ảnh huy hiệu đi kèm gói (v1.2.0), test các ca `k` = 0/1/≥2/thiếu `recent`, golden Sáng/Tối. Bộ quy ước đã ở `13.102.0`. Nhãn chỉ tiếng Việt (ADR-0021). `app-integrity.json`/`ghep-huy-hieu.mjs` không áp dụng: thư viện không có biểu tượng app hay bản phát hành cho người dùng; việc đó thuộc từng repo app.
+- **Ngày**: 17/12/2026
+- **Ghi chú cho phiên gửi**: app Flutter ghim `v1.2.0` rồi dùng widget; khay/thanh tác vụ/thông báo vẫn do app ghép.
