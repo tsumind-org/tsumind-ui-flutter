@@ -38,3 +38,9 @@ Gói Dart/Flutter nhúng trong app. Không có máy chủ, không lưu dữ li�
 | 3 | Maintained | Scorecard cho 0 điểm với repo dưới 90 ngày tuổi (repo tạo 20/11/2026) | Đóng "won't fix" | 18/02/2027 |
 | 2 | Fuzzing | Scorecard không nhận dạng fuzz viết bằng Dart; đầu vào không tin cậy duy nhất (`TsuLinkPolicy.check`) đã fuzz ở `test/link_policy_fuzz_test.dart` | Đóng "won't fix" | Khi Scorecard hỗ trợ Dart |
 | 1 | BranchProtection | Ruleset nhánh chính do phiên điều phối quản (ADR-0011: một người duyệt); còn thiếu duyệt CODEOWNERS, áp cho admin, buộc nhánh cập nhật | **Giữ mở** (không dismiss) | Phiên điều phối đổi ruleset |
+
+## Phát hiện trong lịch sử git - chờ chủ dự án quyết (rà 17/12/2026)
+
+`tsuguard scan --history --all` còn 1 phát hiện `generic-api-key` tại `test/dpop_test.dart:19` (file đã gỡ ở v1.0.0, còn trong lịch sử).
+Nhật ký phiên MJ1 ghi đây là khoá giả của test (có thẻ `gitleaks:allow`; `gitleaks` 0 phát hiện). Không viết lại lịch sử. Việc ghi ngoại lệ
+cho tsuguard do chủ dự án quyết; tới khi đó `gh-ra-quet.sh` vẫn đếm là vi phạm.

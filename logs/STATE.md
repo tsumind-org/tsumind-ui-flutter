@@ -20,6 +20,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 17/12/2026 - **HD9R xong (v1.2.0)**: `TsuUpdateBadge` + `demBanCham` + ảnh huy hiệu trong gói. Bước tiếp: app Flutter nâng ghim v1.2.0
+  (việc của phiên từng repo). Phiếu còn mở: INT1, MUI1, HH1, SEC2, SEC3, GH1, LG4. 👤 còn nợ: ngoại lệ tsuguard (THREAT_MODEL), ruleset
+  nhánh chính (Scorecard BranchProtection).
+
 - 17/12/2026 - **RQ1 + dọn phiếu**: PR #67 (fuzz `TsuLinkPolicy`, THREAT_MODEL rủi ro Scorecard), đóng 17 phiếu cũ.
   Phiếu còn MỞ có việc thật: HD9R (`TsuUpdateBadge` + `demBanCham`), INT1 (`TsuVersionGate`), MUI1 (chờ Flutter 3.50), HH1 (huy hiệu C1-C3),
   SEC2, SEC3, GH1, LG4 (phiếu toàn hệ). 👤 tsuguard: khoá giả `test/dpop_test.dart:19` trong lịch sử - quyết ghi ngoại lệ hay không;
