@@ -63,13 +63,10 @@ jobs:
           dart format --output=none --set-exit-if-changed lib test
           flutter analyze --fatal-infos
       - name: Test (gồm widget khổ hẹp/rộng + golden Sáng/Tối) + độ phủ
-        run: flutter test --coverage
-      - name: Gói tương thích compat/tsudev_ui (re-export tsumind_ui)
-        working-directory: compat/tsudev_ui
         run: |
           set -euo pipefail
-          flutter pub get
-          flutter analyze --fatal-infos
+          flutter test --coverage
+          flutter test --dart-define=TSU_KENH=play test/support_test.dart
       - name: Gói con packages/tsumind_ui_link (nối tsulink, ADR-0003)
         working-directory: packages/tsumind_ui_link
         run: |

@@ -38,15 +38,15 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.1. Repo này là gì
 
-- **Loại**: thư viện (gói Dart/Flutter `tsumind_ui`, trước là `tsudev_ui` - gói tương thích `compat/tsudev_ui`), dùng chung cho qulythuchi, tsuscan, sound-db, app-la-ban,
+- **Loại**: thư viện (gói Dart/Flutter `tsumind_ui`, trước là `tsudev_ui`; gói tương thích `compat/tsudev_ui` đã bỏ ở TM11), dùng chung cho qulythuchi, tsuscan, sound-db, app-la-ban,
   lotus-share qua git dependency ghim tag/commit.
-- **Stack**: Flutter 3.47.8 (Dart 3.13), `pointycastle` (ECDSA P-256), `http`. Chi tiết: `docs/adr/0001-*.md`.
+- **Stack**: Flutter 3.47.8 (Dart 3.13), không gọi mạng ngoài (ADR-0008). Chi tiết: `docs/adr/0001-*.md`.
 - **Thứ tự nền tảng** (ADR-0009, `LANGUAGE_SELECTION.md` 5.3): không áp dụng (thư viện, không phát hành theo nền tảng); không job
   dựng/đóng gói Linux/macOS/iOS. Chi tiết `docs/ARCHITECTURE.md`.
-- **Đường mạng** (ADR-0008): khai ở `network-egress.json`; ba đường cũ (JWS, JWKS, XD) gỡ ở bản MAJOR (PR #40).
+- **Đường mạng** (ADR-0008): khai ở `network-egress.json`; từ 1.0.0 chỉ còn mạng nội bộ qua `tsulink`.
 - **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): không áp dụng (thư viện).
 - **Token nền tảng** (`SECURITY_BASELINE.md` 12.6): không dùng (không deploy).
-- **Mức phân loại dữ liệu cao nhất**: D1 (JWS quyền lợi chứa `sub`, mã cài đặt) - không xử lý D2+.
+- **Mức phân loại dữ liệu cao nhất**: D1 (tên thiết bị đã ghép đôi) - không xử lý D2+.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND.
 
 ### B.2. Chạy trong 5 phút
@@ -62,10 +62,7 @@ flutter test --update-goldens test/golden_test.dart   # khi đổi giao diện c
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `lib/src/badge/` | phiên điều phối (đổi thiết kế: sửa SVG ở tsumind-standards TRƯỚC) |
-| `lib/src/sign_in_reminder/` | phiên điều phối (chữ NGUYÊN VĂN AUTH_AND_ACCOUNT 14.4.3, nhịp 14.4.2) |
-| `lib/src/pro_renewal/` | phiên điều phối (chữ NGUYÊN VĂN PRODUCT_POLICY 7.6 - test đối chiếu tự động) |
-| `lib/src/entitlements/`, `lib/src/installation/` | phiên điều phối (hợp đồng PRODUCT_POLICY 7.4, AUTH_AND_ACCOUNT 14.3) |
+| `lib/src/support/`, `lib/src/external/` | phiên điều phối (chữ và danh sách trắng NGUYÊN VĂN mẫu `.standards/docs/templates/UNG_HO_VA_MO_NGOAI_APP.md`) |
 
 ### B.4. Điểm lệch chuẩn đã biết
 
@@ -75,7 +72,6 @@ flutter test --update-goldens test/golden_test.dart   # khi đổi giao diện c
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 
-- Chữ ProRenewal/ProPurchase/SignInReminder và màu huy hiệu là HỢP ĐỒNG: nguồn là `.standards/docs/PRODUCT_POLICY.md` + `assets/badges/` của
-  tsumind-standards. Bộ quy ước đổi chữ ⇒ đồng bộ `.standards` + sửa `lib/` trong cùng PR (test so nguyên văn sẽ đỏ).
+- Chữ modal "Đồng hành", chữ modal xác nhận và danh sách trắng URL là HỢP ĐỒNG: nguồn là mẫu
+  `.standards/docs/templates/UNG_HO_VA_MO_NGOAI_APP.md`. Bộ quy ước đổi ⇒ đồng bộ `.standards` + sửa `lib/` trong cùng PR.
 - Đổi API công khai ⇒ tăng phiên bản theo SemVer, ghi CHANGELOG, gắn tag; repo sản phẩm ghim tag.
-- `test/support/jws_fixture.dart` chứa khoá riêng P-256 CÔNG KHAI của test (vector RFC 6979), không phải bí mật.

@@ -80,6 +80,10 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
       Đã gửi phiếu (04/12/2026, sau v0.14.0): qulythuchi `HD-0012`, sound-db `HD-0013`. CHỜ hai phiếu báo xong. Gỡ chung một bản MAJOR
       với TM11 (PR nháp #40) để app chỉ phải nâng một lần.
+      Mã SẴN (04/12/2026) trên nhánh `feat/tm11-major` (PR nháp #40, đã rebase lên v0.14.0): gỡ JWS/JWKS/DPoP/`InstallationId`/XD/
+      `TsuAccountTile`, bỏ `http` + `pointycastle`, `removeLegacyLocalKeys` xoá thêm khoá cũ; 109 test đạt, cổng tên + đường mạng đạt.
+      sound-db nhận HD-0013 (Phase S8 của sound-db, sau S4). Còn: hai phiếu báo xong ⇒ bỏ nháp, chọn số phiên bản (1.0.0 dự kiến -
+      hỏi chủ dự án), gộp, gắn tag, báo app.
 - [x] `network-egress.json` (`"kind": "library"`, `update_hosts: []`); `check-network-egress.sh` đạt (04/12/2026, v0.14.0). Cổng quét tĩnh
       không thấy URL ghép chuỗi của ba đường cũ ⇒ README ghi rõ ba đường này cho tới bản MAJOR.
 
@@ -107,3 +111,15 @@ Tiêu chí nghiệm thu: màn đủ 5 phần, cổng nghe đóng khi rời màn 
 | C3 | Chữ ký + chứng thực bản phát hành | chưa (Release v0.12.0 không có tệp đính kèm) | - | 31/01/2027 | agent |
 | C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
 | C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+
+## Phase MJ1 - Bản MAJOR 1.0.0 (phiếu XD-0074 bước 1; gồm #40, HD-0094, HD-0227, XD-0029)
+
+- [x] Đưa `main` (v0.17.0) vào `feat/tm11-major`, gỡ xung đột, test xanh.
+- [ ] Đồng bộ bộ quy ước v13.102.0; rà sâu định kỳ (`gh-ra-quet.sh --sau --cong --ghi-nhat-ky`).
+- [ ] Gỡ Pro: huy hiệu, `.tsulic`, màn mua, chủ đề Pro, nhắc gia hạn, `cryptography`; `removeLegacyLocalKeys` xoá `tsu.pro_*`, `tsu.licenses`.
+- [ ] `TsuLinkPolicy`, `showTsuOpenExternal`, `TsuSupportDialog` + nút "Đồng hành" theo mẫu `UNG_HO_VA_MO_NGOAI_APP.md`; test đủ bảng ca mục 3 điểm 9, gồm bản dựng `play`.
+- [ ] `tsumind_ui_link` ghim `tsulink` v0.13.1 (`5e44d6b`, XD-0029).
+- [ ] README, CHANGELOG 1.0.0 (API đã gỡ + cách thay), AGENTS, ARCHITECTURE, THREAT_MODEL, SECURITY, `network-egress.json`.
+- [ ] CI xanh, rà độc lập (làn C), gộp #40, tag + Release `v1.0.0`; phiếu + nhắn lotus-share, qulythuchi, sound-db.
+
+Nghiệm thu: `pubspec.yaml` không còn `http`/`pointycastle`/`cryptography`; lệnh `git grep` ở mục 6 phiếu HD-0094 không còn kết quả trong mã; analyze + test + cổng xanh.

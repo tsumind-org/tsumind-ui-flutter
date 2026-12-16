@@ -4,6 +4,40 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [1.0.0] - 17/12/2026
+
+Bản MAJOR (XD-0074): gộp TM11, NB1, gỡ TsuMIND Pro (HD-0094, ADR-0030 bộ quy ước) và chữ "Đồng hành" (HD-0227, ADR-0038).
+App chỉ phải di trú một lần.
+
+### Gỡ (phá vỡ) và cách thay
+
+| API đã gỡ | Cách thay |
+| --- | --- |
+| `TsuBadge`, `TsuNameWithBadge`, `TsuBadgeKind` | Bỏ; hiện tên bằng `Text`. Không còn huy hiệu |
+| `TsuProTheme*`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProAvatarFrame` | Bỏ; dùng chủ đề màu của app |
+| `ProPurchaseSheet`, `showProPurchaseSheet`, `ProBenefit` | Bỏ; thay lối vào bằng `TsuSupportButton` ở Cài đặt và Giới thiệu |
+| `ProRenewal*`, `maybeShowProRenewal`, `TsuProTerm` | Bỏ |
+| `TsuLicense*`, `TsuProStatus` | Bỏ; không còn giấy phép `.tsulic`. Gọi `removeLegacyLocalKeys` để xoá `tsu.licenses` và `tsu.pro_*` |
+| `Entitlement*`, `TsuMindEntitlementsApi`, `TsudevEntitlementsApi`, `DiscoveryJwks`, `StaticJwks`, `JwksSource`, `Es256PublicKey`, `parseJwks` | Bỏ; không còn máy chủ quyền lợi |
+| `DpopSigner`, `DpopKey`, `SoftwareDpopKey`, `jwkThumbprint`, `InstallationId` | Bỏ (ADR-0008) |
+| `TsuXd*`, `TsuSignIn*`, `SignInReminder*`, `TsuAccount*` | Bỏ; app không có tài khoản. Đồng bộ giữa máy dùng `TsuLinkSyncScreen` |
+| `TsuMindEndpoints.paymentPolicy`, `legacyDomain`, `oidcIssuer`, `entitlements`, `privacySignIn` | Bỏ; còn `domain`, `nextDomain`, `origin`, `terms` |
+| Gói tương thích `compat/tsudev_ui` (TMNC-EXCEPTION: tên gói cũ) | Import `package:tsumind_ui/tsumind_ui.dart` |
+
+Phụ thuộc bỏ: `http`, `pointycastle`, `cryptography`. Phụ thuộc thêm: `url_launcher`.
+
+### Thêm
+
+- `TsuSupportButton`, `TsuSupportDialog`, `TsuSupport`: nút "Đồng hành" và modal "Mời tác giả ly cà phê"; bản dựng
+  `--dart-define=TSU_KENH=play|appstore` không có nút.
+- `showTsuOpenExternal`, `TsuLinkPolicy`: modal xác nhận + danh sách trắng URL cho mọi lối ra ngoài app.
+- `removeLegacyLocalKeys` xoá thêm khoá tài khoản, `tsu.dpop.key`, `tsu.licenses` và hai mốc nhắc gia hạn Pro.
+
+### Đổi
+
+- Gói con `tsumind_ui_link` 1.0.0 ghim `tsulink` **v0.13.1** (SHA `5e44d6b`, vá dựng Android `compileSdk 37`; XD-0029). App gỡ được
+  `dependency_overrides` cho `tsulink`.
+
 ## [0.17.0] - 05/12/2026
 
 ### Thêm
