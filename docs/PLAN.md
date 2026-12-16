@@ -111,3 +111,15 @@ Tiêu chí nghiệm thu: màn đủ 5 phần, cổng nghe đóng khi rời màn 
 | C3 | Chữ ký + chứng thực bản phát hành | chưa (Release v0.12.0 không có tệp đính kèm) | - | 31/01/2027 | agent |
 | C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
 | C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+
+## Phase MJ1 - Bản MAJOR 1.0.0 (phiếu XD-0074 bước 1; gồm #40, HD-0094, HD-0227, XD-0029)
+
+- [x] Đưa `main` (v0.17.0) vào `feat/tm11-major`, gỡ xung đột, test xanh.
+- [ ] Đồng bộ bộ quy ước v13.102.0; rà sâu định kỳ (`gh-ra-quet.sh --sau --cong --ghi-nhat-ky`).
+- [ ] Gỡ Pro: huy hiệu, `.tsulic`, màn mua, chủ đề Pro, nhắc gia hạn, `cryptography`; `removeLegacyLocalKeys` xoá `tsu.pro_*`, `tsu.licenses`.
+- [ ] `TsuLinkPolicy`, `showTsuOpenExternal`, `TsuSupportDialog` + nút "Đồng hành" theo mẫu `UNG_HO_VA_MO_NGOAI_APP.md`; test đủ bảng ca mục 3 điểm 9, gồm bản dựng `play`.
+- [ ] `tsumind_ui_link` ghim `tsulink` v0.13.1 (`5e44d6b`, XD-0029).
+- [ ] README, CHANGELOG 1.0.0 (API đã gỡ + cách thay), AGENTS, ARCHITECTURE, THREAT_MODEL, SECURITY, `network-egress.json`.
+- [ ] CI xanh, rà độc lập (làn C), gộp #40, tag + Release `v1.0.0`; phiếu + nhắn lotus-share, qulythuchi, sound-db.
+
+Nghiệm thu: `pubspec.yaml` không còn `http`/`pointycastle`/`cryptography`; lệnh `git grep` ở mục 6 phiếu HD-0094 không còn kết quả trong mã; analyze + test + cổng xanh.
