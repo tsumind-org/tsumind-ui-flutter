@@ -30,3 +30,11 @@ Gói Dart/Flutter nhúng trong app. Không có máy chủ, không lưu dữ li�
 ## 4. Định dạng và thuật toán
 
 - Gói không định nghĩa định dạng tệp hay giao thức và không chứa mật mã. Mã viết bằng Dart; cảnh báo = lỗi (`flutter analyze --fatal-infos`).
+
+## Rủi ro chấp nhận - cảnh báo tư thế Scorecard (RQ1, rà 17/12/2026)
+
+| # | Kiểm | Vì sao không sửa được ở mức repo | Xử lý | Xem lại |
+| --- | --- | --- | --- | --- |
+| 3 | Maintained | Scorecard cho 0 điểm với repo dưới 90 ngày tuổi (repo tạo 20/11/2026) | Đóng "won't fix" | 18/02/2027 |
+| 2 | Fuzzing | Scorecard không nhận dạng fuzz viết bằng Dart; đầu vào không tin cậy duy nhất (`TsuLinkPolicy.check`) đã fuzz ở `test/link_policy_fuzz_test.dart` | Đóng "won't fix" | Khi Scorecard hỗ trợ Dart |
+| 1 | BranchProtection | Ruleset nhánh chính do phiên điều phối quản (ADR-0011: một người duyệt); còn thiếu duyệt CODEOWNERS, áp cho admin, buộc nhánh cập nhật | **Giữ mở** (không dismiss) | Phiên điều phối đổi ruleset |
