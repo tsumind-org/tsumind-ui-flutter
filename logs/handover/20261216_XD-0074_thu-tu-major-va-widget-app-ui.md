@@ -4,7 +4,7 @@
 - **Loại**: XD
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối) - **Đến**: `tsumind-org/tsumind-ui-flutter`
 - **Thời điểm**: 16/12/2026
-- **Trạng thái**: ĐÃ XONG (một phần: xem mục 7)
+- **Trạng thái**: ĐÃ XONG
 - **Ưu tiên / hạn**: cao - Lotus Share (HD-0148) và các app Flutter đang chờ
 - **AKB**: không
 - **Phiếu liên quan**: XD-0073 (lotus-share), HD-0138, HD-0094, XD-0029, HD-0012 (qulythuchi), HD-0013 (sound-db), PR #40
@@ -49,6 +49,6 @@ Lotus Share bị chặn bởi PR #40 (gỡ `http`) và HD-0138 (widget). Kiểm 
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**: Bước 1 xong: #40 gộp (a97d7c0), phát hành v1.0.0 (tag + Release), gồm HD-0094, HD-0227, XD-0029. Phiếu HD gửi qulythuchi, sound-db, lotus-share. Các phiếu chưa theo dõi đã commit. CÒN: bước 2 (HD-0138, MINOR) - làm ở phiên kế.
+- **Đã làm**: Bước 1 xong: #40 gộp (a97d7c0), phát hành v1.0.0 (tag + Release), gồm HD-0094, HD-0227, XD-0029. Phiếu HD gửi qulythuchi, sound-db, lotus-share. Các phiếu chưa theo dõi đã commit. Bước 2 xong: HD-0138 phát hành v1.1.0 (PR #65).
 - **Ngày**: 17/12/2026
 - **Ghi chú cho phiên gửi**: Đã đóng #40 thành một MAJOR duy nhất như đề xuất; HD-0094 không phải tách.
