@@ -6,4 +6,5 @@
 
 | Thời điểm | Vi phạm | Tóm tắt |
 | --- | --- | --- |
+| 01:27 17/12/2026 | 2 | `tsumind-org/tsumind-ui-flutter wf=0 cs=1 db=0 ss=0 prbot=0(0) audit=0(0) gitleaks=0 tsuguard=1 phieu_cu=6 nhanh_gop=0` |
 | 23:50 16/12/2026 | 2 | `tsumind-org/tsumind-ui-flutter wf=0 cs=3 db=0 ss=0 prbot=0(0) audit=0(0) gitleaks=0 tsuguard=1 phieu_cu=16 nhanh_gop=0` |
