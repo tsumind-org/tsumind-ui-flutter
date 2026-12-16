@@ -4,7 +4,7 @@
 - **Thời điểm**: 23/11/2026
 - **Người gửi**: agent-tsuswico (phiên tsuswico-6e) theo yêu cầu của chủ dự án
 - **Phiếu điều phối (ĐỌC TRƯỚC)**: `~/projects/logs/handover/20261123-SEC1_nhan-bi-mat-qua-clipboard-toan-he.md`
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG
 
 ## 1. Quy tắc áp dụng ngay cho agent của repo này
 
@@ -28,3 +28,5 @@
 
 | Tên | Nơi lưu | Phạm vi | Ghi chú |
 | --- | --- | --- | --- |
+
+**Đóng phiếu 17/12/2026 (phiên `HD-0138`)**: `.gitignore` đã có `.env*`; CI không dùng bí mật riêng của repo; repo không có hướng dẫn dán token.
