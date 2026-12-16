@@ -12,11 +12,15 @@ void main() {
         'tsu.pro_notice.last_shown': 'x',
         'tsu.signin_reminder.next_at': 'x',
         'tsu.signin_reminder.dismiss_count': 'x',
-        TsuLicenseStore.storageKey: '[]',
+        'tsu.dpop.key': 'x',
+        'tsu.licenses': 'x',
+        'tsu.pro_expired.notified_until': 'x',
+        'tsu.pro_renewal.seen_pro_until': 'x',
+        'khoa.cua.app': 'x',
       });
       await removeLegacyLocalKeys(store);
       await removeLegacyLocalKeys(store); // gọi lại vô hại
-      expect(store.snapshot.keys, [TsuLicenseStore.storageKey]);
+      expect(store.snapshot.keys, ['khoa.cua.app']);
     },
   );
 }

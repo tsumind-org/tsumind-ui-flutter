@@ -11,6 +11,6 @@ promote derived products without prior written permission.
 Badge colours and shapes are redrawn from tsumind-org/tsumind-standards assets/badges/ (same licence).
 
 Dependencies (fetched by pub, not bundled in this repository):
-- cryptography (Apache License 2.0, Copyright Gohilla)
+- url_launcher (BSD-3-Clause, Copyright The Flutter Authors)
 - qr (BSD-3-Clause, Copyright the Dart QR project authors)
 Test-only: Roboto font is read from the Flutter SDK at test time (Apache License 2.0); it is not committed here.

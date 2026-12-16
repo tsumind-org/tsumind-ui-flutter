@@ -15,9 +15,6 @@ abstract final class TsuMindEndpoints {
   /// Gốc `https://<domain>`.
   static const origin = 'https://$domain';
 
-  /// Chính sách thanh toán (PRODUCT_POLICY 3.7.3).
-  static const paymentPolicy = '$origin/chinh-sach-thanh-toan';
-
   /// Điều khoản sử dụng.
   static const terms = '$origin/terms';
 }

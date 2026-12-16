@@ -1,4 +1,4 @@
-/// Kho khoá-giá trị cục bộ mà gói này cần (`.tsulic` đã nhập, mốc nhắc gia hạn).
+/// Kho khoá-giá trị cục bộ để dọn dữ liệu của các tính năng đã bỏ.
 ///
 /// App tự nối vào kho cài đặt của mình (ví dụ `shared_preferences`) - gói không
 /// kéo plugin nền tảng nào để repo sản phẩm giữ toàn quyền chọn chỗ lưu.
@@ -43,14 +43,25 @@ const legacyAccountKeys = [
   'tsu.installation_id',
 ];
 
+/// Khoá DPoP cũ - bỏ từ bản 1.0.0 (ADR-0008).
+const legacyDpopKeys = ['tsu.dpop.key'];
+
+/// Khoá của TsuMIND Pro (giấy phép đã nhập, mốc nhắc gia hạn) - bỏ từ bản 1.0.0 (ADR-0030 bộ quy ước).
+const legacyProKeys = [
+  'tsu.licenses',
+  'tsu.pro_expired.notified_until',
+  'tsu.pro_renewal.seen_pro_until',
+];
+
 /// Xoá dữ liệu cục bộ của các tính năng đã bỏ - gọi ở lần chạy đầu của bản mới (gọi lại vô hại):
-/// `tsu.pro_notice.last_shown` (PRODUCT_POLICY 7.3), `tsu.signin_reminder.*` (AUTH_AND_ACCOUNT 14.4.2 điểm 6) và
-/// [legacyAccountKeys] (ADR-0008).
+/// [legacyProNoticeKey], [legacySignInReminderKeys], [legacyAccountKeys], [legacyDpopKeys] và [legacyProKeys].
 Future<void> removeLegacyLocalKeys(TsuKeyValueStore store) async {
   for (final k in [
     legacyProNoticeKey,
     ...legacySignInReminderKeys,
     ...legacyAccountKeys,
+    ...legacyDpopKeys,
+    ...legacyProKeys,
   ]) {
     await store.delete(k);
   }

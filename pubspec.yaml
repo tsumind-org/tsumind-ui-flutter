@@ -1,7 +1,7 @@
 name: tsumind_ui
 description: >-
-  Thành phần giao diện và quyền lợi dùng chung của hệ TsuMIND cho Flutter: huy hiệu Pro/Ủng hộ (TsuBadge),
-  đồng bộ thiết bị, nút "Đồng hành", modal xác nhận trước khi mở liên kết ngoài app.
+  Thành phần giao diện dùng chung của hệ TsuMIND cho Flutter: màn đồng bộ thiết bị, nút "Đồng hành",
+  modal xác nhận trước khi mở liên kết ngoài app.
 version: 1.0.0
 repository: https://github.com/tsumind-org/tsumind-ui-flutter
 issue_tracker: https://github.com/tsumind-org/tsumind-ui-flutter/issues
@@ -14,8 +14,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cryptography: ^2.9.0
   qr: ^3.0.2
+  url_launcher: ^6.3.0
 
 dev_dependencies:
   flutter_test:
