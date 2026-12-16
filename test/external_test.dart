@@ -5,6 +5,7 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 
 /// Bảng ca của mẫu `UNG_HO_VA_MO_NGOAI_APP.md` mục 3 điểm 9, cộng ca của riêng gói.
 void main() {
+  _propertyTests();
   const policy = TsuLinkPolicy(
     applicationId: 'com.tsumind.files',
     microsoftStoreId: '9NBLGGH4NNS1',
@@ -185,5 +186,67 @@ void main() {
       expect(find.text('Mở trang chủ trên Google Play?'), findsOneWidget);
       expect(find.textContaining('trình duyệt'), findsNothing);
     });
+  });
+}
+
+/// Thuộc tính: với đầu vào đột biến từ các ca "Qua", mọi URL được cho qua phải ở đúng tập đích và tuần tự hoá lại vẫn qua.
+void _propertyTests() {
+  const policy = TsuLinkPolicy(
+    applicationId: 'com.tsumind.files',
+    microsoftStoreId: '9NBLGGH4NNS1',
+  );
+  test('đột biến (seed cố định): đã qua thì đúng đích và ổn định', () {
+    final seeds = [
+      'https://tsumind.com/ung-ho?app=x',
+      'market://details?id=com.tsumind.files',
+      'https://play.google.com/store/apps/details?id=com.tsumind.files',
+      'ms-windows-store://pdp/?productid=9NBLGGH4NNS1',
+    ];
+    const junk = [
+      '@',
+      '%',
+      '\\',
+      ':',
+      '..',
+      '/',
+      '?',
+      '#',
+      ' ',
+      'é',
+      '.',
+      'xn--',
+      '\n',
+      '%74',
+    ];
+    var x = 12345;
+    int next(int n) => (x = (x * 1103515245 + 12345) & 0x7fffffff) % n;
+    var passed = 0;
+    for (var i = 0; i < 20000; i++) {
+      var s = seeds[next(seeds.length)];
+      for (var k = next(3) + 1; k > 0; k--) {
+        final at = next(s.length + 1);
+        s = s.substring(0, at) + junk[next(junk.length)] + s.substring(at);
+      }
+      final u = policy.check(s);
+      if (u == null) continue;
+      passed++;
+      final ok =
+          (u.scheme == 'https' &&
+              (u.host == 'tsumind.com' ||
+                  u.host.endsWith('.tsumind.com') ||
+                  u.host == 'play.google.com' ||
+                  u.host == 'apps.microsoft.com') &&
+              u.userInfo.isEmpty &&
+              u.port == 443) ||
+          u.scheme == 'market' ||
+          u.scheme == 'ms-windows-store';
+      expect(ok, isTrue, reason: s);
+      expect(policy.check(u.toString()), isNotNull, reason: s);
+    }
+    expect(passed, greaterThan(0));
+  });
+  test('mã cửa hàng khai bậy không mở được gì', () {
+    const bad = TsuLinkPolicy(microsoftStoreId: '..');
+    expect(bad.isAllowed('https://apps.microsoft.com/detail/..'), isFalse);
   });
 }

@@ -18,7 +18,7 @@ final class TsuLinkPolicy {
   );
   static final _httpsAuthority = RegExp(r'^([A-Za-z0-9.-]+)(:443)?$');
   static final _label = RegExp(r'^[a-z0-9]([a-z0-9-]*[a-z0-9])?$');
-  static final _storeId = RegExp(r'^[A-Za-z0-9._]+$');
+  static final _storeId = RegExp(r'^[A-Za-z0-9]+([._][A-Za-z0-9]+)*$');
 
   /// `Uri` được phép mở, hoặc `null` nếu [raw] ngoài danh sách trắng.
   Uri? check(String raw) {

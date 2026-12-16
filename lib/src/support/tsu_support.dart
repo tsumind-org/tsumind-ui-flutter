@@ -7,9 +7,11 @@ abstract final class TsuSupport {
   /// `false` ở bản dựng `--dart-define=TSU_KENH=play` hoặc `appstore`: cửa hàng không cho có nút này.
   ///
   /// Là hằng lúc biên dịch: app bọc mục Cài đặt bằng `if (TsuSupport.enabled)` thì nút và chuỗi bị bỏ khỏi bản dựng.
-  static const enabled =
-      String.fromEnvironment('TSU_KENH') != 'play' &&
-      String.fromEnvironment('TSU_KENH') != 'appstore';
+  static const enabled = !_storeBuild;
+
+  static const _storeBuild =
+      String.fromEnvironment('TSU_KENH') == 'play' ||
+      String.fromEnvironment('TSU_KENH') == 'appstore';
 
   static final _slug = RegExp(r'^[a-z0-9]+(-[a-z0-9]+)*$');
 

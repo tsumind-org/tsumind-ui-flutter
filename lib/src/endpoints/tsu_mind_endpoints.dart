@@ -6,7 +6,8 @@ abstract final class TsuMindEndpoints {
   /// Tên miền chính (`NAMING_CONVENTION.md` mục 3.4).
   static const nextDomain = 'tsumind.com';
 
-  /// Tên miền gói dùng để dựng mọi URL.
+  /// Tên miền gói dùng để dựng mọi URL. Lưu ý: `TsuLinkPolicy` ghim cứng `tsumind.com`, nên đổi miền ở đây thì
+  /// `showTsuOpenExternal` từ chối liên kết dựng từ đó.
   static const domain = String.fromEnvironment(
     'TSUMIND_DOMAIN',
     defaultValue: nextDomain,
