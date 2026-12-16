@@ -1,7 +1,7 @@
 # PHIẾU - NB1R: dữ liệu tuyệt đối ở thiết bị - kiểm kê đường mạng, gỡ tài khoản/báo lỗi mạng, khai `network-egress.json`
 
 - **Mã phiếu**: 20261202-NB1R - **Từ**: phiên điều phối `tsudev-standards` - **Đến**: phiên của repo `tsudev-ui-flutter`
-- **Trạng thái**: ĐANG XỬ LÝ - **Mức**: CAO - **Chuẩn**: bộ quy ước `v12.0.0`, `docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md`,
+- **Trạng thái**: ĐÃ XONG - **Mức**: CAO - **Chuẩn**: bộ quy ước `v12.0.0`, `docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md`,
   `PRODUCT_POLICY.md` v5.0.0 mục 7, `APP_INTEGRITY.md` v2.0.0, `SECURITY_BASELINE.md` 12.8
 - **Hạn**: trước bản phát hành kế tiếp của repo (cổng `check-standards.sh` 5f đang LƯU Ý, sẽ TRƯỢT khi có `network-egress.json`)
 
@@ -41,3 +41,5 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
 - Còn: gỡ ba đường trên + mã cài đặt + đăng nhập ở bản MAJOR, chờ qulythuchi `HD-0012` và sound-db `HD-0013`.
 
 **Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Đã kiểm kê đường mạng trong `lib/` và lập Phase NB1 ở `docs/PLAN.md`. Chưa gỡ, chưa có `network-egress.json`.
+
+**Đóng phiếu 17/12/2026 (phiên `HD-0138`)**: Xong ở Phase NB1 + v1.0.0; `check-network-egress.sh` đạt.

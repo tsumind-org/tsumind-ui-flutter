@@ -5,8 +5,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **TL4b** (05/12/2026): nâng `tsulink` lên v0.13.0 (sửa `Replica::merge` kẹt `ClockSkew`, `Clock::tick` tràn số; không đổi API)
-  khi tsulink gắn tag - bản vá sau.
+- [x] **TL4b**: `tsulink` v0.13.1 đã ghim ở v1.0.0 (XD-0029).
 - [x] **[OWNER]** Dòng `autoMode.allow` cho `duyet-pr.py` (XD-0006): chủ dự án thêm tay 05/12/2026 09:48; `--gop` chạy được (#56, #57).
   Bản `duyet-pr.py` 13.38.0 (chặn PR xếp chồng, KN-0024) cần chủ dự án cài lại vào thư mục hook của máy.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
@@ -20,6 +19,11 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 17/12/2026 - **RQ1 + dọn phiếu**: PR #67 (fuzz `TsuLinkPolicy`, THREAT_MODEL rủi ro Scorecard), đóng 17 phiếu cũ.
+  Phiếu còn MỞ có việc thật: HD9R (`TsuUpdateBadge` + `demBanCham`), INT1 (`TsuVersionGate`), MUI1 (chờ Flutter 3.50), HH1 (huy hiệu C1-C3),
+  SEC2, SEC3, GH1, LG4 (phiếu toàn hệ). 👤 tsuguard: khoá giả `test/dpop_test.dart:19` trong lịch sử - quyết ghi ngoại lệ hay không;
+  Scorecard BranchProtection chờ ruleset của phiên điều phối.
 
 - 17/12/2026 - **HD-0138 xong, phát hành v1.1.0** (PR #65 gộp `6f54a25`, SHA commit của thẻ `6f54a2534767e65af472b9252e0a8628333ee312`): widget chuẩn giao diện app
   (`TsuButton`, `TsuCard`, `TsuGlass`, `TsuAppBar`, `TsuDialog`, `TsuPopupMenuButton`, `TsuDropdown`, `TsuAppUiTheme`), golden 2 sản phẩm x Sáng/Tối.

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-CT0 (`HD` - chuyển bố cục `~/projects` theo ADR-0010)
 - **Từ**: tsumind-standards (phiên `tsudev-standards-87`, điều phối) - **Đến**: `tsudev-ui-flutter`
 - **Thời điểm**: 04:36 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG
 - **Ưu tiên / hạn**: vừa - trước lô CT5 của repo này (không trả lời sau 24 giờ ⇒ repo để lô sau, KHÔNG chuyển hộ)
 - **AKB**: không
 
@@ -60,3 +60,5 @@ Worktree:
 - **Ghi chú cho phiên gửi**:
 
 **Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Các phiếu chưa commit đã vào `main` qua PR #45.
+
+**Đóng phiếu 17/12/2026 (phiên `HD-0138`)**: Cây làm việc sạch, một worktree; các nhánh cục bộ còn lại đã đẩy và đã gộp (squash).

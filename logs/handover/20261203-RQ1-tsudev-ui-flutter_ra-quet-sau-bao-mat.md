@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-RQ1-tsudev-ui-flutter (`HD` + yêu cầu chủ dự án; phiếu mẹ `20261203-RQ1` ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối `tsudev-standards-87`) - **Đến**: `tsumind-org/tsumind-ui-flutter` (`~/projects/tsudev-ui-flutter`)
 - **Thời điểm**: 10:44 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 03/12/2026; báo về trong 48 giờ (ADR-0011 mục 2.5)
 - **AKB**: `tsudisk#LES-20261203-0154`
 
@@ -66,3 +66,5 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
 - **Ghi chú cho phiên gửi**:
 
 **Cập nhật 04/12/2026 (phiên `tsudev-ui-flutter-35`)**: Đo 04/12/2026: Dependabot 0, secret 0, code scanning 4 (Scorecard: CodeReview, Maintained, Fuzzing, BranchProtection). Chưa rà quét sâu mã.
+
+**Đóng phiếu 17/12/2026 (phiên `HD-0138`)**: Code scanning 3 → 1 (#1 BranchProtection giữ mở, #2/#3 đóng won't fix theo `docs/THREAT_MODEL.md`); Dependabot 0, secret 0, PR 0, workflow đỏ 0, gitleaks 0; tsuguard 1 (khoá giả trong lịch sử, chờ chủ dự án). PR #67. CÒN: ruleset do phiên điều phối.
