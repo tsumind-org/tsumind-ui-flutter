@@ -40,9 +40,13 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 - **Loại**: thư viện (gói Dart/Flutter `tsumind_ui`, trước là `tsudev_ui`; gói tương thích `compat/tsudev_ui` đã bỏ ở TM11), dùng chung cho qulythuchi, tsuscan, sound-db, app-la-ban,
   lotus-share qua git dependency ghim tag/commit.
-- **Stack**: Flutter 3.47.8 (Dart 3.13), `cryptography` (Ed25519, ADR-0002). Không gọi mạng (ADR-0008, `network-egress.json`).
-  Chi tiết: `docs/adr/0001-*.md`, `docs/adr/0002-*.md`.
-- **Mức phân loại dữ liệu cao nhất**: D1 (giấy phép `.tsulic` chứa `lic_id`) - không xử lý D2+.
+- **Stack**: Flutter 3.47.8 (Dart 3.13), không gọi mạng ngoài (ADR-0008). Chi tiết: `docs/adr/0001-*.md`.
+- **Thứ tự nền tảng** (ADR-0009, `LANGUAGE_SELECTION.md` 5.3): không áp dụng (thư viện, không phát hành theo nền tảng); không job
+  dựng/đóng gói Linux/macOS/iOS. Chi tiết `docs/ARCHITECTURE.md`.
+- **Đường mạng** (ADR-0008): khai ở `network-egress.json`; từ 1.0.0 chỉ còn mạng nội bộ qua `tsulink`.
+- **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): không áp dụng (thư viện).
+- **Token nền tảng** (`SECURITY_BASELINE.md` 12.6): không dùng (không deploy).
+- **Mức phân loại dữ liệu cao nhất**: D1 (tên thiết bị đã ghép đôi) - không xử lý D2+.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND.
 
 ### B.2. Chạy trong 5 phút

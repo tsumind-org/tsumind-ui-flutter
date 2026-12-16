@@ -4,23 +4,41 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
-### PHÁ VỠ (bản MAJOR, TM11 + NB1; chỉ phát hành khi qulythuchi và sound-db báo xong phiếu HD-0012/HD-0013)
+## [0.17.0] - 05/12/2026
 
-- Gói KHÔNG còn gọi mạng (ADR-0008): bỏ JWS quyền lợi `Entitlement`, `EntitlementVerifier`, `EntitlementException`, `EntitlementError`,
-  `EntitlementsRepository`, `EntitlementState`, `EntitlementSource`, `EntitlementsHttpException`, `TsuMindEntitlementsApi` (`jwsForServer`, `sendWithServerJws`, `serverAuthHeaders`); JWKS `DiscoveryJwks`,
-  `StaticJwks`, `JwksSource`, `Es256PublicKey`, `parseJwks`; DPoP `DpopSigner`, `DpopKey`, `SoftwareDpopKey`, `jwkThumbprint`; mã cài đặt `InstallationId`;
-  đăng nhập chéo thiết bị `TsuXdLink`, `TsuXdFlow`, `TsuXdApprover`, `TsuXdApproveScreen`,
-  `TsuXdCode`, `TsuXdException`, `TsuXdRequester`, `TsuXdStrings`; mục Tài khoản `TsuAccountTile`,
-  `TsuAccountState`, `TsuAccountStatus`, `TsuAccountStrings`. Thay bằng `TsuLicenseStore` + `TsuProStatus` (từ v0.14.0).
-- `TsuMindEndpoints` chỉ còn `domain`, `nextDomain`, `origin`, `paymentPolicy`, `terms` (bỏ `legacyDomain`, `oidcIssuer`,
-  `entitlements`, `privacySignIn`).
-- Bỏ phụ thuộc `http`, `pointycastle`.
-- `removeLegacyLocalKeys` xoá thêm `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.installation_id` (`legacyAccountKeys`).
-- Bỏ gói tương thích `compat/tsudev_ui` (TMNC-EXCEPTION: tên gói cũ). App import `package:tsumind_ui/tsumind_ui.dart`.
-- Bỏ `typedef TsudevEntitlementsApi`, getter `TsuXdStrings.notTsudev`, `TsuXdLink.host` (TMNC-EXCEPTION: tên API cũ).
-- Bỏ `TsuSignInScreen`, `TsuSignInOption`, `TsuSignInStrings` (AUTH_AND_ACCOUNT 2.1: màn chọn lối vào chỉ cổng vẽ) và
-  `TsuSignInReminder`, `SignInReminderPolicy`, `SignInReminderConditions`, `SignInReminderResult`, `SignInReminderStrings`
-  (AUTH_AND_ACCOUNT 14.4 v4.0.0, LG4). `removeLegacyLocalKeys` GIỮ để xoá khoá cục bộ cũ.
+### Thêm
+
+- Quyền GHI theo thiết bị trên màn "Đồng bộ thiết bị" (TL5, ADR-0003 mục 5): kiểu `TsuLinkAccess`, `TsuLinkAccessMode`, `TsuLinkAccessItem`;
+  `TsuLinkDevice.access` (mặc định "Đọc và ghi"); giao diện tuỳ chọn `TsuLinkAccessControl.setDeviceAccess`. Dòng thiết bị ghi "Chỉ đọc" /
+  "Giới hạn: ..." khi khác mặc định; menu ⋮ → "Quyền của thiết bị" mở bảng ba lựa chọn. `TsuLinkSyncScreen.accessItems` khai mục cho
+  "Giới hạn". Chuỗi mới trong `TsuLinkSyncStrings` có giá trị mặc định. Không phá vỡ API: controller cũ không cài `TsuLinkAccessControl`
+  thì màn ẩn mục.
+- Gói con `tsumind_ui_link` 0.17.0: `LinkNodeController` cài `TsuLinkAccessControl` (bọc `LinkNode.setDeviceAccess`) và đọc
+  `LinkDevice.access`.
+
+## [0.16.0] - 05/12/2026
+
+### Đổi
+
+- Gói con `packages/tsumind_ui_link` 0.16.0 ghim `tsulink` **v0.12.0** (SHA `808c630`, thẻ có thể bị dời) - bản vá bảo mật của tsulink:
+  quyền GHI theo thiết bị kiểm ở bên nhận (`LinkNode.setDeviceAccess`, `LinkDevice.access`, ADR-0008 của tsulink), kho mã hoá
+  `LinkNode.openEncrypted` + `generateStorageKey` (ADR-0007), panic trong lõi không còn làm sập app, tiến độ đúng thứ tự. App dùng thẳng
+  `LinkNode` cho hai API mới; `LinkNodeController` nhận cả node mở bằng `openEncrypted`. Không đổi API của `tsumind_ui`.
+
+## [0.15.0] - 05/12/2026
+
+### Thêm
+
+- Màn "Đồng bộ thiết bị" `TsuLinkSyncScreen` (LOCAL_SYNC.md mục 8, ADR-0003, phiếu TL3): máy này, danh sách thiết bị đã ghép đôi
+  (nút Đồng bộ + tiến độ trên dòng, gỡ thiết bị), nút "Thêm thiết bị" (Hiện mã QR có đếm ngược / Quét mã QR qua `scanQr` của app /
+  So mã số), hộp thoại so 6 chữ số. L4: `open()` khi hiện, `close()` khi rời màn, app chạy nền hoặc 10 phút không thao tác.
+- Giao diện thuần Dart `TsuLinkController`, `TsuLinkHost`, `TsuLinkSas`, `TsuLinkCancel`, `TsuLinkException` (mã khớp `LinkErrorCode`
+  của `tsulink` v0.11.0). `tsumind_ui` không kéo thư viện native; cài đặt bọc `tsulink` ở gói con `packages/tsumind_ui_link`.
+- `TsuQrView`: vẽ mã QR. Phụ thuộc mới: `qr` (BSD-3-Clause, thuần Dart).
+- Chuỗi của màn chỉ tiếng Việt (ADR-0021 bộ quy ước, phiếu HD-0018).
+- Gói con `packages/tsumind_ui_link` 0.15.0: `LinkNodeController` bọc `LinkNode` của `tsulink` **v0.11.0** (git tag). App dùng plugin
+  `tsulink` thêm phụ thuộc `tsumind_ui_link` (git, `path: packages/tsumind_ui_link`, cùng tag). `network-egress.json`: `local_network: true`
+  (E4 - đồng bộ trong mạng nội bộ qua `tsulink`).
 
 ## [0.14.0] - 04/12/2026
 

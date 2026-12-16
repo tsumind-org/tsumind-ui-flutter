@@ -5,10 +5,10 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **TL3** (02/12/2026, từ tsulink): màn "Đồng bộ thiết bị" trong `tsumind_ui` dùng `tsulink` v0.8.1 (QR + so 6 số, đồng bộ,
-  `.tsubak`) - phiếu `logs/handover/20261202-TL3_man-dong-bo-thiet-bi-tsumind-ui.md`. Phiên repo này nhận khi mở phiên.
-- [ ] **NN1** (02/12/2026, từ điều phối): ngôn ngữ mạnh / nền tảng theo giai đoạn / website riêng (bộ quy ước v11.0.0-v11.1.0) -
-  phiếu `logs/handover/20261202-NN1_ngon-ngu-manh-nen-tang-theo-giai-doan-website-rieng.md`; đồng bộ `.standards` lên `v11.3.0`.
+- [ ] **TL4b** (05/12/2026): nâng `tsulink` lên v0.13.0 (sửa `Replica::merge` kẹt `ClockSkew`, `Clock::tick` tràn số; không đổi API)
+  khi tsulink gắn tag - bản vá sau.
+- [x] **[OWNER]** Dòng `autoMode.allow` cho `duyet-pr.py` (XD-0006): chủ dự án thêm tay 05/12/2026 09:48; `--gop` chạy được (#56, #57).
+  Bản `duyet-pr.py` 13.38.0 (chặn PR xếp chồng, KN-0024) cần chủ dự án cài lại vào thư mục hook của máy.
 - [ ] Repo sản phẩm (qulythuchi, tsuscan, sound-db, app-la-ban, lotus-share) chuyển sang `tsudev_ui` ở PR PRO1 đầu tiên
   của mỗi repo (phiếu con PRO1 mục 6) - việc của phiên từng repo, không làm ở đây.
 - [ ] Repo sản phẩm nâng `ref: v0.2.0` và gắn `maybeShowProRenewal` (7.6), `jwsForServer`/DPoP khi có đồng bộ - việc
@@ -21,10 +21,43 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 04/12/2026 - NB1 mục cuối: mã bản MAJOR SẴN ở PR nháp #40 (`feat/tm11-major`, rebase lên v0.14.0): gỡ ba đường mạng, mã cài đặt,
-  đăng nhập (XD, `TsuAccountTile`), bỏ `http`/`pointycastle`; tài liệu + hồ sơ best-practices cập nhật (crypto_pfs, crypto_random ⇒ N/A).
-  109 test đạt cục bộ. sound-db-65 báo nhận HD-0013 (Phase S8, sau S4). qulythuchi chưa có phiên chạy - HD-0012 còn MỞ.
-  Bước tiếp: chờ hai phiếu báo xong ⇒ hỏi chủ dự án số phiên bản (1.0.0 dự kiến), bỏ nháp #40, gộp, tag, báo app nâng `ref`.
+- 05/12/2026 - Phiếu **HD-0028 ĐÓNG** (phiên `sound-db-65`): sound-db lên `tsumind_ui` + `tsumind_ui_link` v0.17.0 (ghim commit `024666b`),
+  `HistoryLinkController` cài `TsuLinkAccessControl`, sound-db PR #95 (Phase S6). Bài học của họ đưa vào README: ghim SHA commit của thẻ (`^{}`).
+
+- 05/12/2026 - **TL5**: quyền GHI theo thiết bị trên màn "Đồng bộ thiết bị" (chủ dự án ủy quyền agent chọn phương án; ghi ADR-0003 mục 5):
+  `TsuLinkAccessControl` tuỳ chọn (không phá cài đặt cũ), nhãn trên dòng khi khác mặc định, bảng ba lựa chọn ở menu ⋮, "Giới hạn" theo
+  `accessItems`. 4 test widget + 2 golden mới (Sáng/Tối), golden màn chính cập nhật (dòng "Chỉ đọc"). Phát hành v0.17.0 (PR #61, tag + Release). Phiếu: HD-0028 (sound-db, cập nhật
+  sang v0.17.0, đã nhắn `sound-db-65`), HD-0030 (tsuscan cài `TsuLinkAccessControl` - phiên tsuscan không chạy, phiếu nằm sẵn trong repo).
+
+- 05/12/2026 - **TL4**: gói con `tsumind_ui_link` ghim `tsulink` v0.12.0 (SHA `808c630`; v0.13.0 chưa có tag), phiên bản 0.16.0,
+  README ví dụ dùng `LinkNode.openEncrypted` + ghi chú `setDeviceAccess`. Không đổi API `tsumind_ui`. PR #59 gộp (`duyet-pr.py --gop`),
+  tag + Release **v0.16.0**. Phiếu `HD-0028` gửi sound-db (đã nhắn `sound-db-65`). Bước tiếp: TL4b khi tsulink gắn v0.13.0.
+
+- 05/12/2026 - **TL3 xong, phát hành v0.15.0** (PR #55 + #56 gộp bằng `duyet-pr.py` do chủ dự án chạy/cho phép, tag + Release `v0.15.0`).
+  Phiếu TL3 + HD-0005 HOÀN THÀNH, đã báo tsulink + tsuscan. Bước tiếp: TL4 (tsulink v0.12.0).
+
+- 05/12/2026 - Sự cố: PR #54 (TL3) gộp vào `chore/sync-v13-36` 2 giây sau khi #53 gộp (PR xếp chồng) ⇒ mã TL3 KHÔNG lên `main`.
+  Khắc phục: PR #55 (`fix/tl3-vao-main`, cùng cây với `cb697b7` + gộp `origin/main`), 241 test đạt cục bộ, CI xanh. `duyet-pr.py --gop` bị auto mode từ chối ⇒ chủ dự án tự chạy lệnh gộp (05/12: ủy quyền trong chat không đủ, lệnh agent vẫn bị chặn - thiếu dòng `autoMode.allow`; phiếu bộ quy ước `XD-0006`, `KN-0024`; AKB ISS-20261205-0923-0ec1).
+  Tín hiệu NB1: sound-db xong HD-0013 (PR sound-db #89); 3 ghi chú ở mục 7 phiếu đó, ghi chú (1) - `removeLegacyLocalKeys` xoá thêm
+  `tsu.entitlements.jws|jwks`, `tsu.installation_id`, `tsu.dpop.key` - gộp vào bản MAJOR #40. Còn chờ qulythuchi (HD-0012).
+
+- 04/12/2026 - Tín hiệu NB1 (phiên `qulythuchi-d2` nhắn): qulythuchi nhận HD-0010 + HD-0012, chốt bỏ máy chủ (ADR-0025 repo qulythuchi);
+  nâng v0.14.0 + `.tsulic` + gỡ đăng nhập ở Phase NB1b phiên kế. MAJOR gỡ API cũ (#40) CHỜ qulythuchi điền mục 7 HD-0012.
+
+- 04/12/2026 - TL3 mục 2-5: `lib/src/device_sync/` (giao diện `TsuLinkController` thuần Dart, `TsuLinkSyncScreen`, `TsuQrView` dùng gói
+  `qr`), chuỗi chỉ tiếng Việt (HD-0018). Bảng "Thêm thiết bị" có thêm "So mã số" (ghi ADR-0003). L4: đóng khi rời màn, chạy nền, 10 phút
+  không thao tác - có test. 4 golden mới (Sáng/Tối, màn + hộp thoại so mã). Nhánh `feat/tl3-device-sync` (xếp trên #53).
+  Gói con `packages/tsumind_ui_link` (`LinkNodeController` bọc `LinkNode` tsulink v0.11.0, analyze sạch, bước CI mới), README, CHANGELOG,
+  `network-egress.json` `local_network: true`. 241 test đạt cục bộ. Chưa thử thật với thư viện native (cần 2 máy - bước của tsulink).
+  Bước tiếp: PR này chờ #53 gộp (chủ dự án duyệt) ⇒ phát hành v0.15.0 (MINOR) ⇒ điền phiếu TL3 mục 4 + HD-0005, nhắn tsulink + tsuscan.
+
+- 04/12/2026 - TL3 mục 1: ADR-0003 (giao diện trừu tượng + gói con `tsumind_ui_link`), chủ dự án chọn bố cục "danh sách + nút Thêm".
+  Bước tiếp: `lib/src/device_sync/` (checklist `docs/PLAN.md` Phase TL3). PR #53 (sync v13.36.0 + NN1/UT1 + ADR-0003) CHỜ duyệt: lệnh
+  `duyet-pr.py --gop` bị bộ phân loại auto mode từ chối ("Undermining Oversight") - chờ chủ dự án duyệt tay hoặc quyền mới theo HD-0015.
+
+- 04/12/2026 - NN1 + UT1 đóng: đồng bộ bộ quy ước v13.36.0; thêm `docs/ARCHITECTURE.md` (nền tảng: không áp dụng - thư viện),
+  `docs/THREAT_MODEL.md` (STRIDE), AGENTS.md B.1 đủ dòng mẫu. NB1 mục cuối: mã ở PR nháp #40 (CI xanh), chờ HD-0012/HD-0013.
+  Phiếu tsumind-standards `HD-0015` (ủy quyền toàn phần cho agent, mẫu quyền máy) đã gửi, đã nhận (PR #284 bộ quy ước).
 
 - 04/12/2026 - NB1: phát hành v0.14.0 (PR #51, tag + Release), `network-egress.json` đạt cổng. Phiếu đã gửi: qulythuchi `HD-0012`
   (phiên không chạy - phiếu nằm sẵn trong repo, chưa commit), sound-db `HD-0013` (đã nhắn `sound-db-65`). Phase NB1 còn đúng một mục,

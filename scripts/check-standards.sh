@@ -547,6 +547,14 @@ for wf in .github/workflows/*.yml .github/workflows/*.yaml; do
   grep -qE '^\s*pull_request\s*:|^on:\s*\[?.*\bpull_request\b' "$wf" || continue
   grep -qE '^\s*workflow_dispatch\s*:|^on:\s*\[.*\bworkflow_dispatch\b' "$wf" || pr_khong_dispatch+="$wf "
 done
+# Bản trung tâm: mẫu workflow repo con chép nguyên văn cũng phải tự đạt mục này (phiếu LO-0012).
+if [[ -f docs/SYNC.md && -d templates ]]; then
+  while IFS= read -r -d '' wf; do
+    grep -qE '^\s*pull_request\s*:|^on:\s*\[?.*\bpull_request\b' "$wf" || continue
+    grep -qE '^\s*workflow_dispatch\s*:|^on:\s*\[.*\bworkflow_dispatch\b' "$wf" && continue
+    fail "mẫu workflow chạy cho pull_request mà thiếu workflow_dispatch: $wf - repo con chép nguyên văn sẽ trượt mục này"
+  done < <(find templates -name '*.yml' -print0 -o -name '*.yaml' -print0)
+fi
 if [[ -n "$pr_khong_dispatch" ]]; then
   warn "workflow chạy cho pull_request mà thiếu workflow_dispatch: ${pr_khong_dispatch% } - thêm 'workflow_dispatch:' để ci-cho.sh kích lại được khi GitHub sự cố"
 else

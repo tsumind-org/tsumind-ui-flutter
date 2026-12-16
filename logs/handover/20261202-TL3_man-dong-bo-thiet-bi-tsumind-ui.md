@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261202-TL3
 - **Từ**: phiên repo `tsulink` (02/12/2026, chủ dự án ủy quyền giao việc) - **Đến**: phiên repo `tsudev-ui-flutter` (gói `tsumind_ui`)
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Gốc**: phiếu điều phối `20261125-SYN1` (dòng `tsudev-ui-flutter` STATE 26/11: "Còn SYN1: màn Đồng bộ thiết bị (chờ tsulink
   P2-P5)") - nay tsulink P2-P5 đã xong; `LOCAL_SYNC.md` mục 1 (L1-L7), 3, 8, 10; phiếu tsulink `20261125-TL1` Phase P6.
 
@@ -43,4 +43,13 @@ tsulink:
 
 ## 4. Kết quả (phiên `tsudev-ui-flutter` điền)
 
--
+- **Phát hành**: `tsumind_ui` **v0.15.0** (05/12/2026, PR #54 → #55 → #56, Release `v0.15.0`).
+- **Kiến trúc** (ADR-0003): màn `TsuLinkSyncScreen` nhận giao diện thuần Dart `TsuLinkController`; phần nối `tsulink` ở gói con
+  `packages/tsumind_ui_link` (`LinkNodeController` bọc `LinkNode` **tsulink v0.11.0**, ghim tag). App ghim cùng tag + `path: packages/tsumind_ui_link`.
+- **Đủ 5 phần**: QR (đếm ngược), quét QR (qua `scanQr` của app), so 6 chữ số, danh sách thiết bị (đồng bộ, gỡ), tiến độ trên dòng.
+- **L4**: `open()` khi hiện, `close()` khi rời màn / app chạy nền / 10 phút không thao tác - có test. Không dịch vụ nền.
+- **Lỗi**: ánh xạ mã `LinkErrorCode` sang tiếng Việt (mã lệch, QR hết hạn/đã dùng, khoá 10 phút, lược đồ khác ⇒ nhắc cập nhật).
+- **Kiểm chứng**: format + `flutter analyze --fatal-infos` sạch, 241 test (gồm 4 golden mới) xanh, CI xanh. Chưa thử thật với thư viện
+  native trên hai máy - bước 👤 của tsulink (Android ↔ Windows).
+- **Còn theo dõi**: nâng gói con lên `tsulink` v0.12.0 (quyền theo thiết bị, `openEncrypted`, sửa panic) ở bản kế của `tsumind_ui` - dòng TL4 trong STATE.
+- **Sự cố**: #54 gộp nhầm vào nhánh xếp chồng (mã chưa lên `main`), đưa lại bằng #55 - phiếu bộ quy ước KN-0024.

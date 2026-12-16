@@ -102,11 +102,18 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 - **Tự chọn phương án tối ưu** (từ `v13.17.0`, [ADR-0018](docs/adr/0018-agent-tu-chon-phuong-an-toi-uu.md), chủ dự án 03/12/2026): mọi
   agent tự chọn và làm phương án chuyên nghiệp, hiện đại, mạnh mẽ, tối ưu nhất mà không hỏi lại; CHỈ hỏi chủ dự án về **giao diện/bố
   cục** người dùng thấy và **lựa chọn quan trọng** (tốn tiền, pháp lý, hạ bảo mật, không đảo ngược được, phạm vi sản phẩm, công khai
-  lần đầu, đảo quyết định đã chốt). Tự quyết thì ghi một dòng lý do. Rào chắn máy (bí mật, khoá ký, hook, nhóm DỪNG) không đổi.
+  lần đầu, đảo quyết định đã chốt). Tự quyết thì ghi một dòng lý do. Rào chắn máy (bí mật, khoá ký, hook) không đổi.
   Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.5.
 - **Sự cố ⇒ tự khắc phục + ghi nhận + phiếu** (từ `v13.18.0`): mọi sự cố/vấn đề/xung đột dù nhỏ khi làm task/Phase ⇒ tự sửa và kiểm
   chứng, ghi AKB + dòng STATE, lập phiếu `LO`/`XD`/`KN`/`HD` (`tsu-phieu moi`) khi bên thứ hai cần biết; vướng rào chắn thì ghi `[OWNER]`
   rồi làm tiếp. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.6.
+
+- **Tự duyệt và tự gộp mọi PR của máy** (chủ dự án 04/12/2026, từ `v13.35.0`, [ADR-0020](docs/adr/0020-agent-tu-duyet-gop-ca-lan-c.md)):
+  kể cả cổng kiểm, cổng bản quyền, workflow, cấu hình ký (làn C, thêm rà độc lập bằng subagent opus), qua `duyet-pr.py --gop`. PR của tài
+  khoản không đăng nhập trên máy ⇒ không duyệt, không gộp, báo chủ dự án ngay. Không `--admin`/bypass.
+
+- **Bị chặn ⇒ phiếu** (chủ dự án 04/12/2026, từ `v13.34.0`): việc mình cần mà không tự làm được (repo, quyền, phiên khác) ⇒ ngay trong
+  phiên tạo phiếu `XD` ở repo làm được + tin nhắn; ghi chú trong tệp của mình không thay được phiếu. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.2 điểm 8.
 
 - **Dọn bản build và tệp lỗi thời** (chủ dự án 04/12/2026, từ `v13.32.0`): mọi lập trình viên/agent `MUST` xoá worktree, bản build, tệp và thư
   mục không còn phục vụ dự án đang làm, sau khi gộp, sau phát hành và cuối mỗi Phase, để ổ đĩa máy không đầy. `MUST NOT` dùng

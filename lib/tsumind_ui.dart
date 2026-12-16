@@ -3,6 +3,10 @@ library;
 
 export 'src/badge/tsu_badge.dart';
 export 'src/badge/tsu_badge_kind.dart';
+export 'src/device_sync/tsu_link_sync_screen.dart';
+export 'src/device_sync/tsu_link_sync_strings.dart';
+export 'src/device_sync/tsu_link_controller.dart';
+export 'src/device_sync/tsu_qr_view.dart';
 export 'src/endpoints/tsu_mind_endpoints.dart';
 export 'src/license/tsu_license.dart';
 export 'src/license/tsu_license_store.dart';

@@ -29,11 +29,19 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.14.0
+      ref: v0.17.0
 ```
 
-**Nâng lên v1.0.0 (PHÁ VỠ):** bỏ gói tương thích `compat/tsudev_ui` (TM11) và mọi phần tài khoản/máy chủ (ADR-0008). App phải chuyển
-quyền lợi sang `TsuLicenseStore` + `TsuProStatus` (có từ v0.14.0) và gỡ đăng nhập trước khi nâng - danh sách API đã bỏ ở `CHANGELOG.md`.
+**Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
+`TsudevEntitlementsApi` → `TsuMindEntitlementsApi`. App chưa kịp đổi import ghim gói tương thích (chỉ re-export, bỏ ở TM11):
+
+```yaml
+  tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: v0.17.0
+      path: compat/tsudev_ui
+```
 
 ## Dùng
 
@@ -86,12 +94,155 @@ if (await showProPurchaseSheet(
 ```
 
 - Lựa chọn hiện/ẩn huy hiệu (`savedBadgeChoice`, PRODUCT_POLICY 4.1) do app lưu cục bộ.
-- Bản Google Play: `onRenew`/mua `MUST` mở Play Billing, `MUST NOT` mở trang thanh toán web (PRODUCT_POLICY 4.3).
-- `removeLegacyLocalKeys(store)` xoá: `tsu.pro_notice.last_shown` (7.3), `tsu.signin_reminder.*` (AUTH_AND_ACCOUNT 14.4.2 điểm 6),
-  `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.installation_id` (ADR-0008, từ v1.0.0). Khoá `tsu.dpop.key` ở kho bí mật của
-  hệ điều hành (chỉ có khi app từng dùng `SoftwareDpopKey`) do app tự xoá.
-- Khoá lưu cục bộ: `tsu.licenses` (danh sách chuỗi `.tsulic`), `tsu.pro_expired.notified_until` (7.6), `tsu.pro_renewal.seen_pro_until`
-  (nội bộ: thiết bị từng thấy Pro còn hạn).
+- Khoá lưu cục bộ: `tsu.licenses` (danh sách chuỗi `.tsulic`).
+- Đường mạng (`network-egress.json`): phần `.tsulic` không dùng mạng. Gói chỉ còn ba đường cũ, chỉ chạy khi app tự gọi: lấy JWS quyền lợi,
+  tải JWKS, xác nhận đăng nhập máy khác. Cả ba ngoài E1-E5 (ADR-0008), sẽ gỡ ở bản MAJOR. App mới không gọi chúng.
+
+### Màn "Đồng bộ thiết bị" (từ v0.15.0, LOCAL_SYNC.md mục 8, ADR-0003)
+
+Màn chung cho mọi app có đồng bộ trong mạng nội bộ: máy này, danh sách thiết bị đã ghép đôi (nút **Đồng bộ** + tiến độ trên dòng),
+nút **Thêm thiết bị** (Hiện mã QR / Quét mã QR / So mã số), hộp thoại so 6 chữ số. Màn mở cổng đồng bộ khi hiện và đóng khi rời màn,
+khi app chạy nền hoặc sau 10 phút không thao tác (L4).
+
+`tsumind_ui` chỉ có giao diện `TsuLinkController` (thuần Dart). App dùng plugin Dart `tsulink` thêm gói con cùng tag:
+
+```yaml
+  tsumind_ui_link:
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: v0.17.0
+      path: packages/tsumind_ui_link   # kéo tsulink v0.12.0
+```
+
+Ghim theo SHA thay tên thẻ thì dùng SHA **commit** của thẻ (`git rev-parse v0.17.0^{}`), KHÔNG dùng SHA đối tượng thẻ
+(`git rev-parse v0.17.0`): `tsumind_ui` và `tsumind_ui_link` (phụ thuộc `path: ../..`) phải cùng một `ref`, lệch dạng SHA ⇒ pub báo xung đột.
+
+```dart
+await RustLib.init();
+// Kho mã hoá (tsulink v0.12.0, ADR-0007): khoá 32 byte từ `generateStorageKey()`, cất trong kho khoá hệ điều hành.
+final node = await LinkNode.openEncrypted(
+    dataDir: dir, app: 'qulythuchi', alias: tenMay, schemaVersion: 3, identity: id, storageKey: khoaKho);
+Navigator.push(context, MaterialPageRoute(builder: (_) => TsuLinkSyncScreen(
+  controller: LinkNodeController(node: node, alias: tenMay),
+  scanQr: (ctx) => moManQuetQr(ctx), // camera của app; bỏ trống ⇒ ẩn "Quét mã QR"
+)));
+```
+
+App có lõi Rust riêng (liên kết crate `tsulink` thẳng) tự cài `TsuLinkController` và dùng cùng màn. Lỗi mang `TsuLinkException.code`
+khớp `LinkErrorCode` của `tsulink`.
+
+Quyền GHI theo thiết bị (từ v0.17.0, tsulink v0.12.0, ADR-0003 mục 5): `LinkNodeController` cài `TsuLinkAccessControl` ⇒ menu ⋮ của
+mỗi thiết bị có "Quyền của thiết bị" (Đọc và ghi / Chỉ đọc / Giới hạn). Muốn có "Giới hạn" thì khai mục chọn được bằng tên dễ hiểu:
+
+```dart
+TsuLinkSyncScreen(
+  controller: LinkNodeController(node: node, alias: tenMay),
+  accessItems: const [
+    TsuLinkAccessItem.table('giao_dich', 'Sổ thu chi'),
+    TsuLinkAccessItem.doc('ghi_chu', 'Ghi chú'),
+  ],
+);
+```
+
+App tự cài controller thì cài thêm `TsuLinkAccessControl` để có mục này; không cài ⇒ màn ẩn mục, không lỗi.
+
+### DPoP và JWS cho máy chủ sản phẩm
+
+```dart
+// Khoá P-256 của cài đặt này. Tốt nhất: cài DpopKey bằng kho khoá phần cứng (Keystore/Secure Enclave);
+// dự phòng: SoftwareDpopKey lưu trong kho BÍ MẬT của hệ điều hành (không phải shared_preferences).
+final dpop = DpopSigner(await SoftwareDpopKey.getOrCreate(secureStore));
+final api = TsuMindEntitlementsApi(client: client, accessToken: ..., installationId: ..., dpop: dpop);
+final repo = EntitlementsRepository(verifier: ..., store: store, fetchJws: api.fetch, dpop: dpop);
+
+// Gọi máy chủ sản phẩm nhận JWS làm thẻ (TsuMIND Sync đã ngừng từ v7.0.0): JWS > 23 giờ tự lấy mới; 401 stale ⇒ lấy mới, thử lại 1 lần.
+final url = Uri.parse('https://api.<san-pham>.${TsuMindEndpoints.domain}/v1/...');
+final res = await repo.sendWithServerJws(
+  (jws) async => client.get(url, headers: await repo.serverAuthHeaders(jws, 'GET', url)),
+);
+if (res == null) { /* chưa có JWS dùng được: hoãn tính năng cần máy chủ */ }
+else if (res.statusCode == 402) { /* pro_required: hiện màn Pro, không thử lại */ }
+```
+
+- Bản Google Play: `onSeePro` `MUST` mở Play Billing, `MUST NOT` mở trang thanh toán web (PRODUCT_POLICY 4.3).
+- Đăng xuất và xoá dữ liệu cục bộ: `repo.clear()` + `InstallationId.clear(store)`.
+- Mỗi lần khởi động (gọi lại vô hại): `removeLegacyLocalKeys(store)` - xoá khoá ProNotice cũ (PRODUCT_POLICY 7.3) và
+  `tsu.signin_reminder.*` của lời nhắc LG3 (AUTH_AND_ACCOUNT 14.4.2 điểm 6, từ v0.11.0).
+- Khoá lưu cục bộ: `tsu.installation_id`, `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.pro_expired.notified_until` (7.6), `tsu.pro_renewal.seen_pro_until` (nội bộ: thiết bị từng thấy Pro còn hạn);
+  kho bí mật: `tsu.dpop.key` (chỉ khi dùng `SoftwareDpopKey`).
+
+### Mục Tài khoản trong Cài đặt (từ v0.11.0, AUTH_AND_ACCOUNT 14.4)
+
+```dart
+TsuAccountTile(
+  state: session == null
+      ? (sessionExpired ? TsuAccountState.sessionExpired : TsuAccountState.signedOut)
+      : TsuAccountState.signedIn,
+  displayName: session?.name,
+  email: session?.email,
+  status: session?.status ?? TsuAccountStatus.active, // do IdP trả, KHÔNG tự suy luận
+  statusReason: session?.statusReason,
+  onAppeal: () => openInSystemBrowser(appealUrl),
+  onSignIn: startOidcInSystemBrowser, // PKCE S256 + state + nonce, KHÔNG WebView
+  onOpenAccountPage: () => openInSystemBrowser(accountPageUrl),
+  onOpenWhy: () => openInSystemBrowser(TsuAccountStrings.whyUrl),
+  onSignOut: signOut,
+  onDeleteAccount: requestAccountDeletion,
+)
+```
+
+- Chỉ đặt trong Cài đặt (hoặc sau biểu tượng người dùng). `MUST NOT` tự mở bất kỳ bề mặt mời đăng nhập nào (N1-N6).
+- Chức năng cần tài khoản (mua Pro, Ủng hộ, hồ sơ, báo cáo gắn tài khoản) gọi thẳng `startOidcInSystemBrowser` khi người
+  dùng bấm chức năng đó (14.4.2 điểm 2); app không dựng màn/hộp chọn lối vào (mục 2.1).
+
+### Màn đăng nhập thống nhất + quét QR (từ v0.4.0) - **ngừng dùng** từ v0.11.0
+
+> AUTH_AND_ACCOUNT 2.1 (bộ quy ước v9.0.0+): màn chọn lối vào chỉ cổng vẽ; app `MUST NOT` dùng `TsuSignInScreen`. Phần
+> dưới giữ cho app chưa gỡ.
+
+```dart
+TsuSignInScreen(
+  logo: Image.asset('assets/brand/logo.png'),
+  title: 'Chào mừng tới Quly Thu Chi',
+  tagline: 'Dữ liệu được mã hoá ngay trên thiết bị.',
+  primary: [googleOption, githubOption, tsumindEmailOption], // chỉ lối vào IdP đang bật
+  more: [passkeyOption],
+  lastUsedId: prefs.lastSignIn,
+  onScanToSignIn: () async {
+    final link = TsuXdLink.parse(await scanQr()); // null ⇒ "Mã QR này không phải của TsuMIND."
+    if (link != null) await openInSystemBrowser(link.uri); // rồi bắt đầu đăng nhập OIDC như thường
+  },
+  guestLabel: 'Dùng ngay, không cần tài khoản',
+  onGuest: startGuest,
+  onOpenTerms: () => launch(TsuMindEndpoints.terms),
+  onOpenPrivacy: () => launch('${TsuMindEndpoints.origin}/privacy'),
+);
+```
+
+### Xác nhận đăng nhập máy khác bằng QR - vai xác nhận Đ2 (từ v0.5.0)
+
+App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsumind.xd` (xin IdP
+cấp - phiếu điều phối) và app xin scope đó lúc đăng nhập. Từ 01/12/2026 IdP công bố `tsumind.entitlements`/`tsumind.xd`
+song song tên cũ `tsudev.*` tới TM11 (TMNC-EXCEPTION: tên scope do IdP quy định), cùng quyền; client có một tên xin được
+tên kia. App mới xin tên `tsumind.*`; JSON 403 vẫn trả tên cũ trong `scope`, `WWW-Authenticate` liệt kê cả hai.
+
+Từ v0.12.0 `TsuXdLink.parse` nhận đúng hai tiền tố viết cứng `TsuXdLink.hosts` - tên miền cũ và `tsumind.com`
+(CROSS_DEVICE_LOGIN 4.0, giai đoạn chuyển D-15), không phụ thuộc `--dart-define`; subdomain, cổng khác, host lạ bị từ chối.
+`TsuXdLink.host` ngừng dùng.
+
+```dart
+final link = TsuXdLink.parse(await scanQr());
+if (link == null) return showError('Mã QR này không phải của TsuMIND.');
+if (link.flow == TsuXdFlow.push) return openInSystemBrowser(link.uri); // Đ1: app là thiết bị mới
+Navigator.push(context, MaterialPageRoute(builder: (_) => TsuXdApproveScreen(
+  link: link,
+  approver: TsuXdApprover(accessToken: auth.freshAccessToken), // scope tsumind.xd
+  unlock: () => appLock.authenticate(reason: 'Xác nhận đăng nhập máy khác'), // BẮT BUỘC (T8)
+)));
+```
+
+`unlock` trả `true` chỉ khi người dùng mở khoá được (vd. `local_auth` hay khoá ứng dụng sẵn có). Gói không tự kéo
+`local_auth`.
 
 ### Thanh điều hướng không bị biểu tượng trắng (từ v0.3.0)
 

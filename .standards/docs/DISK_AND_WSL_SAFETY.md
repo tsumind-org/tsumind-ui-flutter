@@ -1,4 +1,4 @@
-# AN TOÀN Ổ ĐĨA, VHDX VÀ WSL - mọi sản phẩm và agent TsuMIND (v1.2.0)
+# AN TOÀN Ổ ĐĨA, VHDX VÀ WSL - mọi sản phẩm và agent TsuMIND (v1.3.0)
 
 > Bài học từ sự cố 27-28/11/2026 (phiếu `logs/handover/20261128-WR1_*`): `ext4.vhdx` của WSL bị hỏng sau một script thu nhỏ
 > VHDX chạy dở trên ổ `C:` còn 7% trống; 346 tệp giữ nguyên kích thước nhưng toàn byte 0, kể cả object git cũ hàng tháng.
@@ -7,7 +7,7 @@
 
 | Mục | Nội dung |
 | --- | --- |
-| **Phiên bản** | 1.2.0 (04/12/2026, bộ quy ước v13.32.0, chủ dự án 04/12/2026, phiếu `KN-0016`) |
+| **Phiên bản** | 1.3.0 (04/12/2026, bộ quy ước v13.36.0, chủ dự án chốt giao diện tmux tối giản 04/12/2026) |
 | **Áp dụng** | Mã mới và bản phát hành kế tiếp của sản phẩm có thao tác ghi lên ổ đĩa/phân vùng/VHDX; mọi phiên agent; mục 5, 6 cho mọi lập trình viên, agent và máy WSL |
 | **Liên quan** | `SECURITY_BASELINE.md` mục 12.2 (bí mật lúc lưu trữ), `AGENT_PROTOCOL.md` mục 6, `TESTING_QUALITY.md` |
 
@@ -129,6 +129,16 @@ Mỗi nguyên tắc D1-D4 sản phẩm đã cài `MUST` có test tích hợp tro
 2. Đóng phiên Claude Code đang rảnh (mỗi tiến trình `claude` khoảng 350 MB); việc dở đã chốt vào `PLAN.md`/`STATE.md` thì mở lại bằng
    `claude --continue`.
 3. Tiền tố tmux là `Ctrl+Space`; `Ctrl+B` để dành cho Claude Code.
+4. **Thanh trạng thái tối giản** (chủ dự án chốt 04/12/2026): không màu nền (dùng nền terminal), chữ xám mờ, chỉ phiên và cửa sổ đang
+   chọn có màu nhấn; đặt ở dưới cùng. Không báo "có chữ mới" (`monitor-activity off`) vì agent in liên tục là bình thường; chỉ báo **cần
+   người xem**: dấu ● vàng trên tab và số "● N cần xem" tính trên MỌI phiên, bật bởi chuông terminal hoặc `can-xem` (gọi từ sự kiện
+   `Notification`/`Stop` của Claude Code), tự gỡ khi chọn tới cửa sổ đó.
+5. **Bảo mật cấu hình tmux** (`MUST` cho bản gốc ở `scripts/terminal/tmux.conf`): chữ in ra trong khung là dữ liệu không tin cậy, nên
+   `set-clipboard external` (chương trình không tự ghi clipboard qua OSC 52), `allow-rename off` (không tự đặt tên cửa sổ giả dự án);
+   `MUST NOT` dùng trình quản lý plugin (TPM, oh-my-tmux) hay `run-shell` tải mã từ mạng. `allow-passthrough on` giữ cho thông báo của
+   Claude Code, chỉ khung đang hiện được chuyển mã ra terminal ngoài.
+6. Hai agent không chạy chung một repo: `da` hỏi lại khi đã có `claude` chạy trong repo đó ngoài tmux; việc chống giẫm chân vẫn là
+   worktree + `logs/LOCKS.md` (`AGENT_PROTOCOL.md`), tmux chỉ giúp nhìn thấy.
 
 ### 5.3. Cấu hình máy WSL (việc 👤 của chủ dự án, một lần mỗi máy)
 
@@ -195,6 +205,7 @@ Giữ bản build đang dùng cho nhánh hiện tại: xoá đi chỉ tốn th�
 
 | Phiên bản | Ngày | Thay đổi |
 | --- | --- | --- |
+| 1.3.0 | 04/12/2026 | Mục 5.2 điểm 4-6: thanh tmux tối giản, báo "cần xem" (`can-xem`), bảo mật cấu hình tmux, `da` chống trùng repo |
 | 1.2.0 | 04/12/2026 | Mục 6 "Dọn bản build và tệp lỗi thời" (chủ dự án, phiếu KN-0016) |
 | 1.1.1 | 04/12/2026 | Mục 5.3: `instanceIdleTimeout` nằm ở `[general]` (theo `.wslconfig` đã chạy đạt ở BG-0001) |
 | 1.1.0 | 04/12/2026 | Mục 5 "Terminal và tải máy": hàng đợi `nang`, tmux + `da`, cấu hình `.wslconfig`/linger (phiếu KN-0012, BG-0001) |
