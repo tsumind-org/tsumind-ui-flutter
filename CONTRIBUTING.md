@@ -2,8 +2,8 @@
 
 _Tiếng Việt: mọi đóng góp đều được chào đón. Bạn có thể viết issue và pull request bằng tiếng Việt hoặc tiếng Anh._
 
-`tsumind_ui` is the shared Flutter package of the TsuMIND apps: Pro / Supporter badges, the Pro notices, Pro themes and
-on-device entitlements from offline Ed25519 `.tsulic` licences. It makes no network calls (ADR-0008). See [README.md](README.md)
+`tsumind_ui` is the shared Flutter UI package of the TsuMIND apps: the support dialog, the external-link guard and the device-sync
+screen. It makes no internet requests (ADR-0008). See [README.md](README.md)
 for what each component does and [docs/adr/](docs/adr/) for the design decisions.
 
 ## Reporting bugs and requesting features
@@ -11,7 +11,7 @@ for what each component does and [docs/adr/](docs/adr/) for the design decisions
 - **Bug**: open an issue with the *Bug report* form: <https://github.com/tsumind-org/tsumind-ui-flutter/issues/new/choose>.
   Include the package version (git tag), Flutter version, platform and the steps to reproduce.
 - **Feature**: use the *Feature request* form. Behaviour that is fixed by the TsuMIND product policy (texts, timings of
-  the Pro notices) is changed in the standards first, then here.
+  the support and external-link dialogs) is changed in the standards first, then here.
 - **Security vulnerability**: never in a public issue - see [SECURITY.md](SECURITY.md) (private vulnerability
   reporting on the Security tab).
 
@@ -25,12 +25,11 @@ cd tsumind-ui-flutter
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test   # formatting
 flutter analyze --fatal-infos                               # static analysis, every lint is an error
-flutter test                                                # unit, widget, golden and fuzz tests
+flutter test                                                # unit, widget and golden tests
 ```
 
 Golden images only match on Linux with the Flutter version pinned in CI (`FLUTTER_VERSION` in
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml)). The fuzz tests use a fixed seed; run them with another seed
-using `flutter test --dart-define=FUZZ_SEED=<number> test/tsu_license_test.dart`.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ## Pull request requirements
 
@@ -39,13 +38,11 @@ Every change goes through a pull request into `main` (direct pushes are blocked)
 1. **One change per pull request**, with a description of what and why. Commit messages follow
    [Conventional Commits](https://www.conventionalcommits.org/) (`feat: ...`, `fix: ...`, `docs: ...`).
 2. **Tests**: every change in behaviour comes with tests in the same pull request. A bug fix comes with a regression
-   test that fails without the fix. Changes to the licence verifier also need a
-   negative test (tampered or malformed input is rejected).
+   test that fails without the fix. Changes to the URL allowlist also need a
+   negative test (a lookalike or malformed URL is rejected).
 3. **CI must be green**: formatting, `flutter analyze --fatal-infos` (strict-casts, strict-inference,
    strict-raw-types), all tests, gitleaks, and the TsuMIND standards check.
-4. **Cryptography**: use the published algorithms through `cryptography` only (Ed25519 / SHA-512, ADR-0002); never
-   implement a primitive yourself, never take keys from the licence itself, never log licence contents. No network
-   calls (ADR-0008): a change that adds one needs an ADR and an update of `network-egress.json`.
+4. **Cryptography**: this package contains none. Do not add any; channel encryption and pairing belong to `tsulink`.
 5. **Changelog**: user-visible changes get an entry in [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog, SemVer).
 6. Dependencies and GitHub Actions are pinned (pub lock ranges, Actions by commit SHA) and updated by Dependabot.
 

@@ -1,39 +1,32 @@
 # THREAT_MODEL.md - tsumind_ui (STRIDE)
 
-> Theo `LANGUAGE_SELECTION.md` mục 5.2 điểm 5. Cập nhật khi thêm tính năng chạm dữ liệu, mạng hay quyền. Lần sửa: 04/12/2026.
+> Theo `LANGUAGE_SELECTION.md` mục 5.2 điểm 5. Cập nhật khi thêm tính năng chạm dữ liệu, mạng hay quyền. Lần sửa: 17/12/2026 (bản 1.0.0).
 
 ## 1. Phạm vi và tài sản
 
-Gói Dart/Flutter nhúng trong app (qulythuchi, sound-db, ...). Không có máy chủ riêng, không xử lý dữ liệu D2+.
+Gói Dart/Flutter nhúng trong app. Không có máy chủ, không lưu dữ liệu riêng, không xử lý dữ liệu D2+.
 
 | Tài sản | Nơi ở | Mức |
 | --- | --- | --- |
-| Giấy phép `.tsulic` đã nhập (`lic_id`, `product`, `pro_until`) | kho cục bộ của app, khoá `tsu.licenses` | D1 |
-| Mốc nhắc gia hạn (`tsu.pro_expired.notified_until`, `tsu.pro_renewal.seen_pro_until`) | kho cục bộ | D0 |
-| Khoá công khai `tsu-lic-<năm>` | app ghim lúc dựng | công khai |
-| (tới bản MAJOR) JWS quyền lợi đệm, JWKS đệm, mã cài đặt | kho cục bộ | D1 |
+| Tên thiết bị đã ghép đôi, hiện trên màn đồng bộ | app + `tsulink` giữ; gói chỉ hiển thị | D1 |
+| Quyết định "rời app tới URL nào" | `TsuLinkPolicy` + modal xác nhận | - |
 
 ## 2. Ranh giới tin cậy
 
-1. **Chuỗi `.tsulic` người dùng nhập** (tệp, dán, QR) ⇒ `TsuLicenseVerifier`: đầu vào KHÔNG tin cậy duy nhất của gói.
-2. **Bản kê phiên bản** (`revoked_lic`): app kiểm chữ ký bản kê rồi mới truyền vào; gói tin danh sách app đưa.
-3. **Kho cục bộ**: người kiểm soát thiết bị sửa được; gói kiểm lại chữ ký mỗi lần đọc.
-4. **Mạng**: bản hiện hành (v0.14.0) còn ba đường cũ, chỉ chạy khi app tự gọi: JWS quyền lợi, JWKS, xác nhận đăng nhập máy khác
-   (`README.md`). Bản MAJOR kế tiếp (PR #40) gỡ hết ⇒ gói không gọi mạng (`network-egress.json`, ADR-0008).
+1. **URL truyền vào `showTsuOpenExternal`** có thể tới từ bản kê, tệp nhập hay QR: KHÔNG tin cậy.
+2. **Dữ liệu từ `TsuLinkController`** (tên thiết bị, mã QR, mã so khớp): xác thực và mã hoá là việc của `tsulink`; gói chỉ hiển thị.
 
 ## 3. STRIDE
 
 | Loại | Mối đe doạ | Biện pháp | Còn lại |
 | --- | --- | --- | --- |
-| S - Giả mạo | Tự ký `.tsulic` bằng khoá của mình | Khoá chọn theo `kid` CHỈ từ danh sách app ghim; không lấy khoá trong giấy phép; Ed25519 (RFC 8032) | Lộ khoá riêng ký giấy phép ⇒ chủ dự án xoay `kid` (khoá ở ngoài repo) |
-| T - Sửa đổi | Sửa `pro_until`/`product` trong giấy phép hoặc trong kho | Chữ ký trên byte `payload`; kiểm lại mỗi lần đọc; fuzz đột biến (`test/tsu_license_test.dart`) | - |
+| S - Giả mạo | URL nhìn giống `tsumind.com` (tên miền con giả, userinfo, IDN, `%74`) | Kiểm chuỗi gốc: chỉ ASCII, cấm `@`, `%` trong authority, `xn--`, so host theo nhãn; bảng ca ở `test/external_test.dart` | Chuyển hướng mở hoặc chiếm tên miền con trên `*.tsumind.com` - trách nhiệm repo website/hạ tầng |
+| T - Sửa đổi | Kiểm một URL nhưng mở URL khác | Mở đúng `Uri` mà `check` trả về; modal hiện đúng chuỗi sẽ mở | Trình duyệt/hệ điều hành ngoài phạm vi |
 | R - Chối bỏ | Không áp dụng: gói không ghi nhật ký hành vi người dùng | - | - |
-| I - Lộ thông tin | Log/ngoại lệ chứa nội dung giấy phép | `TsuLicenseException` chỉ mang mã lỗi + chi tiết ngắn; không log | App tự lo phần sao lưu kho |
-| D - Từ chối dịch vụ | Chuỗi rất dài/lồng sâu làm treo app | Tách phần cố định `a.b.kid`, base64url chặt, `jsonDecode` một lần; fuzz kiểm chỉ ném lỗi đã biết | Giới hạn độ dài do app đặt ở ô nhập |
-| E - Nâng quyền | Dùng giấy phép sản phẩm khác, giấy phép đã thu hồi | Kiểm `product`, `revoked_lic`, `v` | Người sửa mã app vượt được mọi kiểm phía thiết bị - chấp nhận (PRODUCT_POLICY 7.4: quyền lợi chỉ trên thiết bị đó) |
+| I - Lộ thông tin | URL chứa dữ liệu người dùng lọt vào log | Log khi từ chối chỉ có scheme + host, cắt 100 ký tự; URL đồng hành chỉ mang `app=<slug>` | - |
+| D - Từ chối dịch vụ | Màn đồng bộ để cổng nghe mở | Đóng khi rời màn, chạy nền, 10 phút không thao tác (có test) | - |
+| E - Nâng quyền | Scheme nguy hiểm (`intent:`, `javascript:`, `file:`, `data:`) | Danh sách scheme đóng: `https` và hai scheme cửa hàng khớp nguyên chuỗi | App gọi `launchUrl` trực tiếp thì vượt qua gói |
 
 ## 4. Định dạng và thuật toán
 
-- `.tsulic` mang `v` (phiên bản định dạng) và `kid` (khoá + năm); thuật toán cố định Ed25519/SHA-512, ghi ở ADR-0002 và
-  `templates/tsulic/` của bộ quy ước. Đổi thuật toán ⇒ tăng `v`, ADR mới.
-- Mã đọc dữ liệu không tin cậy viết bằng Dart (an toàn bộ nhớ) + fuzz; cảnh báo = lỗi (`flutter analyze --fatal-infos`, strict-casts/inference/raw-types).
+- Gói không định nghĩa định dạng tệp hay giao thức và không chứa mật mã. Mã viết bằng Dart; cảnh báo = lỗi (`flutter analyze --fatal-infos`).

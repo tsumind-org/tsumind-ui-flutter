@@ -1,13 +1,13 @@
 {
  "fields": {
   "name": "tsumind_ui (tsumind-ui-flutter)",
-  "description": "Shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, Pro themes and offline Ed25519 .tsulic licence verification; no network calls (AGPL-3.0).",
+  "description": "Shared Flutter UI package of the TsuMIND apps: support dialog, external-link allowlist with confirmation dialog, and a device-sync screen; no internet requests (AGPL-3.0).",
   "homepage_url": "https://github.com/tsumind-org/tsumind-ui-flutter"
  },
  "criteria": {
   "description_good": [
    "Met",
-   "README.md describes what the package does (shared Flutter package of the TsuMIND apps: Pro/Supporter badges, Pro notices, Pro themes and offline Ed25519 .tsulic licence verification, with no network calls), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
+   "README.md describes what the package does (support dialog, external-link guard, device-sync screen; no internet requests), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
   ],
   "interact": [
    "Met",
@@ -19,7 +19,7 @@
   ],
   "contribution_requirements": [
    "Met",
-   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), cryptography only through the cryptography library, no network calls without an ADR, CHANGELOG entry: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), no cryptographic code, CHANGELOG entry: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md"
   ],
   "floss_license": [
    "Met",
@@ -39,7 +39,7 @@
   ],
   "documentation_interface": [
    "Met",
-   "The public API is documented: README.md has a usage section for every component (badges, Pro notices, Pro purchase sheet, Pro themes, .tsulic licences) and every public class and method in lib/ has dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsumind_ui.dart"
+   "The public API is documented: README.md has a usage section for every component and the public classes in lib/ have dartdoc comments: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/lib/tsumind_ui.dart"
   ],
   "sites_https": [
    "Met",
@@ -135,11 +135,11 @@
   ],
   "build_floss_tools": [
    "Met",
-   "Flutter, Dart and all dependencies (cryptography, flutter_lints) are FLOSS."
+   "Flutter, Dart and all dependencies (qr, url_launcher, flutter_lints) are FLOSS."
   ],
   "test": [
    "Met",
-   "Automated test suite (flutter test): unit tests for the .tsulic verifier (RFC 8032 vectors and the shared standards vectors), licence store and Pro status, widget tests at narrow and wide sizes, light/dark golden tests and a fuzz test: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
+   "Automated test suite (flutter test): allowlist cases for external links, widget tests for the dialogs and the device-sync screen, light/dark golden tests: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
   ],
   "test_invocation": [
    "Met",
@@ -147,7 +147,7 @@
   ],
   "test_most": [
    "Met",
-   "Tests cover every public component: rejection cases of the licence verifier (unknown key, bad signature, unsupported version, invalid payload, wrong product, revoked, malformed), RFC 8032 Ed25519 vectors, policy timing of the Pro notices and their exact texts, badges and Pro themes: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
+   "Tests cover the public components: external-link allowlist (accepted and rejected URLs), confirmation dialog paths (cancel, Esc, back, open), support dialog including store builds, device-sync screen: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
   ],
   "test_continuous_integration": [
    "Met",
@@ -159,7 +159,7 @@
   ],
   "tests_are_added": [
    "Met",
-   "Recent changes add tests with the code, e.g. #48 (TsuLicenseVerifier with RFC 8032 vectors and a fuzz test) and #50 (TsuProStatus, TsuLicenseStore): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/tsu_license_test.dart"
+   "Recent changes add tests with the code, e.g. #61 (per-device write access) and the 1.0.0 external-link allowlist: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/external_test.dart"
   ],
   "tests_documented_added": [
    "Met",
@@ -179,27 +179,27 @@
   ],
   "know_secure_design": [
    "Met",
-   "The maintainer documented the security design: no network calls, licence keys chosen only from public keys pinned by the app (never from the licence), signature over the payload bytes, fail-closed to the free tier, trust boundary of the device: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/SECURITY.md (design: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/docs/adr/0002-thu-vien-ed25519-kiem-tsulic.md)"
+   "The maintainer documented the security design: hard-coded URL allowlist checked on the raw string, user confirmation before leaving the app, no internet requests: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/SECURITY.md (threat model: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/docs/THREAT_MODEL.md)"
   ],
   "know_common_errors": [
    "Met",
    "SECURITY.md and the tests address the common signed-token errors and their mitigations: keys taken from the token itself, signature over a re-encoded string instead of the signed bytes, unknown versions, wrong audience (product), revocation, malformed base64url, logging of licence contents: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/tsu_license_test.dart"
   ],
   "crypto_published": [
-   "Met",
-   "Only published algorithms: Ed25519 (RFC 8032) with SHA-512."
+   "N/A",
+   "The package contains no cryptographic code; channel encryption and pairing belong to the separate tsulink library."
   ],
   "crypto_call": [
-   "Met",
-   "No primitives are implemented in the project: Ed25519 and SHA-512 come from the cryptography library (pure Dart implementation, ADR-0002); CONTRIBUTING.md forbids home-made primitives: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/pubspec.yaml"
+   "N/A",
+   "The package contains no cryptographic code; channel encryption and pairing belong to the separate tsulink library."
   ],
   "crypto_floss": [
-   "Met",
-   "cryptography (Apache-2.0) and the Dart SDK are FLOSS."
+   "N/A",
+   "The package contains no cryptographic code; channel encryption and pairing belong to the separate tsulink library."
   ],
   "crypto_keylength": [
-   "Met",
-   "Ed25519 (about 128-bit security level, meets NIST minimums through 2030 and beyond)."
+   "N/A",
+   "The package contains no cryptographic code; channel encryption and pairing belong to the separate tsulink library."
   ],
   "crypto_working": [
    "Met",
@@ -247,7 +247,7 @@
   ],
   "static_analysis_common_vulnerabilities": [
    "Unmet",
-   "CodeQL has no Dart support, so no security-focused static analyzer covers the Dart code itself (CodeQL covers only the GitHub Actions workflows). Common vulnerability classes in the licence verifier are covered by negative tests and fuzzing instead."
+   "CodeQL has no Dart support, so no security-focused static analyzer covers the Dart code itself (CodeQL covers only the GitHub Actions workflows). The URL allowlist is covered by negative tests instead."
   ],
   "static_analysis_fixed": [
    "Met",
@@ -258,8 +258,8 @@
    "The Dart analyzer runs on every pull request and push; CodeQL on every push and pull request; Scorecard weekly."
   ],
   "dynamic_analysis": [
-   "Met",
-   "A seeded mutation fuzz test runs the .tsulic licence verifier (the only parser of untrusted input) on mutated licences in CI on every pull request, checking it only accepts the original licence or raises a known TsuLicenseException: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/tsu_license_test.dart"
+   "Unmet",
+   "No fuzzer or other dynamic analysis tool is run since 1.0.0 removed the only custom parser (the .tsulic verifier). URL checks are covered by negative unit tests."
   ],
   "dynamic_analysis_unsafe": [
    "N/A",
@@ -270,8 +270,8 @@
    "Tests run with assertions enabled (flutter test enables assert by default) and the verifier checks every input invariant at runtime."
   ],
   "dynamic_analysis_fixed": [
-   "Met",
-   "The fuzz tests have found no vulnerability; any finding would be fixed before release following SECURITY.md."
+   "N/A",
+   "No dynamic analysis tool is run."
   ]
  }
 }

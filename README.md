@@ -1,266 +1,95 @@
-# tsumind-ui-flutter - gói `tsumind_ui`
+# tsumind_ui
 
+[![CI](https://github.com/tsumind-org/tsumind-ui-flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsumind-ui-flutter/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsumind-ui-flutter/badge)](https://securityscorecards.dev/viewer/?uri=github.com/tsumind-org/tsumind-ui-flutter)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16948/badge)](https://www.bestpractices.dev/projects/16948)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsumind-ui-flutter/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind-ui-flutter)
 
-Thành phần dùng chung của hệ TsuMIND cho Flutter, viết một lần để mọi app Flutter (qulythuchi, tsuscan, sound-db,
-app-la-ban, lotus-share) dùng đúng một bản:
+Thành phần giao diện dùng chung của các app Flutter trong hệ TsuMIND. Gói không gọi mạng ngoài (ADR-0008) và chỉ có tiếng Việt (ADR-0021).
 
-| Thành phần | Theo | Việc |
+| Thành phần | Chuẩn | Việc |
 | --- | --- | --- |
-| `TsuBadge`, `TsuNameWithBadge` | PRODUCT_POLICY 4.2, `assets/badges/` | Huy hiệu Pro / Ủng hộ cạnh tên: 0,75 × dòng (16-20 px), shimmer 7 giây, tim đập khi rê/chạm, tắt khi Giảm chuyển động, nhãn đọc màn hình vi/en |
-| `ProRenewal*`, `maybeShowProRenewal` | PRODUCT_POLICY 7.6 | Nhắc gia hạn 7 ngày cuối (mỗi lần mở app) + báo hết kỳ một lần mỗi `pro_until`: chữ nguyên văn vi/en |
-| `ProPurchaseSheet`, `showProPurchaseSheet`, `ProBenefit` | PRODUCT_POLICY 3.7.3, 7.5 | Màn mua Pro: câu định vị nguyên văn → quyền lợi đang chạy thật (Q1-Q2) → điều khoản 7.5 + liên kết Chính sách thanh toán / Điều khoản → ô xác nhận KHÔNG chọn sẵn; nút mua vô hiệu tới khi đánh dấu; vi/en |
-| `TsuProTheme`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame` | PRODUCT_POLICY 3.7.1 (Q2), DESIGN_SYSTEM 1.3 | Chủ đề Pro: 5 chủ đề sinh từ `.standards/tokens/pro-themes.json` (Hổ phách, Chàm đêm, Rừng thông, Hoa đào, Than chì), gộp vào `ColorScheme` giữ màu chữ/lỗi; tương phản cao và hết Pro ⇒ về mặc định; bộ chọn Cài đặt → Giao diện (chưa Pro vẫn thấy mẫu, chỉ Mặc định chọn được + "Tìm hiểu TsuMIND Pro"); khung ảnh đại diện chuyển sắc |
-| `TsuLicenseVerifier`, `TsuLicense` | PRODUCT_POLICY 7.4, ADR-0002 | Kiểm giấy phép ngoại tuyến `.tsulic` (Ed25519, không mạng): khoá công khai do app ghim, `product`, `revoked_lic`; quyền Pro theo `isProActive(now)` |
-| `TsuLicenseStore`, `TsuProStatus`, `TsuProTerm` | PRODUCT_POLICY 3.6, 4.1, 7.4, 7.6; ADR-0008 | Quyền lợi trên thiết bị, không mạng: lưu `.tsulic` đã nhập, kiểm lại mỗi lần đọc, gộp với trạng thái cửa hàng; cấp `isPro` cho chủ đề Pro, `badge()` cho `TsuBadge`, `proUntil` cho `maybeShowProRenewal` |
-| `TsuMindEndpoints` | TSUMIND_MIGRATION P4-T01 | Liên kết trang chính sách (thanh toán, điều khoản) mở bằng trình duyệt; mặc định `tsumind.com`, đổi bằng `--dart-define=TSUMIND_DOMAIN` |
+| `TsuSupportButton`, `TsuSupportDialog`, `TsuSupport` | PRODUCT_POLICY 3.7, mẫu `UNG_HO_VA_MO_NGOAI_APP.md` | Nút "Đồng hành" + modal "Mời tác giả ly cà phê", chữ nguyên văn; bản dựng `play`/`appstore` không có nút |
+| `showTsuOpenExternal`, `TsuLinkPolicy` | PRODUCT_POLICY 3.9 | Lối ra ngoài app: danh sách trắng URL ghim trong mã + modal xác nhận, rồi mở bằng `url_launcher` |
+| `TsuLinkSyncScreen`, `TsuLinkController`, `TsuQrView` | LOCAL_SYNC mục 8, ADR-0003 | Màn "Đồng bộ thiết bị"; cài đặt bọc `tsulink` ở gói con `packages/tsumind_ui_link` |
+| `TsuNavColors` | ACCESSIBILITY | Màu thanh điều hướng đủ tương phản |
+| `TsuMindEndpoints` | NAMING_CONVENTION 3.4 | Tên miền của hệ, liên kết điều khoản |
+| `TsuKeyValueStore`, `removeLegacyLocalKeys` | - | Xoá dữ liệu cục bộ của tính năng đã bỏ (Pro, tài khoản, nhắc đăng nhập) |
 
-Gói **không gọi mạng** (ADR-0008, `network-egress.json`): không tài khoản, không máy chủ quyền lợi, không mã cài đặt.
+## Cài đặt
 
-Giấy phép: **AGPL-3.0-only** (như bộ hệ TsuMIND). Bộ quy ước: `.standards-version`.
-
-## Cài
-
-Không đăng pub.dev. Ghim tag trong `pubspec.yaml` của app:
+Ghim **SHA commit của thẻ** (`git ls-remote <repo> 'refs/tags/v1.0.0^{}'`), không ghim tên thẻ:
 
 ```yaml
 dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.17.0
+      ref: <SHA commit của v1.0.0>
 ```
 
-**Đổi tên từ `tsudev_ui` (v0.10.0, TM7):** gói nay là `tsumind_ui`; đổi khoá phụ thuộc + `import 'package:tsumind_ui/tsumind_ui.dart';`,
-`TsudevEntitlementsApi` → `TsuMindEntitlementsApi`. App chưa kịp đổi import ghim gói tương thích (chỉ re-export, bỏ ở TM11):
+Nâng từ 0.x: đọc mục 1.0.0 trong [CHANGELOG.md](CHANGELOG.md) (bản phá vỡ).
 
-```yaml
-  tsudev_ui:   # TMNC-EXCEPTION: gói tương thích tạm thời
-    git:
-      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.17.0
-      path: compat/tsudev_ui
-```
+## Nút "Đồng hành"
 
-## Dùng
+Chỉ đặt ở Cài đặt và màn Giới thiệu:
 
 ```dart
-import 'package:tsumind_ui/tsumind_ui.dart';
-
-// 1. Nối kho cài đặt của app (ví dụ shared_preferences) vào TsuKeyValueStore.
-final TsuKeyValueStore store = MyPrefsStore();
-
-// 2. Mỗi lần khởi động (gọi lại vô hại): xoá khoá của tính năng đã bỏ.
-await removeLegacyLocalKeys(store);
-
-// 3. Quyền lợi trên thiết bị từ `.tsulic` (PRODUCT_POLICY 7.4, ADR-0008). Không gọi mạng.
-final licenses = TsuLicenseStore(
-  verifier: TsuLicenseVerifier(
-    product: 'qulythuchi',
-    publicKeys: {'tsu-lic-2026': kLicensePublicKey},   // khoá công khai THẬT ghim lúc dựng, không dùng khoá mẫu
-  ),
-  store: store,
-);
-final revoked = manifest.revokedLic;                    // `revoked_lic` của bản kê phiên bản ĐÃ kiểm chữ ký, lưu gần nhất
-
-// Nhập từ tệp / chuỗi dán / QR: lỗi ⇒ TsuLicenseException, không lưu gì.
-await licenses.add(text, revokedIds: revoked);
-
-// Mỗi lần mở app. Cửa hàng (Play Billing) không cho ngày hết hạn phía app ⇒ activeNow (có Pro, không nhắc gia hạn).
-var status = await licenses.status(revokedIds: revoked);
-if (playHasActivePro) status = status.merge(const TsuProStatus.activeNow());
-final now = DateTime.now();
-
-// 4. Huy hiệu cạnh tên (tên tự cắt "…", huy hiệu giữ nguyên) và chủ đề Pro.
-TsuNameWithBadge(name: deviceName, badge: status.badge(now, display: savedBadgeChoice), style: titleStyle);
-final pro = tsuResolveProTheme(selectedId: savedThemeId, hasPro: status.isPro(now), highContrast: hc);
-
-// 5. Nhắc gia hạn / báo hết kỳ (7.6): MỘT controller cho cả tiến trình, nối vòng đời app.
-final renewal = ProRenewalController(store: store);
-final lifecycle = AppLifecycleListener(onStateChange: renewal.handleAppLifecycleState);
-await maybeShowProRenewal(context, controller: renewal, state: status, onRenew: openRenew);
-
-// 6. Màn mua Pro (3.7.3) - chỉ mở từ Cài đặt, Giới thiệu, hoặc nút của hộp thoại 7.6.
-if (await showProPurchaseSheet(
-  context,
-  benefits: {ProBenefit.badge, ProBenefit.proTheme},   // CHỈ quyền lợi đang chạy thật trong app
-  price: isPlayBuild ? playPrice : '490.000 ₫',          // web: giá đã gồm thuế; Play: giá cửa hàng trả về
-  onOpenPaymentPolicy: () => launchUrl(Uri.parse(TsuMindEndpoints.paymentPolicy)),
-  onOpenTerms: () => launchUrl(Uri.parse(TsuMindEndpoints.terms)),
-)) {
-  openBuy();
-}
+if (TsuSupport.enabled) const TsuSupportButton(ten: 'TsuFiles', slug: 'tsufiles'),
 ```
 
-- Lựa chọn hiện/ẩn huy hiệu (`savedBadgeChoice`, PRODUCT_POLICY 4.1) do app lưu cục bộ.
-- Khoá lưu cục bộ: `tsu.licenses` (danh sách chuỗi `.tsulic`).
-- Đường mạng (`network-egress.json`): phần `.tsulic` không dùng mạng. Gói chỉ còn ba đường cũ, chỉ chạy khi app tự gọi: lấy JWS quyền lợi,
-  tải JWKS, xác nhận đăng nhập máy khác. Cả ba ngoài E1-E5 (ADR-0008), sẽ gỡ ở bản MAJOR. App mới không gọi chúng.
+Bản Google Play / App Store dựng với `--dart-define=TSU_KENH=play` hoặc `appstore`. `TsuSupport.enabled` là hằng lúc biên dịch,
+nên `if` như trên bỏ nút và chuỗi khỏi bản dựng.
 
-### Màn "Đồng bộ thiết bị" (từ v0.15.0, LOCAL_SYNC.md mục 8, ADR-0003)
+## Mở liên kết ngoài app
 
-Màn chung cho mọi app có đồng bộ trong mạng nội bộ: máy này, danh sách thiết bị đã ghép đôi (nút **Đồng bộ** + tiến độ trên dòng),
-nút **Thêm thiết bị** (Hiện mã QR / Quét mã QR / So mã số), hộp thoại so 6 chữ số. Màn mở cổng đồng bộ khi hiện và đóng khi rời màn,
-khi app chạy nền hoặc sau 10 phút không thao tác (L4).
+Mọi lối ra ngoài app đi qua một hàm. URL truyền dạng **chuỗi gốc**: danh sách trắng phải kiểm trước khi `Uri.parse` chuẩn hoá nó.
 
-`tsumind_ui` chỉ có giao diện `TsuLinkController` (thuần Dart). App dùng plugin Dart `tsulink` thêm gói con cùng tag:
+```dart
+final opened = await showTsuOpenExternal(
+  context,
+  'https://files.tsumind.com/',
+  ten: 'TsuFiles',
+  dich: 'trang sản phẩm',
+);
+```
+
+Cho qua: `https` tới `tsumind.com` và `*.tsumind.com`. Trang cửa hàng của chính app cần khai mã:
+
+```dart
+const policy = TsuLinkPolicy(applicationId: 'com.tsumind.files', microsoftStoreId: '<mã Store>');
+await showTsuOpenExternal(context, 'market://details?id=com.tsumind.files',
+    ten: 'TsuFiles', dich: 'trang cửa hàng', policy: policy);
+```
+
+URL ngoài danh sách trắng: hàm trả `false`, không hiện modal, không mở. App không gọi `launchUrl` trực tiếp.
+Trên Android và iOS, app tự khai phần cấu hình mà [`url_launcher`](https://pub.dev/packages/url_launcher) yêu cầu.
+
+## Đồng bộ thiết bị
+
+`tsumind_ui` chỉ chứa giao diện và kiểu Dart thuần; app dùng plugin `tsulink` thêm gói con (cùng SHA):
 
 ```yaml
   tsumind_ui_link:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.17.0
-      path: packages/tsumind_ui_link   # kéo tsulink v0.12.0
+      ref: <SHA commit của v1.0.0>
+      path: packages/tsumind_ui_link
 ```
-
-Ghim theo SHA thay tên thẻ thì dùng SHA **commit** của thẻ (`git rev-parse v0.17.0^{}`), KHÔNG dùng SHA đối tượng thẻ
-(`git rev-parse v0.17.0`): `tsumind_ui` và `tsumind_ui_link` (phụ thuộc `path: ../..`) phải cùng một `ref`, lệch dạng SHA ⇒ pub báo xung đột.
 
 ```dart
-await RustLib.init();
-// Kho mã hoá (tsulink v0.12.0, ADR-0007): khoá 32 byte từ `generateStorageKey()`, cất trong kho khoá hệ điều hành.
-final node = await LinkNode.openEncrypted(
-    dataDir: dir, app: 'qulythuchi', alias: tenMay, schemaVersion: 3, identity: id, storageKey: khoaKho);
-Navigator.push(context, MaterialPageRoute(builder: (_) => TsuLinkSyncScreen(
-  controller: LinkNodeController(node: node, alias: tenMay),
-  scanQr: (ctx) => moManQuetQr(ctx), // camera của app; bỏ trống ⇒ ẩn "Quét mã QR"
-)));
+// Kho mã hoá của tsulink; khoá do app giữ trong kho bí mật của nền tảng.
+final node = await LinkNode.openEncrypted(/* ... */);
+Navigator.of(context).push(MaterialPageRoute<void>(
+  builder: (_) => TsuLinkSyncScreen(
+    controller: LinkNodeController(node: node /* ... */),
+    scanQr: scanWithYourCamera,
+    accessItems: const [TsuLinkAccessItem(id: 'so', label: 'Sổ thu chi')],
+  ),
+));
 ```
 
-App có lõi Rust riêng (liên kết crate `tsulink` thẳng) tự cài `TsuLinkController` và dùng cùng màn. Lỗi mang `TsuLinkException.code`
-khớp `LinkErrorCode` của `tsulink`.
-
-Quyền GHI theo thiết bị (từ v0.17.0, tsulink v0.12.0, ADR-0003 mục 5): `LinkNodeController` cài `TsuLinkAccessControl` ⇒ menu ⋮ của
-mỗi thiết bị có "Quyền của thiết bị" (Đọc và ghi / Chỉ đọc / Giới hạn). Muốn có "Giới hạn" thì khai mục chọn được bằng tên dễ hiểu:
-
-```dart
-TsuLinkSyncScreen(
-  controller: LinkNodeController(node: node, alias: tenMay),
-  accessItems: const [
-    TsuLinkAccessItem.table('giao_dich', 'Sổ thu chi'),
-    TsuLinkAccessItem.doc('ghi_chu', 'Ghi chú'),
-  ],
-);
-```
-
-App tự cài controller thì cài thêm `TsuLinkAccessControl` để có mục này; không cài ⇒ màn ẩn mục, không lỗi.
-
-### DPoP và JWS cho máy chủ sản phẩm
-
-```dart
-// Khoá P-256 của cài đặt này. Tốt nhất: cài DpopKey bằng kho khoá phần cứng (Keystore/Secure Enclave);
-// dự phòng: SoftwareDpopKey lưu trong kho BÍ MẬT của hệ điều hành (không phải shared_preferences).
-final dpop = DpopSigner(await SoftwareDpopKey.getOrCreate(secureStore));
-final api = TsuMindEntitlementsApi(client: client, accessToken: ..., installationId: ..., dpop: dpop);
-final repo = EntitlementsRepository(verifier: ..., store: store, fetchJws: api.fetch, dpop: dpop);
-
-// Gọi máy chủ sản phẩm nhận JWS làm thẻ (TsuMIND Sync đã ngừng từ v7.0.0): JWS > 23 giờ tự lấy mới; 401 stale ⇒ lấy mới, thử lại 1 lần.
-final url = Uri.parse('https://api.<san-pham>.${TsuMindEndpoints.domain}/v1/...');
-final res = await repo.sendWithServerJws(
-  (jws) async => client.get(url, headers: await repo.serverAuthHeaders(jws, 'GET', url)),
-);
-if (res == null) { /* chưa có JWS dùng được: hoãn tính năng cần máy chủ */ }
-else if (res.statusCode == 402) { /* pro_required: hiện màn Pro, không thử lại */ }
-```
-
-- Bản Google Play: `onSeePro` `MUST` mở Play Billing, `MUST NOT` mở trang thanh toán web (PRODUCT_POLICY 4.3).
-- Đăng xuất và xoá dữ liệu cục bộ: `repo.clear()` + `InstallationId.clear(store)`.
-- Mỗi lần khởi động (gọi lại vô hại): `removeLegacyLocalKeys(store)` - xoá khoá ProNotice cũ (PRODUCT_POLICY 7.3) và
-  `tsu.signin_reminder.*` của lời nhắc LG3 (AUTH_AND_ACCOUNT 14.4.2 điểm 6, từ v0.11.0).
-- Khoá lưu cục bộ: `tsu.installation_id`, `tsu.entitlements.jws`, `tsu.entitlements.jwks`, `tsu.pro_expired.notified_until` (7.6), `tsu.pro_renewal.seen_pro_until` (nội bộ: thiết bị từng thấy Pro còn hạn);
-  kho bí mật: `tsu.dpop.key` (chỉ khi dùng `SoftwareDpopKey`).
-
-### Mục Tài khoản trong Cài đặt (từ v0.11.0, AUTH_AND_ACCOUNT 14.4)
-
-```dart
-TsuAccountTile(
-  state: session == null
-      ? (sessionExpired ? TsuAccountState.sessionExpired : TsuAccountState.signedOut)
-      : TsuAccountState.signedIn,
-  displayName: session?.name,
-  email: session?.email,
-  status: session?.status ?? TsuAccountStatus.active, // do IdP trả, KHÔNG tự suy luận
-  statusReason: session?.statusReason,
-  onAppeal: () => openInSystemBrowser(appealUrl),
-  onSignIn: startOidcInSystemBrowser, // PKCE S256 + state + nonce, KHÔNG WebView
-  onOpenAccountPage: () => openInSystemBrowser(accountPageUrl),
-  onOpenWhy: () => openInSystemBrowser(TsuAccountStrings.whyUrl),
-  onSignOut: signOut,
-  onDeleteAccount: requestAccountDeletion,
-)
-```
-
-- Chỉ đặt trong Cài đặt (hoặc sau biểu tượng người dùng). `MUST NOT` tự mở bất kỳ bề mặt mời đăng nhập nào (N1-N6).
-- Chức năng cần tài khoản (mua Pro, Ủng hộ, hồ sơ, báo cáo gắn tài khoản) gọi thẳng `startOidcInSystemBrowser` khi người
-  dùng bấm chức năng đó (14.4.2 điểm 2); app không dựng màn/hộp chọn lối vào (mục 2.1).
-
-### Màn đăng nhập thống nhất + quét QR (từ v0.4.0) - **ngừng dùng** từ v0.11.0
-
-> AUTH_AND_ACCOUNT 2.1 (bộ quy ước v9.0.0+): màn chọn lối vào chỉ cổng vẽ; app `MUST NOT` dùng `TsuSignInScreen`. Phần
-> dưới giữ cho app chưa gỡ.
-
-```dart
-TsuSignInScreen(
-  logo: Image.asset('assets/brand/logo.png'),
-  title: 'Chào mừng tới Quly Thu Chi',
-  tagline: 'Dữ liệu được mã hoá ngay trên thiết bị.',
-  primary: [googleOption, githubOption, tsumindEmailOption], // chỉ lối vào IdP đang bật
-  more: [passkeyOption],
-  lastUsedId: prefs.lastSignIn,
-  onScanToSignIn: () async {
-    final link = TsuXdLink.parse(await scanQr()); // null ⇒ "Mã QR này không phải của TsuMIND."
-    if (link != null) await openInSystemBrowser(link.uri); // rồi bắt đầu đăng nhập OIDC như thường
-  },
-  guestLabel: 'Dùng ngay, không cần tài khoản',
-  onGuest: startGuest,
-  onOpenTerms: () => launch(TsuMindEndpoints.terms),
-  onOpenPrivacy: () => launch('${TsuMindEndpoints.origin}/privacy'),
-);
-```
-
-### Xác nhận đăng nhập máy khác bằng QR - vai xác nhận Đ2 (từ v0.5.0)
-
-App ĐÃ đăng nhập quét QR ở màn đăng nhập `TsuMindEndpoints.domain` trên máy tính. Client OIDC của app cần scope `tsumind.xd` (xin IdP
-cấp - phiếu điều phối) và app xin scope đó lúc đăng nhập. Từ 01/12/2026 IdP công bố `tsumind.entitlements`/`tsumind.xd`
-song song tên cũ `tsudev.*` tới TM11 (TMNC-EXCEPTION: tên scope do IdP quy định), cùng quyền; client có một tên xin được
-tên kia. App mới xin tên `tsumind.*`; JSON 403 vẫn trả tên cũ trong `scope`, `WWW-Authenticate` liệt kê cả hai.
-
-Từ v0.12.0 `TsuXdLink.parse` nhận đúng hai tiền tố viết cứng `TsuXdLink.hosts` - tên miền cũ và `tsumind.com`
-(CROSS_DEVICE_LOGIN 4.0, giai đoạn chuyển D-15), không phụ thuộc `--dart-define`; subdomain, cổng khác, host lạ bị từ chối.
-`TsuXdLink.host` ngừng dùng.
-
-```dart
-final link = TsuXdLink.parse(await scanQr());
-if (link == null) return showError('Mã QR này không phải của TsuMIND.');
-if (link.flow == TsuXdFlow.push) return openInSystemBrowser(link.uri); // Đ1: app là thiết bị mới
-Navigator.push(context, MaterialPageRoute(builder: (_) => TsuXdApproveScreen(
-  link: link,
-  approver: TsuXdApprover(accessToken: auth.freshAccessToken), // scope tsumind.xd
-  unlock: () => appLock.authenticate(reason: 'Xác nhận đăng nhập máy khác'), // BẮT BUỘC (T8)
-)));
-```
-
-`unlock` trả `true` chỉ khi người dùng mở khoá được (vd. `local_auth` hay khoá ứng dụng sẵn có). Gói không tự kéo
-`local_auth`.
-
-### Thanh điều hướng không bị biểu tượng trắng (từ v0.3.0)
-
-```dart
-final nav = TsuNavColors(
-  background: p.bgSurface,
-  indicator: p.primary.withValues(alpha: 0.14),
-  selected: p.primary,
-  unselected: p.iconNav,
-  selectedLabel: p.textPrimary,
-  unselectedLabel: p.textSecondary,
-); // ném ArgumentError nếu biểu tượng/nền < 3:1
-ThemeData(
-  colorScheme: tsuCompleteContainers(scheme, accent: p.primary, surface: p.bgSurface, onSurface: p.textPrimary),
-  navigationBarTheme: tsuNavigationBarTheme(nav),
-  navigationRailTheme: tsuNavigationRailTheme(nav),
-);
-```
+Màn mở cổng khi hiện, đóng khi rời màn, app chạy nền hoặc 10 phút không thao tác. Controller cài thêm `TsuLinkAccessControl`
+thì màn hiện quyền ghi theo thiết bị.
 
 ## Phát triển
 
@@ -268,35 +97,18 @@ ThemeData(
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --fatal-infos
-dart run scripts/gen_pro_themes.dart   # sinh lại chủ đề Pro sau khi sync bộ quy ước (test bắt lệch)
-flutter test                    # gồm golden Sáng/Tối, khổ hẹp/rộng và fuzz bộ kiểm `.tsulic`
+flutter test                                                  # gồm golden Sáng/Tối (Linux + Flutter ghim trong CI)
+flutter test --dart-define=TSU_KENH=play test/support_test.dart
 ```
-
-Golden chỉ khớp trên Linux với đúng Flutter ghim trong CI (`3.47.8`); phông Roboto lấy từ Flutter SDK lúc test.
-Quyết định thiết kế: [`docs/adr/0001-thu-vien-dung-chung-quyen-loi-huy-hieu.md`](docs/adr/0001-thu-vien-dung-chung-quyen-loi-huy-hieu.md).
-Báo lỗ hổng: [`SECURITY.md`](SECURITY.md). Đóng góp: [`CONTRIBUTING.md`](CONTRIBUTING.md). Hồ sơ OpenSSF Best
-Practices: [`docs/best-practices.json`](docs/best-practices.json).
 
 ## English summary
 
-`tsumind_ui` (formerly `tsudev_ui`) is the shared Flutter package of the TsuMIND apps (AGPL-3.0-only). It provides:
+`tsumind_ui` is the shared Flutter UI package of the TsuMIND apps:
 
-- **Badges** (`TsuBadge`, `TsuNameWithBadge`): Pro / Supporter badges next to a user name, light/dark, reduced-motion
-  aware, with screen reader labels in Vietnamese and English.
-- **Pro renewal** (`ProRenewal*`): the Pro renewal / expiry reminders, with the exact policy texts in Vietnamese and
-  English.
-- **Pro purchase sheet** (`ProPurchaseSheet`, `showProPurchaseSheet`): TsuMIND apps are free and projects labelled OPEN
-  publish their source code; Pro is an optional plan to support the author. The sheet shows the positioning sentence, the benefits that actually work in
-  the app, the 1-year non-renewing terms and an unticked confirmation box that enables the buy button.
-- **Pro themes** (`TsuProTheme`, `TsuProThemePicker`, `TsuProAvatarFrame`): the five Pro colour themes generated from
-  the standards' `pro-themes.json` (WCAG-checked), a Settings → Appearance picker and a gradient avatar frame. High
-  contrast always wins; without Pro the app keeps its default colours.
-- **On-device entitlements** (`TsuLicenseVerifier`, `TsuLicenseStore`, `TsuProStatus`): offline Ed25519 `.tsulic`
-  licences checked against public keys pinned by the app, merged with the store state. No network, no account, no
-  installation id (ADR-0008). The former JWS/JWKS, DPoP, installation id, cross-device sign-in and account tile were
-  removed in 1.0.0.
+- **Support entry** (`TsuSupportButton`): a voluntary "buy the author a coffee" button and dialog; absent from Play / App Store builds.
+- **External links** (`showTsuOpenExternal`, `TsuLinkPolicy`): a hard-coded URL allowlist checked on the raw string, plus a
+  confirmation dialog before the app opens anything outside itself.
+- **Device sync screen** (`TsuLinkSyncScreen`): pairing and syncing over the local network, backed by `tsulink` through the
+  `packages/tsumind_ui_link` sub-package.
 
-Install by pinning a git tag in the app's `pubspec.yaml` (see *Cài* above). Build and test with `flutter pub get`,
-`flutter analyze --fatal-infos` and `flutter test`; details in [CONTRIBUTING.md](CONTRIBUTING.md). Report
-vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Changes are listed in
-[CHANGELOG.md](CHANGELOG.md).
+The package makes no internet requests. User-facing text is Vietnamese only. Licence: see [LICENSE](LICENSE).
