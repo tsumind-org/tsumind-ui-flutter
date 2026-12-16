@@ -2,6 +2,12 @@
 /// Không gọi mạng ngoài (ADR-0008).
 library;
 
+export 'src/app_ui/tsu_app_bar.dart';
+export 'src/app_ui/tsu_app_ui_theme.dart';
+export 'src/app_ui/tsu_button.dart';
+export 'src/app_ui/tsu_dialog.dart';
+export 'src/app_ui/tsu_menu.dart';
+export 'src/app_ui/tsu_surfaces.dart';
 export 'src/device_sync/tsu_link_sync_screen.dart';
 export 'src/device_sync/tsu_link_sync_strings.dart';
 export 'src/device_sync/tsu_link_controller.dart';

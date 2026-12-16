@@ -4,6 +4,26 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [1.1.0] - 17/12/2026
+
+Bản MINOR (HD-0138, XD-0073): widget chuẩn giao diện app, `DESIGN_SYSTEM.md` mục 5.1 / ADR-0033. Không đổi API cũ.
+
+### Thêm
+
+- `TsuAppUiTheme` (`ThemeExtension`, `TsuAppUiTheme.fromColorScheme`), `TsuAppColors` (`tokens`, `fromPrimary`, `fromScheme`),
+  `TsuAppMetrics`. Màu chính nhận giá trị bất kỳ (màu hệ thống, tự chọn, OLED, Yaru): chữ trên nút tự chọn lại để đủ 4.5:1
+  ở mọi điểm của gradient (test quét 360 sắc độ).
+- `TsuButton` (chính gradient, phụ, nguy hiểm; `TsuButton.icon`; hover/nhấn/focus/vô hiệu) thay `FilledButton`.
+- `TsuCard` (nền đặc), `TsuGlass`, `TsuAppBar` (dùng ở `Scaffold.appBar`), `TsuDialog` (thay `AlertDialog`, `solidBody` cho thân có ô nhập),
+  `TsuPopupMenuButton` (thay `PopupMenuButton`), `TsuDropdown` (thay `DropdownButton`).
+- Nền đặc, không làm mờ khi `MediaQuery.highContrast` hoặc `TsuAppUiTheme.glassEffects == false` (công tắc "Hiệu ứng" của app).
+- Golden 2 sản phẩm (lotus, sounddb) x Sáng/Tối.
+
+### Giới hạn đã biết
+
+- Menu thả (`TsuPopupMenuButton`, `TsuDropdown`) dùng nền ĐẶC `bg-surface`: `PopupMenuButton` của Flutter không cho làm mờ nền sau menu
+  (mục 5.1 cho phép nền đặc khi không làm mờ được). Thanh đầu và hộp thoại có kính thật.
+
 ## [1.0.0] - 17/12/2026
 
 Bản MAJOR (XD-0074): gộp TM11, NB1, gỡ TsuMIND Pro (HD-0094, ADR-0030 bộ quy ước) và chữ "Đồng hành" (HD-0227, ADR-0038).

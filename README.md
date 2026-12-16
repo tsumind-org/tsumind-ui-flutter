@@ -64,6 +64,28 @@ await showTsuOpenExternal(context, 'market://details?id=com.tsumind.files',
 URL ngoài danh sách trắng: hàm trả `false`, không hiện modal, không mở. App không gọi `launchUrl` trực tiếp.
 Trên Android và iOS, app tự khai phần cấu hình mà [`url_launcher`](https://pub.dev/packages/url_launcher) yêu cầu.
 
+## Chuẩn giao diện app (`DESIGN_SYSTEM.md` mục 5.1)
+
+Repo app KHÔNG tự đặt gradient, bóng, độ mờ: dùng widget của gói. Gắn một lần vào theme:
+
+```dart
+final scheme = ColorScheme.fromSeed(seedColor: myColor, brightness: brightness);
+ThemeData(
+  colorScheme: scheme,
+  extensions: [TsuAppUiTheme.fromColorScheme(scheme, glassEffects: effectsOn)],
+);
+```
+
+| Thay | Bằng |
+| --- | --- |
+| `FilledButton`, `FilledButton.icon`, `OutlinedButton` | `TsuButton`, `TsuButton.icon` (`variant`: `primary`, `secondary`, `danger`) |
+| `AppBar` | `TsuAppBar` (kính; truyền logo + tên ở `title`) |
+| `AlertDialog` | `TsuDialog` (`title`/`content`/`actions` giữ nguyên; `solidBody: true` khi có ô nhập hoặc chữ màu trạng thái) |
+| `PopupMenuButton`, `DropdownButton` | `TsuPopupMenuButton`, `TsuDropdown` |
+| `Card` | `TsuCard` |
+
+`MediaQuery.highContrast` hoặc `glassEffects: false` ⇒ nền đặc, không làm mờ. Màu chính bất kỳ vẫn đủ tương phản chữ trên nút.
+
 ## Đồng bộ thiết bị
 
 `tsumind_ui` chỉ chứa giao diện và kiểu Dart thuần; app dùng plugin `tsulink` thêm gói con (cùng SHA):
