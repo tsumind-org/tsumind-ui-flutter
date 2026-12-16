@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0029
 - **Từ**: qulythuchi (phiên agent-qulythuchi, NB1c-2a) - **Đến**: tsumind-ui-flutter
 - **Thời điểm**: 08/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG
 - **Ưu tiên / hạn**: thấp - qulythuchi đang chạy bằng `dependency_overrides`
 - **AKB**: không
 
@@ -40,6 +40,6 @@ giữa hai bản ⇒ qulythuchi tạm dùng `dependency_overrides` (ADR-0027 m�
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: tsumind_ui_link 1.0.0 ghim tsulink v0.13.1 (5e44d6b). qulythuchi gỡ dependency_overrides khi nâng lên v1.0.0 (SHA a97d7c062fa7cc0ea007a4f42c0b3be8b4b12b91).
+- **Ngày**: 17/12/2026
+

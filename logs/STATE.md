@@ -21,6 +21,13 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 17/12/2026 - **Phase MJ1 xong, phát hành v1.0.0** (PR #40 gộp `a97d7c0`, SHA commit của thẻ `a97d7c062fa7cc0ea007a4f42c0b3be8b4b12b91`): gộp TM11, NB1, HD-0094 (gỡ Pro,
+  `TsuLinkPolicy`/`showTsuOpenExternal`/`TsuSupportDialog`), HD-0227 (chữ 'Đồng hành'), XD-0029 (tsulink v0.13.1), bộ quy ước v13.102.0.
+  Rà độc lập opus: không mục chặn; đã sửa NOTICE, siết mã cửa hàng, test đột biến. Phiếu HD gửi qulythuchi, sound-db, lotus-share.
+  Bước tiếp: **bước 2 XD-0074 = HD-0138** (widget MINOR, đầu vào: XD-0073 mục 2) - gõ /clear rồi 'tiếp HD-0138'. Chưa thử trên thiết bị thật:
+  url_launcher, dựng Android với tsulink v0.13.1 (việc của app đầu tiên nâng lên). 👤 tsuguard báo 1 phát hiện lịch sử là thẻ giả
+  `gitleaks:allow` ở test/dpop_test.dart (đã gỡ file, vẫn trong lịch sử) - chủ dự án quyết ghi ngoại lệ hay không.
+
 - 05/12/2026 - Phiếu **HD-0028 ĐÓNG** (phiên `sound-db-65`): sound-db lên `tsumind_ui` + `tsumind_ui_link` v0.17.0 (ghim commit `024666b`),
   `HistoryLinkController` cài `TsuLinkAccessControl`, sound-db PR #95 (Phase S6). Bài học của họ đưa vào README: ghim SHA commit của thẻ (`^{}`).
 

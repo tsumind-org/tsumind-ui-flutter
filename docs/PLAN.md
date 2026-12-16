@@ -57,7 +57,7 @@ Nghiệm thu: format + analyze + test xanh; cổng quy ước, `check-naming` ST
       Xong 01/12/2026: IdP deploy (tsumind PR #439 `1fb942d`, đo `scopes_supported` ở cả hai host có `tsumind.*`) ⇒ README +
       chú thích khuyến nghị `tsumind.entitlements`/`tsumind.xd`, tên cũ còn nhận tới TM11 (không đổi mã - thư viện không tự xin scope).
       04/12/2026: discovery `https://tsumind.com/oidc` trả issuer mới (phiếu `20261203-TM5B`); PR #41 đã cập nhật theo `main`. Còn chờ đo điều 3: authorize + PKCE bằng app mẫu ⇒ `iss` mới.
-- [ ] **TM11**: bỏ `compat/tsudev_ui`, `typedef TsudevEntitlementsApi`, getter `notTsudev` (bản MAJOR kế tiếp), khi mọi app
+- [x] **TM11** (xong ở v1.0.0, Phase MJ1): bỏ `compat/tsudev_ui`, `typedef TsudevEntitlementsApi`, getter `notTsudev` (bản MAJOR kế tiếp), khi mọi app
       Flutter đã chuyển `tsumind_ui`. Đo 01/12/2026: còn `qulythuchi`, `sound-db` (`tsudev_ui` v0.4.0) - phiếu `20261201-UIF2` ở hai repo đó.
       UIF2 `qulythuchi` xong 01/12/2026 (phiên `qulythuchi-fb`): ghim `tsumind_ui` v0.12.0, hết `tsudev_ui`/compat - PR qulythuchi#106
       (đã gộp). UIF2 `sound-db` xong 01/12/2026 (phiên `sound-db-77`): `tsumind_ui` v0.12.0, đã bỏ `TsuSignInScreen`
@@ -77,7 +77,7 @@ Kiểm kê 04/12/2026 (`package:http` trong `lib/`): `entitlements/entitlements_
 - [x] Chốt byte được ký theo phiếu HD-0008 (đóng 04/12/2026, bộ quy ước v13.32.0): giữ nguyên mã, thêm test vector chung.
 - [x] Huy hiệu, chủ đề Pro, nhắc gia hạn đọc quyền lợi từ `.tsulic`/cửa hàng thay JWS: `TsuProStatus`, `TsuLicenseStore`,
       `ProRenewal*` nhận `TsuProTerm` (04/12/2026). Play Billing phía app không có ngày hết hạn ⇒ `TsuProStatus.activeNow()`.
-- [ ] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
+- [x] Gỡ ba đường mạng trên + mã cài đặt + đăng nhập ở bản MAJOR, sau khi qulythuchi và sound-db chuyển xong (gửi phiếu `HD`).
       Đã gửi phiếu (04/12/2026, sau v0.14.0): qulythuchi `HD-0012`, sound-db `HD-0013`. CHỜ hai phiếu báo xong. Gỡ chung một bản MAJOR
       với TM11 (PR nháp #40) để app chỉ phải nâng một lần.
       Mã SẴN (04/12/2026) trên nhánh `feat/tm11-major` (PR nháp #40, đã rebase lên v0.14.0): gỡ JWS/JWKS/DPoP/`InstallationId`/XD/
@@ -115,11 +115,11 @@ Tiêu chí nghiệm thu: màn đủ 5 phần, cổng nghe đóng khi rời màn 
 ## Phase MJ1 - Bản MAJOR 1.0.0 (phiếu XD-0074 bước 1; gồm #40, HD-0094, HD-0227, XD-0029)
 
 - [x] Đưa `main` (v0.17.0) vào `feat/tm11-major`, gỡ xung đột, test xanh.
-- [ ] Đồng bộ bộ quy ước v13.102.0; rà sâu định kỳ (`gh-ra-quet.sh --sau --cong --ghi-nhat-ky`).
-- [ ] Gỡ Pro: huy hiệu, `.tsulic`, màn mua, chủ đề Pro, nhắc gia hạn, `cryptography`; `removeLegacyLocalKeys` xoá `tsu.pro_*`, `tsu.licenses`.
-- [ ] `TsuLinkPolicy`, `showTsuOpenExternal`, `TsuSupportDialog` + nút "Đồng hành" theo mẫu `UNG_HO_VA_MO_NGOAI_APP.md`; test đủ bảng ca mục 3 điểm 9, gồm bản dựng `play`.
-- [ ] `tsumind_ui_link` ghim `tsulink` v0.13.1 (`5e44d6b`, XD-0029).
-- [ ] README, CHANGELOG 1.0.0 (API đã gỡ + cách thay), AGENTS, ARCHITECTURE, THREAT_MODEL, SECURITY, `network-egress.json`.
-- [ ] CI xanh, rà độc lập (làn C), gộp #40, tag + Release `v1.0.0`; phiếu + nhắn lotus-share, qulythuchi, sound-db.
+- [x] Đồng bộ bộ quy ước v13.102.0; rà sâu định kỳ (`gh-ra-quet.sh --sau --cong --ghi-nhat-ky`).
+- [x] Gỡ Pro: huy hiệu, `.tsulic`, màn mua, chủ đề Pro, nhắc gia hạn, `cryptography`; `removeLegacyLocalKeys` xoá `tsu.pro_*`, `tsu.licenses`.
+- [x] `TsuLinkPolicy`, `showTsuOpenExternal`, `TsuSupportDialog` + nút "Đồng hành" theo mẫu `UNG_HO_VA_MO_NGOAI_APP.md`; test đủ bảng ca mục 3 điểm 9, gồm bản dựng `play`.
+- [x] `tsumind_ui_link` ghim `tsulink` v0.13.1 (`5e44d6b`, XD-0029).
+- [x] README, CHANGELOG 1.0.0 (API đã gỡ + cách thay), AGENTS, ARCHITECTURE, THREAT_MODEL, SECURITY, `network-egress.json`.
+- [x] CI xanh, rà độc lập (làn C), gộp #40, tag + Release `v1.0.0`; phiếu + nhắn lotus-share, qulythuchi, sound-db.
 
 Nghiệm thu: `pubspec.yaml` không còn `http`/`pointycastle`/`cryptography`; lệnh `git grep` ở mục 6 phiếu HD-0094 không còn kết quả trong mã; analyze + test + cổng xanh.

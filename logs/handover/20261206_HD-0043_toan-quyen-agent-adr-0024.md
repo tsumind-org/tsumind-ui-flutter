@@ -4,7 +4,7 @@
 - **Loại**: HD - đổi hợp đồng dùng chung
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: tsudev-ui-flutter
 - **Thời điểm**: 06/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG
 - **Ưu tiên / hạn**: vừa - làm trong phiên kế của repo
 
 ## 1. Bối cảnh
@@ -33,5 +33,5 @@ Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền 
 
 ## 4. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: Bản quy ước v13.102.0 đã đồng bộ (vượt v13.47.0). Không còn ghi chú chờ chủ dự án duyệt trong AGENTS.md. Dòng bản quyền: kiểm không còn 'tsu dev' trong LICENSE/NOTICE.
+- **Ngày**: 17/12/2026
