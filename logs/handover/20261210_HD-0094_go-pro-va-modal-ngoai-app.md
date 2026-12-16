@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0094
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, HD-0090 + HD-0091) - **Đến**: `tsumind-org/tsumind-ui-flutter`
 - **Thời điểm**: 02:30 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG
 - **Ưu tiên / hạn**: cao - gộp vào lần phát hành kế tiếp
 - **Phiếu liên quan**: HD-0090, HD-0091 (repo website chính gửi bộ quy ước), ADR-0030
 
@@ -55,6 +55,6 @@ app khác) qua modal xác nhận + danh sách trắng URL ghim trong mã. Không
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: Gỡ Pro (huy hiệu, .tsulic, màn mua, chủ đề Pro, nhắc gia hạn, cryptography); thêm TsuLinkPolicy, showTsuOpenExternal, TsuSupportDialog; test đủ bảng ca mục 3 điểm 9; v1.0.0. Mục website/tờ khai cửa hàng: không áp dụng (thư viện).
+- **Ngày**: 17/12/2026
+
