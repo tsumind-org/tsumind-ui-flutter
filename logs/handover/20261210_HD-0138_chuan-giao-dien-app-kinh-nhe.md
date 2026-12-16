@@ -4,7 +4,7 @@
 - **Loại**: HD (đổi hợp đồng dùng chung)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối) - **Đến**: `tsumind-org/tsumind-ui-flutter`
 - **Thời điểm**: 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG
 - **Ưu tiên / hạn**: cao - các app Flutter chờ widget này
 - **Phiếu liên quan**: HD-0136, [ADR-0033](https://github.com/tsumind-org/tsumind-standards/blob/main/docs/adr/0033-mau-duoc-trung-chuan-app-chung.md)
 
@@ -38,6 +38,6 @@ tối giản có bóng mềm, kính nhẹ và nút gradient dịu. Giữa hai ap
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: Đã dựng `TsuAppUiTheme`/`TsuAppColors`, `TsuButton` (+`.icon`, chính/phụ/nguy hiểm, đủ hover/nhấn/focus/vô hiệu), `TsuCard`, `TsuGlass`, `TsuAppBar`, `TsuDialog` (`solidBody`), `TsuPopupMenuButton`, `TsuDropdown`; nền đặc khi `MediaQuery.highContrast` hoặc `glassEffects:false`; golden lotus + sounddb x Sáng/Tối; test quét 360 sắc độ chứng minh chữ trên nút đủ 4.5:1. Phát hành v1.1.0 (PR #65, tag + Release, SHA commit của thẻ `6f54a2534767e65af472b9252e0a8628333ee312`). Mục 2 dòng 1 (đồng bộ quy ước): repo đã ở v13.102.0 >= 13.77.0; gói không đọc `design-tokens.json` lúc chạy mà chép giá trị khối `app` thành hằng số (không cần bộ sinh).
+- **Ngày**: 17/12/2026
+- **Ghi chú cho phiên gửi**: Menu thả (`PopupMenuButton`) nền ĐẶC vì Flutter không cho làm mờ nền sau menu - mục 5.1 cho phép; muốn kính thật cần tự dựng route menu (việc sau nếu chủ dự án yêu cầu). Chưa thử trên thiết bị thật. Chưa có `forced-colors`/`prefers-reduced-transparency` của hệ điều hành ngoài `highContrast`.

@@ -21,6 +21,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 17/12/2026 - **HD-0138 xong, phát hành v1.1.0** (PR #65 gộp `6f54a25`, SHA commit của thẻ `6f54a2534767e65af472b9252e0a8628333ee312`): widget chuẩn giao diện app
+  (`TsuButton`, `TsuCard`, `TsuGlass`, `TsuAppBar`, `TsuDialog`, `TsuPopupMenuButton`, `TsuDropdown`, `TsuAppUiTheme`), golden 2 sản phẩm x Sáng/Tối.
+  Đóng HD-0138, XD-0073, XD-0074. Phiếu HD gửi lotus-share. Giới hạn: menu thả nền đặc (Flutter không làm mờ nền sau `PopupMenuButton`).
+  Bước tiếp: app Flutter (lotus-share, qulythuchi, sound-db, tsuscan, app-la-ban) nâng ghim v1.1.0 - việc của phiên từng repo.
+
 - 17/12/2026 - **Phase MJ1 xong, phát hành v1.0.0** (PR #40 gộp `a97d7c0`, SHA commit của thẻ `a97d7c062fa7cc0ea007a4f42c0b3be8b4b12b91`): gộp TM11, NB1, HD-0094 (gỡ Pro,
   `TsuLinkPolicy`/`showTsuOpenExternal`/`TsuSupportDialog`), HD-0227 (chữ 'Đồng hành'), XD-0029 (tsulink v0.13.1), bộ quy ước v13.102.0.
   Rà độc lập opus: không mục chặn; đã sửa NOTICE, siết mã cửa hàng, test đột biến. Phiếu HD gửi qulythuchi, sound-db, lotus-share.
