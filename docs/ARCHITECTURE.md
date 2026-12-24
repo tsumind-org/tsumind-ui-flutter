@@ -39,4 +39,5 @@ Không áp dụng (thư viện). Tài liệu nằm ở `README.md` trên GitHub.
 
 ## Đường mạng (ADR-0008)
 
-Khai ở `network-egress.json` (`kind: library`, `update_hosts: []`). Phần `.tsulic` không dùng mạng.
+Khai ở `network-egress.json` (`kind: library`, `update_hosts: ["tsumind.com"]`). Chỉ gói con `packages/tsumind_update_gate` gọi mạng: GET bản kê
+phiên bản và chữ ký (E1), không gửi dữ liệu người dùng; `tsumind_ui` không gọi mạng (ADR-0004). Phần `.tsulic` không dùng mạng.

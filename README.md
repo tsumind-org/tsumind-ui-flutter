@@ -4,12 +4,13 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsumind-ui-flutter/badge)](https://securityscorecards.dev/viewer/?uri=github.com/tsumind-org/tsumind-ui-flutter)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16948/badge)](https://www.bestpractices.dev/projects/16948)
 
-Thành phần giao diện dùng chung của các app Flutter trong hệ TsuMIND. Gói không gọi mạng ngoài (ADR-0008) và chỉ có tiếng Việt (ADR-0021).
+Thành phần giao diện dùng chung của các app Flutter trong hệ TsuMIND. Gói `tsumind_ui` không gọi mạng ngoài (ADR-0008); riêng gói con `packages/tsumind_update_gate` tải bản kê phiên bản ở `tsumind.com` (E1) và chỉ có tiếng Việt (ADR-0021).
 
 | Thành phần | Chuẩn | Việc |
 | --- | --- | --- |
 | `showTsuOpenExternal`, `TsuLinkPolicy` | PRODUCT_POLICY 3.9 | Lối ra ngoài app: danh sách trắng URL ghim trong mã + modal xác nhận, rồi mở bằng `url_launcher` |
 | `TsuLinkSyncScreen`, `TsuLinkController`, `TsuQrView` | LOCAL_SYNC mục 8, ADR-0003 | Màn "Đồng bộ thiết bị"; cài đặt bọc `tsulink` ở gói con `packages/tsumind_ui_link` |
+| `TsuUpdateGate`, `TsuUpdateGateView` | APP_INTEGRITY 2.1, 2.2, ADR-0004 | Cổng bắt buộc cập nhật, ở gói con `packages/tsumind_update_gate` |
 | `TsuNavColors` | ACCESSIBILITY | Màu thanh điều hướng đủ tương phản |
 | `TsuMindEndpoints` | NAMING_CONVENTION 3.4 | Tên miền của hệ, liên kết điều khoản |
 | `TsuKeyValueStore`, `removeLegacyLocalKeys` | - | Xoá dữ liệu cục bộ của tính năng đã bỏ (Pro, tài khoản, nhắc đăng nhập) |
@@ -113,6 +114,32 @@ Navigator.of(context).push(MaterialPageRoute<void>(
 
 Màn mở cổng khi hiện, đóng khi rời màn, app chạy nền hoặc 10 phút không thao tác. Controller cài thêm `TsuLinkAccessControl`
 thì màn hiện quyền ghi theo thiết bị.
+
+## Cổng bắt buộc cập nhật
+
+Thêm gói con `tsumind_update_gate` (git, `path: packages/tsumind_update_gate`, cùng tag), rồi bọc app:
+
+```dart
+final gate = TsuUpdateGate(
+  product: 'qulythuchi', // mã trong bản kê
+  channel: 'github', // kênh biết lúc dựng
+  platform: 'android',
+  version: phienBanApp, // YY.M.DDNN, lấy từ gói cài
+  store: khoCaiDat, // TsuKeyValueStore của app
+);
+
+MaterialApp(
+  builder: (_, child) => TsuUpdateGateView(
+    gate: gate,
+    onUpdate: moTrangTai,
+    onExport: xuatDuLieu,
+    child: child!,
+  ),
+);
+```
+
+App khai `tsumind.com` ở `update_hosts` của `network-egress.json`. Màn khoá bằng mã PIN của app phải nằm TRÊN cổng này, để nút "Xuất dữ liệu"
+không vượt PIN.
 
 ## Phát triển
 

@@ -4,6 +4,15 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [2.1.0] - 25/12/2026
+
+### Thêm
+
+- Gói con `packages/tsumind_update_gate` 1.0.0 (ADR-0004): kiểm bản kê phiên bản có chữ ký và khoá app khi kênh của app có bản mới, đúng hai nút
+  "Cập nhật ngay" và "Xuất dữ liệu", không có nút bỏ qua (APP_INTEGRITY 2.2). `tsumind_ui` không đổi API và vẫn không gọi mạng.
+
+### Đổi
+
 - CI dựng bằng Flutter 3.50.3 (HD-0241). Import `flutter/material.dart` tạm bỏ qua cảnh báo lỗi thời; chuyển sang gói `material_ui` phải làm cùng lúc với mọi app dùng gói này.
 
 ## [2.0.0] - 24/12/2026

@@ -1,0 +1,23 @@
+# Cổng bắt buộc cập nhật (APP_INTEGRITY 2.1, 2.2). Tách khỏi tsumind_ui vì đây là phần duy nhất gọi mạng (E1: một GET bản kê).
+name: tsumind_update_gate
+description: >-
+  Đọc bản kê phiên bản có chữ ký của TsuMIND, khoá app bằng hộp thoại "Cần cập nhật ứng dụng" khi kênh của app có bản mới.
+version: 1.0.0
+repository: https://github.com/tsumind-org/tsumind-ui-flutter
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cryptography: ^2.7.0
+  tsumind_ui:
+    path: ../..
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

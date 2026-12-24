@@ -1,0 +1,190 @@
+import 'dart:async';
+
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tsumind_ui/tsumind_ui.dart' show TsuButton;
+import 'package:tsumind_update_gate/tsumind_update_gate.dart';
+
+import 'support.dart';
+
+void main() {
+  late NguoiKy k;
+  late TsuSignedManifest coMoi, khongMoi;
+  setUpAll(() async {
+    k = await NguoiKy.tao();
+    coMoi = await k.ky(
+      banKe({
+        'github': {'latest': '26.12.2501'},
+      }),
+    );
+    khongMoi = await k.ky(banKe({}));
+  });
+
+  var bamApp = 0;
+  Widget app(
+    TsuUpdateGate g, {
+    FutureOr<void> Function()? capNhat,
+    FutureOr<void> Function()? xuat,
+    DateTime Function()? now,
+  }) => MaterialApp(
+    builder: (_, child) => TsuUpdateGateView(
+      gate: g,
+      onUpdate: capNhat ?? () {},
+      onExport: xuat ?? () {},
+      now: now,
+      child: child!,
+    ),
+    home: Scaffold(
+      body: Align(
+        alignment: Alignment.topLeft,
+        child: TextButton(
+          autofocus: true,
+          onPressed: () => bamApp++,
+          child: const Text('Chức năng app'),
+        ),
+      ),
+    ),
+  );
+
+  Future<void> cho(WidgetTester t, TsuUpdateGate g) async {
+    await t.runAsync(g.check);
+    await t.pumpAndSettle();
+  }
+
+  setUp(() => bamApp = 0);
+
+  testWidgets('có bản mới: khoá, chỉ hai nút, không có nút bỏ qua', (t) async {
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.pumpWidget(app(g));
+    await cho(t, g);
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+    expect(
+      find.text(
+        'Đã có phiên bản 26.12.2501. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản 26.12.2401 '
+        'không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.',
+      ),
+      findsOneWidget,
+    );
+    final nut = t
+        .widgetList<TsuButton>(find.byType(TsuButton))
+        .map((b) => (b.child as Text).data);
+    expect(nut, unorderedEquals(['Cập nhật ngay', 'Xuất dữ liệu']));
+
+    // Chuột, bàn phím, phím Esc và nút Quay lại đều không mở lại được chức năng.
+    await t.tapAt(const Offset(30, 20));
+    await t.sendKeyEvent(LogicalKeyboardKey.escape);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    for (var i = 0; i < 6; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.tab);
+      await t.pump();
+      expect(
+        FocusManager.instance.primaryFocus?.context
+            ?.findAncestorWidgetOfExactType<TextButton>(),
+        isNull,
+      );
+    }
+    expect(bamApp, 0);
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+  });
+
+  testWidgets('trình đọc màn hình chỉ thấy hộp thoại', (t) async {
+    final h = t.ensureSemantics();
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.pumpWidget(app(g));
+    expect(find.semantics.byLabel('Chức năng app'), findsOneWidget);
+    await cho(t, g);
+    expect(find.semantics.byLabel('Chức năng app'), findsNothing);
+    expect(find.semantics.byLabel('Cập nhật ngay'), findsOneWidget);
+    h.dispose();
+  });
+
+  testWidgets('không có bản mới: app dùng bình thường', (t) async {
+    final g = cong(k, NguonGia(() async => khongMoi));
+    await t.pumpWidget(app(g));
+    await cho(t, g);
+    await t.tap(find.text('Chức năng app'));
+    expect((bamApp, find.text('Cập nhật ngay').evaluate().length), (1, 0));
+  });
+
+  testWidgets('hai nút gọi đúng việc; lỗi thì báo và cho thử lại', (t) async {
+    final goi = <String>[];
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.pumpWidget(
+      app(
+        g,
+        capNhat: () => goi.add('cập nhật'),
+        xuat: () {
+          goi.add('xuất');
+          throw StateError('ổ đầy');
+        },
+      ),
+    );
+    await cho(t, g);
+    await t.tap(find.text('Cập nhật ngay'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Xuất dữ liệu'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Chưa xuất được dữ liệu'), findsOneWidget);
+    await t.tap(find.text('Xuất dữ liệu'));
+    await t.pumpAndSettle();
+    expect(goi, ['cập nhật', 'xuất', 'xuất']);
+  });
+
+  testWidgets('kiểm lại sau 30 phút ở nền và mỗi 6 giờ', (t) async {
+    var luc = gio;
+    final n = NguonGia(() async => khongMoi);
+    final g = cong(k, n);
+    await t.pumpWidget(app(g, now: () => luc));
+    await cho(t, g);
+    Future<void> nen(Duration d) async {
+      for (final s in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ]) {
+        t.binding.handleAppLifecycleStateChanged(s);
+      }
+      luc = luc.add(d);
+      for (final s in [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        t.binding.handleAppLifecycleStateChanged(s);
+      }
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump();
+    }
+
+    final dau = n.luot;
+    await nen(const Duration(minutes: 29));
+    expect(n.luot, dau);
+    await nen(const Duration(minutes: 30));
+    expect(n.luot, dau + 1);
+    await t.pump(TsuUpdateGateView.recheckEvery);
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    expect(n.luot, dau + 2);
+  });
+
+  testWidgets('màn hẹp và chữ to gấp đôi không tràn', (t) async {
+    t.view.physicalSize = const Size(320, 480);
+    t.view.devicePixelRatio = 1;
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.pumpWidget(app(g));
+    await cho(t, g);
+    expect(t.takeException(), isNull);
+    await t.ensureVisible(find.text('Cập nhật ngay'));
+    await t.pumpAndSettle();
+    expect(find.text('Cập nhật ngay').hitTestable(), findsOneWidget);
+  });
+}
