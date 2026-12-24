@@ -66,7 +66,6 @@ jobs:
         run: |
           set -euo pipefail
           flutter test --coverage
-          flutter test --dart-define=TSU_KENH=play test/support_test.dart
       - name: Gói con packages/tsumind_ui_link (nối tsulink, ADR-0003)
         working-directory: packages/tsumind_ui_link
         run: |

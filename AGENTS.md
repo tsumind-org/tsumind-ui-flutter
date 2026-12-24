@@ -62,7 +62,7 @@ flutter test --update-goldens test/golden_test.dart   # khi đổi giao diện c
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `lib/src/support/`, `lib/src/external/` | phiên điều phối (chữ và danh sách trắng NGUYÊN VĂN mẫu `.standards/docs/templates/UNG_HO_VA_MO_NGOAI_APP.md`) |
+| `lib/src/external/` | phiên điều phối (chữ và danh sách trắng NGUYÊN VĂN mẫu `.standards/docs/templates/MO_NGOAI_APP.md`) |
 
 ### B.4. Điểm lệch chuẩn đã biết
 
@@ -72,6 +72,6 @@ flutter test --update-goldens test/golden_test.dart   # khi đổi giao diện c
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 
-- Chữ modal "Đồng hành", chữ modal xác nhận và danh sách trắng URL là HỢP ĐỒNG: nguồn là mẫu
-  `.standards/docs/templates/UNG_HO_VA_MO_NGOAI_APP.md`. Bộ quy ước đổi ⇒ đồng bộ `.standards` + sửa `lib/` trong cùng PR.
+- Chữ modal xác nhận và danh sách trắng URL là HỢP ĐỒNG: nguồn là mẫu
+  `.standards/docs/templates/MO_NGOAI_APP.md`. Bộ quy ước đổi ⇒ đồng bộ `.standards` + sửa `lib/` trong cùng PR.
 - Đổi API công khai ⇒ tăng phiên bản theo SemVer, ghi CHANGELOG, gắn tag; repo sản phẩm ghim tag.

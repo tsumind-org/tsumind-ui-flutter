@@ -12,7 +12,7 @@ Future<bool> _launchExternal(Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 
 /// Lối ra ngoài app DUY NHẤT của app TsuMIND: kiểm [url] bằng [policy], hỏi người dùng bằng modal xác nhận, rồi mới mở
-/// (PRODUCT_POLICY 3.9, mẫu `UNG_HO_VA_MO_NGOAI_APP.md` mục 3).
+/// (PRODUCT_POLICY 3.9, mẫu `MO_NGOAI_APP.md` mục 3).
 ///
 /// [ten] là tên sản phẩm hiển thị, [dich] là tên đích ("trang chủ", "trang sản phẩm"...). [url] nhận chuỗi gốc chứ không
 /// nhận `Uri` vì danh sách trắng phải kiểm trước khi phân tích.

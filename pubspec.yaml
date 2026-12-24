@@ -1,8 +1,8 @@
 name: tsumind_ui
 description: >-
-  Thành phần giao diện dùng chung của hệ TsuMIND cho Flutter: màn đồng bộ thiết bị, nút "Đồng hành",
+  Thành phần giao diện dùng chung của hệ TsuMIND cho Flutter: màn đồng bộ thiết bị,
   modal xác nhận trước khi mở liên kết ngoài app, widget chuẩn giao diện app (nút gradient, thẻ, kính mờ).
-version: 1.2.0
+version: 2.0.0
 repository: https://github.com/tsumind-org/tsumind-ui-flutter
 issue_tracker: https://github.com/tsumind-org/tsumind-ui-flutter/issues
 publish_to: none

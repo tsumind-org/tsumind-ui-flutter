@@ -13,7 +13,7 @@ void main() {
   for (final b in Brightness.values) {
     final name = b == Brightness.light ? 'sang' : 'toi';
 
-    testWidgets('Đồng hành + xác nhận mở ngoài app - $name', (tester) async {
+    testWidgets('Xác nhận mở ngoài app - $name', (tester) async {
       tester.view.physicalSize = const Size(400, 720);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -24,21 +24,25 @@ void main() {
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: ThemeData(brightness: b, fontFamily: 'Roboto'),
-            home: const Scaffold(
+            home: Scaffold(
               body: Center(
-                child: TsuSupportButton(ten: 'TsuFiles', slug: 'tsufiles'),
+                child: Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () => showTsuOpenExternal(
+                      context,
+                      'https://files.tsumind.com/',
+                      ten: 'TsuFiles',
+                      dich: 'trang sản phẩm',
+                    ),
+                    child: const Text('Trang sản phẩm'),
+                  ),
+                ),
               ),
             ),
           ),
         ),
       );
-      await tester.tap(find.text('Đồng hành'));
-      await tester.pumpAndSettle();
-      await expectLater(
-        find.byKey(key),
-        matchesGoldenFile('goldens/support_dialog_$name.png'),
-      );
-      await tester.tap(find.text('Mở trang đồng hành'));
+      await tester.tap(find.text('Trang sản phẩm'));
       await tester.pumpAndSettle();
       await expectLater(
         find.byKey(key),

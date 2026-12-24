@@ -8,7 +8,6 @@ Thành phần giao diện dùng chung của các app Flutter trong hệ TsuMIND.
 
 | Thành phần | Chuẩn | Việc |
 | --- | --- | --- |
-| `TsuSupportButton`, `TsuSupportDialog`, `TsuSupport` | PRODUCT_POLICY 3.7, mẫu `UNG_HO_VA_MO_NGOAI_APP.md` | Nút "Đồng hành" + modal "Mời tác giả ly cà phê", chữ nguyên văn; bản dựng `play`/`appstore` không có nút |
 | `showTsuOpenExternal`, `TsuLinkPolicy` | PRODUCT_POLICY 3.9 | Lối ra ngoài app: danh sách trắng URL ghim trong mã + modal xác nhận, rồi mở bằng `url_launcher` |
 | `TsuLinkSyncScreen`, `TsuLinkController`, `TsuQrView` | LOCAL_SYNC mục 8, ADR-0003 | Màn "Đồng bộ thiết bị"; cài đặt bọc `tsulink` ở gói con `packages/tsumind_ui_link` |
 | `TsuNavColors` | ACCESSIBILITY | Màu thanh điều hướng đủ tương phản |
@@ -28,17 +27,6 @@ dependencies:
 ```
 
 Nâng từ 0.x: đọc mục 1.0.0 trong [CHANGELOG.md](CHANGELOG.md) (bản phá vỡ).
-
-## Nút "Đồng hành"
-
-Chỉ đặt ở Cài đặt và màn Giới thiệu:
-
-```dart
-if (TsuSupport.enabled) const TsuSupportButton(ten: 'TsuFiles', slug: 'tsufiles'),
-```
-
-Bản Google Play / App Store dựng với `--dart-define=TSU_KENH=play` hoặc `appstore`. `TsuSupport.enabled` là hằng lúc biên dịch,
-nên `if` như trên bỏ nút và chuỗi khỏi bản dựng.
 
 ## Mở liên kết ngoài app
 
@@ -133,14 +121,12 @@ flutter pub get
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --fatal-infos
 flutter test                                                  # gồm golden Sáng/Tối (Linux + Flutter ghim trong CI)
-flutter test --dart-define=TSU_KENH=play test/support_test.dart
 ```
 
 ## English summary
 
 `tsumind_ui` is the shared Flutter UI package of the TsuMIND apps:
 
-- **Support entry** (`TsuSupportButton`): a voluntary "buy the author a coffee" button and dialog; absent from Play / App Store builds.
 - **External links** (`showTsuOpenExternal`, `TsuLinkPolicy`): a hard-coded URL allowlist checked on the raw string, plus a
   confirmation dialog before the app opens anything outside itself.
 - **Device sync screen** (`TsuLinkSyncScreen`): pairing and syncing over the local network, backed by `tsulink` through the

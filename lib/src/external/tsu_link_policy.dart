@@ -1,4 +1,4 @@
-/// Danh sách trắng URL được mở ra ngoài app, ghim trong mã (PRODUCT_POLICY 3.9, mẫu `UNG_HO_VA_MO_NGOAI_APP.md` mục 3).
+/// Danh sách trắng URL được mở ra ngoài app, ghim trong mã (PRODUCT_POLICY 3.9, mẫu `MO_NGOAI_APP.md` mục 3).
 ///
 /// Luôn kiểm trên CHUỖI GỐC: `Uri.parse` tự giải mã `%74` thành `t` và gộp `..`, nên một `Uri` đã phân tích không còn đủ
 /// thông tin để kiểm. [check] trả `Uri` đã phân tích; chỉ được mở `Uri` đó, không mở chuỗi gốc.

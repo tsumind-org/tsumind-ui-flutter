@@ -2,7 +2,7 @@
 
 _Tiếng Việt: mọi đóng góp đều được chào đón. Bạn có thể viết issue và pull request bằng tiếng Việt hoặc tiếng Anh._
 
-`tsumind_ui` is the shared Flutter UI package of the TsuMIND apps: the support dialog, the external-link guard and the device-sync
+`tsumind_ui` is the shared Flutter UI package of the TsuMIND apps: the external-link guard and the device-sync
 screen. It makes no internet requests (ADR-0008). See [README.md](README.md)
 for what each component does and [docs/adr/](docs/adr/) for the design decisions.
 
@@ -11,7 +11,7 @@ for what each component does and [docs/adr/](docs/adr/) for the design decisions
 - **Bug**: open an issue with the *Bug report* form: <https://github.com/tsumind-org/tsumind-ui-flutter/issues/new/choose>.
   Include the package version (git tag), Flutter version, platform and the steps to reproduce.
 - **Feature**: use the *Feature request* form. Behaviour that is fixed by the TsuMIND product policy (texts, timings of
-  the support and external-link dialogs) is changed in the standards first, then here.
+  the external-link dialog) is changed in the standards first, then here.
 - **Security vulnerability**: never in a public issue - see [SECURITY.md](SECURITY.md) (private vulnerability
   reporting on the Security tab).
 
