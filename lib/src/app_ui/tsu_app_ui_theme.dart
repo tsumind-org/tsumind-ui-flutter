@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../theme/tsu_nav_theme.dart' show tsuContrast;
