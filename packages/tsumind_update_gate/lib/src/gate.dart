@@ -42,12 +42,19 @@ class TsuUpdateGate extends ChangeNotifier {
   final DateTime Function() _now;
 
   TsuAppVersion? _required;
+
+  /// Bản kê tải được gần nhất: ghi kho lỗi (ổ đầy) thì lượt mất mạng sau vẫn không tụt về bản đệm cũ.
+  TsuSignedManifest? _last;
   Future<void>? _running;
   bool _disposed = false;
 
   /// Bản phải cập nhật lên; khác `null` là app đang bị khoá.
   TsuAppVersion? get requiredVersion => _required;
   bool get isLocked => _required != null;
+
+  /// Nút Quay lại khi đang khoá; `null` khi không khoá. Do `TsuUpdateGateView` đặt.
+  @internal
+  Future<bool> Function()? onBack;
 
   /// Kiểm một lượt. Gọi chồng thì dùng chung lượt đang chạy; không bao giờ ném lỗi.
   Future<void> check() =>
@@ -71,6 +78,7 @@ class TsuUpdateGate extends ChangeNotifier {
     final dung = moi ?? dem;
     if (dung != null) _apply(dung);
     if (moi == null) return;
+    _last = tai;
     try {
       await _store.write(
         cacheKey,
@@ -89,19 +97,32 @@ class TsuUpdateGate extends ChangeNotifier {
         keys: _keys,
       );
 
-  /// Bản đệm nằm ở chỗ người dùng ghi được nên phải kiểm lại chữ ký mỗi lần đọc.
+  /// Bản kê mới nhất trong hai chỗ đệm. Kho nằm ở chỗ người dùng ghi được, bản trong bộ nhớ thì có thể đã hết hạn: kiểm lại cả hai.
   Future<TsuVersionManifest?> _cached() async {
-    try {
-      final t = await _store.read(cacheKey);
-      if (t == null) return null;
-      final d = jsonDecode(t) as Map<String, Object?>;
-      return await _verify((
-        payload: base64.decode(d['p']! as String),
-        signature: d['s']! as String,
-      ));
-    } on Object {
-      return null;
+    TsuVersionManifest? moiNhat;
+    for (final doc in [_fromStore, () async => _last]) {
+      try {
+        final s = await doc();
+        if (s == null) continue;
+        final m = await _verify(s);
+        if (moiNhat == null || m.issuedAt.isAfter(moiNhat.issuedAt)) {
+          moiNhat = m;
+        }
+      } on Object {
+        continue;
+      }
     }
+    return moiNhat;
+  }
+
+  Future<TsuSignedManifest?> _fromStore() async {
+    final t = await _store.read(cacheKey);
+    if (t == null) return null;
+    final d = jsonDecode(t) as Map<String, Object?>;
+    return (
+      payload: base64.decode(d['p']! as String),
+      signature: d['s']! as String,
+    );
   }
 
   void _apply(TsuVersionManifest m) {

@@ -6,6 +6,17 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'gate.dart';
 
+/// Đưa nút Quay lại của Android vào lớp khoá khi app đang khoá: đóng hộp thoại đang mở, hoặc ẩn app ở màn gốc. Không có nó thì nút
+/// Quay lại đóng nhầm màn của app nằm dưới lớp khoá. Truyền vào `MaterialApp.router(backButtonDispatcher:)`.
+class TsuGateBackButtonDispatcher extends RootBackButtonDispatcher {
+  TsuGateBackButtonDispatcher(this.gate);
+  final TsuUpdateGate gate;
+
+  @override
+  Future<bool> invokeCallback(Future<bool> defaultValue) =>
+      gate.onBack?.call() ?? super.invokeCallback(defaultValue);
+}
+
 typedef TsuGateAction = FutureOr<void> Function(BuildContext context);
 
 /// Bọc toàn bộ giao diện app, đặt trong `MaterialApp.builder`.
@@ -48,6 +59,8 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
     with WidgetsBindingObserver {
   Timer? _timer;
   DateTime? _hiddenAt;
+  var _nav = GlobalKey<NavigatorState>();
+  String? _phu;
 
   @override
   void initState() {
@@ -61,6 +74,7 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    widget.gate.onBack = null;
     super.dispose();
   }
 
@@ -90,6 +104,14 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
     builder: (context, _) {
       final moi = widget.gate.requiredVersion;
       final khoa = moi != null && !widget.appLocked;
+      // Mỗi lần phủ lại là một Navigator mới, không giữ hộp thoại của lần trước.
+      if (_phu != (khoa ? moi.text : null)) {
+        _phu = khoa ? moi.text : null;
+        _nav = GlobalKey<NavigatorState>();
+      }
+      widget.gate.onBack = khoa
+          ? () async => await _nav.currentState?.maybePop() ?? false
+          : null;
       return Stack(
         fit: StackFit.expand,
         children: [
@@ -104,9 +126,9 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
           // Navigator riêng: hộp thoại của hai nút (hỏi mật khẩu, xác nhận mở trang) hiện TRÊN lớp khoá.
           if (khoa)
             ScaffoldMessenger(
-              key: ValueKey(moi.text),
               child: HeroControllerScope.none(
                 child: Navigator(
+                  key: _nav,
                   onGenerateRoute: (_) => PageRouteBuilder<void>(
                     pageBuilder: (_, _, _) => _LockedPage(
                       moi: moi.text,
@@ -164,6 +186,8 @@ class _LockedPageState extends State<_LockedPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    // Nền đặc cố định: theme của app có thể để nền Scaffold trong suốt.
+    backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 1),
     // Cả hộp thoại cuộn được: màn thấp với chữ to vẫn tới được hai nút.
     body: Center(child: SingleChildScrollView(child: _dialog(context))),
   );

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +8,21 @@ import 'package:tsumind_ui/tsumind_ui.dart' show TsuButton;
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 import 'support.dart';
+
+class _Duong extends RouterDelegate<Object>
+    with ChangeNotifier, PopNavigatorRouterDelegateMixin<Object> {
+  _Duong(this.navigatorKey);
+  @override
+  final GlobalKey<NavigatorState> navigatorKey;
+  @override
+  Widget build(BuildContext context) => Navigator(
+    key: navigatorKey,
+    onGenerateRoute: (_) =>
+        MaterialPageRoute<void>(builder: (_) => const Text('Màn gốc')),
+  );
+  @override
+  Future<void> setNewRoutePath(Object configuration) async {}
+}
 
 void main() {
   late NguoiKy k;
@@ -171,6 +188,48 @@ void main() {
     await t.tap(find.text('Cập nhật ngay'));
     await t.pumpAndSettle();
     expect(capNhat, 1);
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+  });
+
+  testWidgets('nút Quay lại đóng hộp thoại của lớp khoá, không đụng app', (
+    t,
+  ) async {
+    final g = cong(k, NguonGia(() async => coMoi));
+    final appNav = GlobalKey<NavigatorState>();
+    await t.pumpWidget(
+      MaterialApp.router(
+        theme: ThemeData(scaffoldBackgroundColor: Colors.transparent),
+        backButtonDispatcher: TsuGateBackButtonDispatcher(g),
+        routerDelegate: _Duong(appNav),
+        builder: (_, child) => TsuUpdateGateView(
+          gate: g,
+          onUpdate: (_) {},
+          onExport: (c) => showDialog<void>(
+            context: c,
+            builder: (_) => const Text('Hỏi mật khẩu'),
+          ),
+          child: child!,
+        ),
+      ),
+    );
+    unawaited(
+      appNav.currentState!.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('Biểu mẫu dở')),
+      ),
+    );
+    await cho(t, g);
+    expect(
+      t.widget<Scaffold>(find.byType(Scaffold).last).backgroundColor!.a,
+      1,
+    );
+    await t.tap(find.text('Xuất dữ liệu'));
+    await t.pumpAndSettle();
+    expect(await t.binding.handlePopRoute(), isTrue);
+    await t.pumpAndSettle();
+    expect(find.text('Hỏi mật khẩu'), findsNothing);
+    expect(appNav.currentState!.canPop(), isTrue);
+    expect(await t.binding.handlePopRoute(), isFalse, reason: 'ẩn app');
+    expect(appNav.currentState!.canPop(), isTrue);
     expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
   });
 

@@ -8,6 +8,15 @@ import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 import 'support.dart';
 
+class _KhoHong extends InMemoryKeyValueStore {
+  bool hong = false;
+  @override
+  Future<void> write(String key, String value) async {
+    if (hong) throw const FileSystemException('ổ đầy');
+    return super.write(key, value);
+  }
+}
+
 void main() {
   late NguoiKy k;
   setUpAll(() async => k = await NguoiKy.tao());
@@ -310,6 +319,20 @@ void main() {
       await cong(k, NguonGia(() => k.ky(banKe(moi))), kho: kho).check();
       final cu = banKe({}, luc: gio.subtract(const Duration(hours: 5)));
       final g = cong(k, NguonGia(() => k.ky(cu)), kho: kho);
+      await g.check();
+      expect(g.isLocked, isTrue);
+    });
+    test('ghi đệm lỗi rồi mất mạng: không tụt về bản đệm cũ', () async {
+      final kho = _KhoHong();
+      final cu = await k.ky(
+        banKe({}, luc: gio.subtract(const Duration(hours: 5))),
+      );
+      await cong(k, NguonGia(() async => cu), kho: kho).check();
+      kho.hong = true;
+      final n = NguonGia(() => k.ky(banKe(moi)));
+      final g = cong(k, n, kho: kho);
+      await g.check();
+      n.tra = matMang;
       await g.check();
       expect(g.isLocked, isTrue);
     });

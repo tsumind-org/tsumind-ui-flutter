@@ -142,6 +142,8 @@ MaterialApp(
 App khai `tsumind.com` ở `update_hosts` của `network-egress.json`.
 
 - App có màn khoá PIN đặt `appLocked: true` khi màn đó đang hiện, để nút "Xuất dữ liệu" không vượt PIN.
+- App dùng `MaterialApp.router` truyền `backButtonDispatcher: TsuGateBackButtonDispatcher(gate)`, để nút Quay lại của Android tác động vào lớp
+  khoá chứ không đóng màn đang mở của app phía dưới.
 - Phiên bản sai khuôn (`v26.12.2401`, `26.12.2401+7`) làm cổng tắt: test phát hành của app `MUST` kiểm `gate.isActive`.
 - App tự vẽ thanh tiêu đề thì đặt thanh đó NGOÀI cổng, để vẫn thu nhỏ và đóng được cửa sổ.
 - App có dịch vụ nền thì nghe `gate` (là `ChangeNotifier`) và dừng dịch vụ khi `gate.isLocked`.
