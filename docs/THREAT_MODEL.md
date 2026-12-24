@@ -23,7 +23,7 @@ Gói Dart/Flutter nhúng trong app. Không có máy chủ, không lưu dữ li�
 | S - Giả mạo | URL nhìn giống `tsumind.com` (tên miền con giả, userinfo, IDN, `%74`) | Kiểm chuỗi gốc: chỉ ASCII, cấm `@`, `%` trong authority, `xn--`, so host theo nhãn; bảng ca ở `test/external_test.dart` | Chuyển hướng mở hoặc chiếm tên miền con trên `*.tsumind.com` - trách nhiệm repo website/hạ tầng |
 | T - Sửa đổi | Kiểm một URL nhưng mở URL khác | Mở đúng `Uri` mà `check` trả về; modal hiện đúng chuỗi sẽ mở | Trình duyệt/hệ điều hành ngoài phạm vi |
 | R - Chối bỏ | Không áp dụng: gói không ghi nhật ký hành vi người dùng | - | - |
-| I - Lộ thông tin | URL chứa dữ liệu người dùng lọt vào log | Log khi từ chối chỉ có scheme + host, cắt 100 ký tự; URL đồng hành chỉ mang `app=<slug>` | - |
+| I - Lộ thông tin | URL chứa dữ liệu người dùng lọt vào log | Log khi từ chối chỉ có scheme + host, cắt 100 ký tự | - |
 | D - Từ chối dịch vụ | Màn đồng bộ để cổng nghe mở | Đóng khi rời màn, chạy nền, 10 phút không thao tác (có test) | - |
 | E - Nâng quyền | Scheme nguy hiểm (`intent:`, `javascript:`, `file:`, `data:`) | Danh sách scheme đóng: `https` và hai scheme cửa hàng khớp nguyên chuỗi | App gọi `launchUrl` trực tiếp thì vượt qua gói |
 

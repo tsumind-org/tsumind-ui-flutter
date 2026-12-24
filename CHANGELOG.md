@@ -4,6 +4,19 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [2.0.0] - 24/12/2026
+
+Bản MAJOR: gỡ API theo ADR-0047 của bộ quy ước (không donate, ủng hộ, đồng hành).
+
+### Gỡ
+
+- `TsuSupportButton`, `TsuSupportDialog`, `TsuSupport` và cờ dựng `TSU_KENH`. Không app nào của hệ đang dùng. App còn gọi thì xoá lối vào đó, không thay bằng gì.
+
+### Đổi
+
+- Mẫu hợp đồng của modal mở ra ngoài app đổi tên thành `MO_NGOAI_APP.md`; hành vi và danh sách trắng giữ nguyên.
+- Đồng bộ bộ quy ước `v13.144.0`.
+
 ## [1.2.0] - 17/12/2026
 
 Bản MINOR (HD9R): huy hiệu "bản cũ", `APP_INTEGRITY.md` mục 2.6. Không đổi API cũ.

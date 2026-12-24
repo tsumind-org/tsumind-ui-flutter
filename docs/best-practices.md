@@ -6,7 +6,7 @@ Tổng: 61 Met, 5 N/A, 1 Unmet.
 
 | Tiêu chí | Trạng thái | Bằng chứng (English, as submitted) |
 | --- | --- | --- |
-| `description_good` | Met | README.md describes what the package does (support dialog, external-link guard, device-sync screen; no internet requests), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md |
+| `description_good` | Met | README.md describes what the package does (external-link guard, device-sync screen; no internet requests), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md |
 | `interact` | Met | README.md and CONTRIBUTING.md explain how to obtain the source, build and test it, report bugs, request features (issue forms) and contribute: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
 | `contribution` | Met | CONTRIBUTING.md explains the contribution process: pull requests into main (direct pushes are blocked by a ruleset), reviewed and squash-merged: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
 | `contribution_requirements` | Met | CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change (regression and negative tests), green CI (format, strict analyzer, tests, gitleaks), no cryptographic code, CHANGELOG entry: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
@@ -41,7 +41,7 @@ Tổng: 61 Met, 5 N/A, 1 Unmet.
 | `build_floss_tools` | Met | Flutter, Dart and all dependencies (qr, url_launcher, flutter_lints) are FLOSS. |
 | `test` | Met | Automated test suite (flutter test): allowlist cases for external links, widget tests for the dialogs and the device-sync screen, light/dark golden tests: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test |
 | `test_invocation` | Met | Standard invocation: flutter test (documented in README.md and CONTRIBUTING.md): https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
-| `test_most` | Met | Tests cover the public components: external-link allowlist (accepted and rejected URLs), confirmation dialog paths (cancel, Esc, back, open), support dialog including store builds, device-sync screen: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test |
+| `test_most` | Met | Tests cover the public components: external-link allowlist (accepted and rejected URLs), confirmation dialog paths (cancel, Esc, back, open), device-sync screen: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test |
 | `test_continuous_integration` | Met | GitHub Actions runs formatting, the strict analyzer and the full test suite with coverage on every pull request and push to main: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/.github/workflows/ci.yml |
 | `test_policy` | Met | CONTRIBUTING.md: every change in behaviour comes with tests in the same pull request; a bug fix comes with a regression test; security-relevant changes need a negative test: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/CONTRIBUTING.md |
 | `tests_are_added` | Met | Recent changes add tests with the code, e.g. #61 (per-device write access) and the 1.0.0 external-link allowlist: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/test/external_test.dart |

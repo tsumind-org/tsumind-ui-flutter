@@ -16,7 +16,6 @@ export 'src/endpoints/tsu_mind_endpoints.dart';
 export 'src/external/tsu_link_policy.dart';
 export 'src/external/tsu_open_external.dart';
 export 'src/storage/key_value_store.dart';
-export 'src/support/tsu_support.dart';
 export 'src/theme/tsu_nav_theme.dart';
 export 'src/update_badge/tsu_update_badge.dart';
 export 'src/update_badge/tsu_version_lag.dart';

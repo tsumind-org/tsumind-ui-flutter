@@ -9,7 +9,6 @@ Gói Dart/Flutter dùng chung của các app TsuMIND, ghim qua git. Không có m
 | --- | --- |
 | `device_sync/` | Màn "Đồng bộ thiết bị" (LOCAL_SYNC mục 8, ADR-0003) |
 | `external/` | Danh sách trắng URL + modal xác nhận mở ngoài app (PRODUCT_POLICY 3.9) |
-| `support/` | Nút "Đồng hành" + modal (PRODUCT_POLICY 3.7) |
 | `theme/` | Thanh điều hướng đủ tương phản |
 | `storage/` | Giao diện kho khoá-giá trị, xoá khoá của tính năng đã bỏ |
 | `endpoints/` | Tên miền của hệ, liên kết điều khoản |

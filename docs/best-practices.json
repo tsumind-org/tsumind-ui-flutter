@@ -1,13 +1,13 @@
 {
  "fields": {
   "name": "tsumind_ui (tsumind-ui-flutter)",
-  "description": "Shared Flutter UI package of the TsuMIND apps: support dialog, external-link allowlist with confirmation dialog, and a device-sync screen; no internet requests (AGPL-3.0).",
+  "description": "Shared Flutter UI package of the TsuMIND apps: external-link allowlist with confirmation dialog, and a device-sync screen; no internet requests (AGPL-3.0).",
   "homepage_url": "https://github.com/tsumind-org/tsumind-ui-flutter"
  },
  "criteria": {
   "description_good": [
    "Met",
-   "README.md describes what the package does (support dialog, external-link guard, device-sync screen; no internet requests), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
+   "README.md describes what the package does (external-link guard, device-sync screen; no internet requests), with an English summary: https://github.com/tsumind-org/tsumind-ui-flutter/blob/main/README.md"
   ],
   "interact": [
    "Met",
@@ -147,7 +147,7 @@
   ],
   "test_most": [
    "Met",
-   "Tests cover the public components: external-link allowlist (accepted and rejected URLs), confirmation dialog paths (cancel, Esc, back, open), support dialog including store builds, device-sync screen: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
+   "Tests cover the public components: external-link allowlist (accepted and rejected URLs), confirmation dialog paths (cancel, Esc, back, open), device-sync screen: https://github.com/tsumind-org/tsumind-ui-flutter/tree/main/test"
   ],
   "test_continuous_integration": [
    "Met",

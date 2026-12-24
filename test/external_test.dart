@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tsumind_ui/tsumind_ui.dart';
 
-/// Bảng ca của mẫu `UNG_HO_VA_MO_NGOAI_APP.md` mục 3 điểm 9, cộng ca của riêng gói.
+/// Bảng ca của mẫu `MO_NGOAI_APP.md` mục 3 điểm 9, cộng ca của riêng gói.
 void main() {
   _propertyTests();
   const policy = TsuLinkPolicy(
@@ -13,7 +13,7 @@ void main() {
 
   group('danh sách trắng', () {
     for (final url in [
-      'https://tsumind.com/ung-ho?app=x',
+      'https://tsumind.com/hop-tac/x?a=1',
       'HTTPS://TSUMIND.COM/',
       'https://files.tsumind.com/',
       'https://tsumind.com:443/',
@@ -197,7 +197,7 @@ void _propertyTests() {
   );
   test('đột biến (seed cố định): đã qua thì đúng đích và ổn định', () {
     final seeds = [
-      'https://tsumind.com/ung-ho?app=x',
+      'https://tsumind.com/hop-tac/x?a=1',
       'market://details?id=com.tsumind.files',
       'https://play.google.com/store/apps/details?id=com.tsumind.files',
       'ms-windows-store://pdp/?productid=9NBLGGH4NNS1',
