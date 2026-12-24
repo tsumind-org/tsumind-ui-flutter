@@ -23,6 +23,8 @@ void main() {
         '26.9.3001',
         '26.12.2401-beta.2',
         '26.12.2401-beta.10',
+        '26.12.2401-rc.1',
+        '26.12.2401-rc.2',
         '26.12.2401',
         '26.12.2402',
         '27.1.0101',
@@ -41,7 +43,8 @@ void main() {
         '26.13.0101',
         '26.0.0101',
         'v26.12.2401',
-        '26.12.2401-rc.1',
+        '26.12.2401+7',
+        '26.12.2401-alpha.1',
         '26.12.2401-beta.0',
         '26.12.2401\n',
       ]) {
@@ -188,12 +191,28 @@ void main() {
           isTrue,
         );
         expect((await kiem(kenh)).isLocked, isFalse);
-        expect(
-          (await kiem(moi, version: '26.12.2501-beta.9')).isLocked,
-          isTrue,
-        );
+        for (final v in ['26.12.2501-beta.9', '26.12.2501-rc.1']) {
+          expect((await kiem(moi, version: v)).isLocked, isTrue, reason: v);
+        }
+        expect((await kiem(kenh, version: '26.12.2401-rc.1')).isLocked, isTrue);
       },
     );
+    test('bản thử ở nền tảng tạm dừng không bị khoá bởi latest_pre', () async {
+      const kenh = {
+        'github': {
+          'latest_pre': '26.12.2501-beta.2',
+          'platforms': {
+            'android': {'latest': '26.12.2401', 'paused': true},
+          },
+        },
+      };
+      const v = '26.12.2501-beta.1';
+      expect((await kiem(kenh, version: v)).isLocked, isTrue);
+      expect(
+        (await kiem(kenh, version: v, platform: 'android')).isLocked,
+        isFalse,
+      );
+    });
     test('mục hỏng trong bản kê thì bỏ qua, không khoá nhầm', () async {
       for (final Map<String, Object?> kenh in [
         {},
@@ -213,7 +232,8 @@ void main() {
       final n = NguonGia(() => k.ky(banKe(moi)));
       final g = cong(k, n, version: '0');
       await g.check();
-      expect((n.luot, g.isLocked), (0, false));
+      expect((n.luot, g.isLocked, g.isActive), (0, false, false));
+      expect(cong(k, n).isActive, isTrue);
     });
     test('gọi chồng chỉ tải một lượt', () async {
       final n = NguonGia(() => k.ky(banKe(moi)));
@@ -260,6 +280,38 @@ void main() {
       await g.check();
       expect(g.isLocked, isFalse);
       expect(kho.snapshot[TsuUpdateGate.cacheKey], truoc);
+    });
+    test(
+      'máy chủ hạ latest vì nâng nhầm: mở khoá, cả khi mở lại app',
+      () async {
+        const dung = {
+          'github': {'latest': '26.12.2401'},
+        };
+        final kho = InMemoryKeyValueStore();
+        final n = NguonGia(
+          () => k.ky(banKe(moi, luc: gio.subtract(const Duration(hours: 3)))),
+        );
+        final g = cong(k, n, kho: kho);
+        await g.check();
+        expect(g.isLocked, isTrue);
+        n.tra = matMang;
+        await g.check();
+        expect(g.isLocked, isTrue, reason: 'mất mạng không mở khoá');
+        final moLai = cong(k, NguonGia(() => k.ky(banKe(dung))), kho: kho);
+        await moLai.check();
+        expect(moLai.isLocked, isFalse);
+        n.tra = () => k.ky(banKe(dung));
+        await g.check();
+        expect(g.isLocked, isFalse);
+      },
+    );
+    test('phát lại bản kê cũ không né được khoá của bản đệm', () async {
+      final kho = InMemoryKeyValueStore();
+      await cong(k, NguonGia(() => k.ky(banKe(moi))), kho: kho).check();
+      final cu = banKe({}, luc: gio.subtract(const Duration(hours: 5)));
+      final g = cong(k, NguonGia(() => k.ky(cu)), kho: kho);
+      await g.check();
+      expect(g.isLocked, isTrue);
     });
     test('đệm bị sửa tay thì bỏ', () async {
       final kho = InMemoryKeyValueStore({

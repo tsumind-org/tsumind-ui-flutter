@@ -131,15 +131,21 @@ final gate = TsuUpdateGate(
 MaterialApp(
   builder: (_, child) => TsuUpdateGateView(
     gate: gate,
-    onUpdate: moTrangTai,
+    onUpdate: moTrangTai, // (context) => ..., context nằm trên lớp khoá
     onExport: xuatDuLieu,
+    appLocked: dangKhoaPin,
     child: child!,
   ),
 );
 ```
 
-App khai `tsumind.com` ở `update_hosts` của `network-egress.json`. Màn khoá bằng mã PIN của app phải nằm TRÊN cổng này, để nút "Xuất dữ liệu"
-không vượt PIN.
+App khai `tsumind.com` ở `update_hosts` của `network-egress.json`.
+
+- App có màn khoá PIN đặt `appLocked: true` khi màn đó đang hiện, để nút "Xuất dữ liệu" không vượt PIN.
+- Phiên bản sai khuôn (`v26.12.2401`, `26.12.2401+7`) làm cổng tắt: test phát hành của app `MUST` kiểm `gate.isActive`.
+- App tự vẽ thanh tiêu đề thì đặt thanh đó NGOÀI cổng, để vẫn thu nhỏ và đóng được cửa sổ.
+- App có dịch vụ nền thì nghe `gate` (là `ChangeNotifier`) và dừng dịch vụ khi `gate.isLocked`.
+- Gói chưa gồm huy hiệu bản cũ (mục 2.6) và hộp thoại "Phiên bản không chính thức" (mục 2.3).
 
 ## Phát triển
 

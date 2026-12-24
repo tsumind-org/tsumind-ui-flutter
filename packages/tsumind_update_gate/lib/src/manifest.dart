@@ -78,7 +78,8 @@ class TsuVersionManifest {
 
   /// Bản mới hơn [current] trên đúng kênh và nền tảng của app, hoặc `null`.
   ///
-  /// Có `platforms.<nền tảng>` thì chỉ xét mục đó: nâng Windows không khoá Android (2.1.1).
+  /// Có `platforms.<nền tảng>` thì chỉ xét mục đó: nâng Windows không khoá Android (2.1.1). Nền tảng `paused` không có bản thử mới
+  /// để cập nhật nên bỏ qua `latest_pre` của kênh.
   TsuAppVersion? newerThan(
     TsuAppVersion current, {
     required String product,
@@ -90,7 +91,8 @@ class TsuVersionManifest {
     final p = _at(_at(c, 'platforms'), platform);
     final ung = [
       TsuAppVersion.tryParse(_text((p ?? c)['latest'])),
-      if (current.isBeta) TsuAppVersion.tryParse(_text(c['latest_pre'])),
+      if (current.isPrerelease && p?['paused'] != true)
+        TsuAppVersion.tryParse(_text((p?['latest_pre']) ?? c['latest_pre'])),
     ].nonNulls.where((v) => v.compareTo(current) > 0).toList()..sort();
     return ung.isEmpty ? null : ung.last;
   }

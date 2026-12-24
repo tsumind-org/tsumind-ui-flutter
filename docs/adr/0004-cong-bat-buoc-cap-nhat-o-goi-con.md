@@ -24,7 +24,10 @@ Chọn **C**, như ADR-0003.
 
 - Kiểm chữ ký trước khi đọc nội dung; khoá công khai ghim trong mã; `alg` và `kid` phải đúng, tiêu đề không được có trường lạ.
 - Bản đệm nằm ở chỗ người dùng ghi được nên kiểm lại chữ ký và hạn mỗi lần đọc. Bản kê cũ hơn bản đệm bị bỏ.
-- Mất mạng, bản kê hỏng hay hết hạn thì không khoá. Bản tự dựng (phiên bản sai khuôn) không khoá và không gọi mạng.
+- Tải bản kê mới trước, chỉ dùng bản đệm khi không tải được bản nào hợp lệ. Nhờ vậy máy chủ hạ `latest` (nâng nhầm) là app mở khoá ở lượt
+  kiểm sau, còn phát lại bản kê cũ thì không né được khoá.
+- Không có bản kê nào còn hạn thì không khoá. Bản tự dựng (phiên bản sai khuôn) không khoá và không gọi mạng; app kiểm bằng `isActive`.
+- Lớp khoá có `Navigator` riêng để hộp thoại của hai nút (hỏi mật khẩu bản sao lưu) hiện phía trên.
 - Gói không tự mở trang tải: app truyền `onUpdate`, đi qua danh sách trắng của app. Trường `url` trong bản kê là dữ liệu lớp máy nên không đọc.
 - Dùng `DartEd25519` thuần Dart để kết quả giống nhau ở mọi nền tảng.
 

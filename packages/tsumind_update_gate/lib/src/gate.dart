@@ -9,7 +9,8 @@ import 'source.dart';
 
 /// Quyết định khoá: bản kê (vừa tải hoặc đã đệm) có bản mới hơn trên kênh của app.
 ///
-/// Mất mạng, bản kê hỏng hay hết hạn thì không khoá. Đã khoá thì giữ khoá tới khi mở lại app.
+/// Tải bản kê mới trước; chỉ khi không tải được bản nào dùng được mới xét bản đệm. Không có bản kê nào còn hạn thì giữ nguyên trạng thái
+/// đang có. Máy chủ hạ `latest` (nâng nhầm) thì lượt kiểm sau tự mở khoá.
 class TsuUpdateGate extends ChangeNotifier {
   TsuUpdateGate({
     required this.product,
@@ -29,8 +30,11 @@ class TsuUpdateGate extends ChangeNotifier {
   final String channel;
   final String platform;
 
-  /// `null` = bản tự dựng: cổng không áp dụng và không gọi mạng.
+  /// `null` = phiên bản sai khuôn: cổng không áp dụng và không gọi mạng.
   final TsuAppVersion? current;
+
+  /// Cổng có hiệu lực không. Test phát hành của app MUST kiểm cờ này: truyền `v26.12.2401` hay `26.12.2401+7` là cổng tắt.
+  bool get isActive => current != null;
 
   final TsuKeyValueStore _store;
   final TsuManifestSource _source;
@@ -50,22 +54,30 @@ class TsuUpdateGate extends ChangeNotifier {
       _running ??= _check().whenComplete(() => _running = null);
 
   Future<void> _check() async {
-    if (current == null || isLocked) return;
+    if (!isActive) return;
     final dem = await _cached();
-    if (dem != null) _apply(dem);
-    if (isLocked) return;
+    TsuSignedManifest? tai;
+    TsuVersionManifest? moi;
     try {
-      final s = await _source.fetch();
-      final m = await _verify(s);
-      // Cũ hơn bản đã đệm: có người phát lại bản kê cũ, bỏ.
-      if (dem != null && m.issuedAt.isBefore(dem.issuedAt)) return;
-      _apply(m);
+      tai = await _source.fetch();
+      moi = await _verify(tai);
+    } on Object catch (e) {
+      debugPrint('Cổng cập nhật: không tải được bản kê (${e.runtimeType})');
+    }
+    // Cũ hơn bản đệm là có người phát lại bản kê cũ: bỏ, xét bản đệm.
+    if (moi != null && dem != null && moi.issuedAt.isBefore(dem.issuedAt)) {
+      moi = null;
+    }
+    final dung = moi ?? dem;
+    if (dung != null) _apply(dung);
+    if (moi == null) return;
+    try {
       await _store.write(
         cacheKey,
-        jsonEncode({'p': base64.encode(s.payload), 's': s.signature}),
+        jsonEncode({'p': base64.encode(tai!.payload), 's': tai.signature}),
       );
     } on Object catch (e) {
-      debugPrint('Cổng cập nhật: bỏ qua lượt kiểm (${e.runtimeType})');
+      debugPrint('Cổng cập nhật: không ghi được bản đệm (${e.runtimeType})');
     }
   }
 
@@ -99,7 +111,7 @@ class TsuUpdateGate extends ChangeNotifier {
       channel: channel,
       platform: platform,
     );
-    if (v == null || _disposed) return;
+    if (_disposed || v?.text == _required?.text) return;
     _required = v;
     notifyListeners();
   }

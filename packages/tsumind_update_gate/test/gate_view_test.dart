@@ -1,5 +1,3 @@
-import 'dart:async';
-
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -25,15 +23,17 @@ void main() {
   var bamApp = 0;
   Widget app(
     TsuUpdateGate g, {
-    FutureOr<void> Function()? capNhat,
-    FutureOr<void> Function()? xuat,
+    TsuGateAction? capNhat,
+    TsuGateAction? xuat,
     DateTime Function()? now,
+    bool appLocked = false,
   }) => MaterialApp(
     builder: (_, child) => TsuUpdateGateView(
       gate: g,
-      onUpdate: capNhat ?? () {},
-      onExport: xuat ?? () {},
+      onUpdate: capNhat ?? (_) {},
+      onExport: xuat ?? (_) {},
       now: now,
+      appLocked: appLocked,
       child: child!,
     ),
     home: Scaffold(
@@ -115,8 +115,8 @@ void main() {
     await t.pumpWidget(
       app(
         g,
-        capNhat: () => goi.add('cập nhật'),
-        xuat: () {
+        capNhat: (_) => goi.add('cập nhật'),
+        xuat: (_) {
           goi.add('xuất');
           throw StateError('ổ đầy');
         },
@@ -131,6 +131,61 @@ void main() {
     await t.tap(find.text('Xuất dữ liệu'));
     await t.pumpAndSettle();
     expect(goi, ['cập nhật', 'xuất', 'xuất']);
+  });
+
+  testWidgets('hộp thoại của nút Xuất dữ liệu hiện trên lớp khoá', (t) async {
+    String? matKhau;
+    var capNhat = 0;
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.pumpWidget(
+      app(
+        g,
+        capNhat: (_) => capNhat++,
+        xuat: (c) async => matKhau = await showDialog<String>(
+          context: c,
+          builder: (d) => SimpleDialog(
+            children: [
+              TextButton(
+                onPressed: () => Navigator.pop(d, 'đã nhập'),
+                child: const Text('Nhập mật khẩu'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await cho(t, g);
+    await t.tap(find.text('Xuất dữ liệu'));
+    await t.pumpAndSettle();
+    // Đang xuất vẫn không tắt nút Cập nhật ngay.
+    final nut = t.widget<TsuButton>(
+      find.ancestor(
+        of: find.text('Cập nhật ngay'),
+        matching: find.byType(TsuButton),
+      ),
+    );
+    expect(nut.onPressed, isNotNull);
+    await t.tap(find.text('Nhập mật khẩu'));
+    await t.pumpAndSettle();
+    expect(matKhau, 'đã nhập');
+    await t.tap(find.text('Cập nhật ngay'));
+    await t.pumpAndSettle();
+    expect(capNhat, 1);
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+  });
+
+  testWidgets('app đang khoá PIN: chờ mở khoá rồi mới phủ', (t) async {
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.pumpWidget(app(g, appLocked: true));
+    await cho(t, g);
+    expect(g.isLocked, isTrue);
+    expect(find.text('Xuất dữ liệu'), findsNothing);
+    await t.pumpWidget(app(g));
+    await t.pumpAndSettle();
+    expect(find.text('Xuất dữ liệu'), findsOneWidget);
+    await t.pumpWidget(app(g, appLocked: true));
+    await t.pumpAndSettle();
+    expect(find.text('Xuất dữ liệu'), findsNothing);
   });
 
   testWidgets('kiểm lại sau 30 phút ở nền và mỗi 6 giờ', (t) async {

@@ -6,6 +6,8 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'gate.dart';
 
+typedef TsuGateAction = FutureOr<void> Function(BuildContext context);
+
 /// Bọc toàn bộ giao diện app, đặt trong `MaterialApp.builder`.
 ///
 /// Kiểm bản kê khi mở app, khi quay lại sau từ 30 phút ở nền và mỗi 6 giờ. Có bản mới thì phủ hộp thoại khoá với đúng hai nút;
@@ -16,6 +18,7 @@ class TsuUpdateGateView extends StatefulWidget {
     required this.gate,
     required this.onUpdate,
     required this.onExport,
+    this.appLocked = false,
     required this.child,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
@@ -25,11 +28,15 @@ class TsuUpdateGateView extends StatefulWidget {
 
   final TsuUpdateGate gate;
 
-  /// Mở trang tải hoặc chạy luồng cập nhật của kênh.
-  final FutureOr<void> Function() onUpdate;
+  /// Mở trang tải hoặc chạy luồng cập nhật của kênh. `context` nằm trên lớp khoá, dùng được cho `showDialog`.
+  final TsuGateAction onUpdate;
 
-  /// Xuất dữ liệu của người dùng ra tệp họ chọn.
-  final FutureOr<void> Function() onExport;
+  /// Xuất dữ liệu của người dùng ra tệp họ chọn. `context` như [onUpdate].
+  final TsuGateAction onExport;
+
+  /// App đang ở màn khoá bằng PIN hoặc sinh trắc học: tạm chưa phủ hộp thoại, để nút Xuất dữ liệu không vượt màn khoá đó. Mở khoá
+  /// xong là hộp thoại hiện ngay. App MUST NOT để chức năng nào dùng được khi cờ này bật.
+  final bool appLocked;
   final Widget child;
   final DateTime Function() _now;
 
@@ -41,8 +48,6 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
     with WidgetsBindingObserver {
   Timer? _timer;
   DateTime? _hiddenAt;
-  bool _busy = false;
-  String? _error;
 
   @override
   void initState() {
@@ -79,55 +84,91 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
     }
   }
 
-  Future<void> _run(FutureOr<void> Function() viec, String loi) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await viec();
-    } on Object {
-      if (mounted) _error = loi;
-    }
-    if (mounted) setState(() => _busy = false);
-  }
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.gate,
     builder: (context, _) {
       final moi = widget.gate.requiredVersion;
+      final khoa = moi != null && !widget.appLocked;
       return Stack(
         fit: StackFit.expand,
         children: [
           // Giữ nguyên cây app (nút Xuất dữ liệu cần trạng thái), chỉ chặn thao tác, tiêu điểm và trình đọc màn hình.
           ExcludeSemantics(
-            excluding: moi != null,
+            excluding: khoa,
             child: ExcludeFocus(
-              excluding: moi != null,
-              child: AbsorbPointer(absorbing: moi != null, child: widget.child),
+              excluding: khoa,
+              child: AbsorbPointer(absorbing: khoa, child: widget.child),
             ),
           ),
-          if (moi != null) ...[
-            ModalBarrier(
-              dismissible: false,
-              color: Theme.of(context).colorScheme.surface,
-            ),
-            // Cả hộp thoại cuộn được: màn thấp với chữ to vẫn tới được hai nút.
-            FocusScope(
-              autofocus: true,
-              child: Center(
-                child: SingleChildScrollView(child: _dialog(context, moi.text)),
+          // Navigator riêng: hộp thoại của hai nút (hỏi mật khẩu, xác nhận mở trang) hiện TRÊN lớp khoá.
+          if (khoa)
+            ScaffoldMessenger(
+              key: ValueKey(moi.text),
+              child: HeroControllerScope.none(
+                child: Navigator(
+                  onGenerateRoute: (_) => PageRouteBuilder<void>(
+                    pageBuilder: (_, _, _) => _LockedPage(
+                      moi: moi.text,
+                      cu: '${widget.gate.current}',
+                      onUpdate: (c) => widget.onUpdate(c),
+                      onExport: (c) => widget.onExport(c),
+                    ),
+                  ),
+                ),
               ),
             ),
-          ],
         ],
       );
     },
   );
+}
 
-  Widget _dialog(BuildContext context, String moi) => TsuDialog(
+class _LockedPage extends StatefulWidget {
+  const _LockedPage({
+    required this.moi,
+    required this.cu,
+    required this.onUpdate,
+    required this.onExport,
+  });
+
+  final String moi;
+  final String cu;
+  final TsuGateAction onUpdate;
+  final TsuGateAction onExport;
+
+  @override
+  State<_LockedPage> createState() => _LockedPageState();
+}
+
+class _LockedPageState extends State<_LockedPage> {
+  // Theo từng nút: đang xuất dữ liệu vẫn bấm được Cập nhật ngay.
+  final _busy = <String>{};
+  String? _error;
+
+  VoidCallback? _bam(String nut, TsuGateAction viec, String loi) =>
+      _busy.contains(nut) ? null : () => unawaited(_run(nut, viec, loi));
+
+  Future<void> _run(String nut, TsuGateAction viec, String loi) async {
+    setState(() {
+      _busy.add(nut);
+      _error = null;
+    });
+    try {
+      await viec(context);
+    } on Object {
+      if (mounted) _error = loi;
+    }
+    if (mounted) setState(() => _busy.remove(nut));
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    // Cả hộp thoại cuộn được: màn thấp với chữ to vẫn tới được hai nút.
+    body: Center(child: SingleChildScrollView(child: _dialog(context))),
+  );
+
+  Widget _dialog(BuildContext context) => TsuDialog(
     solidBody: _error != null,
     title: const Text('Cần cập nhật ứng dụng'),
     content: Column(
@@ -135,7 +176,7 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Đã có phiên bản $moi. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản ${widget.gate.current} '
+          'Đã có phiên bản ${widget.moi}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản ${widget.cu} '
           'không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.',
         ),
         if (_error case final loi?)
@@ -154,21 +195,19 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
     actions: [
       TsuButton(
         variant: TsuButtonVariant.secondary,
-        onPressed: _busy
-            ? null
-            : () => _run(
-                widget.onExport,
-                'Chưa xuất được dữ liệu. Hãy thử lại hoặc chọn thư mục khác.',
-              ),
+        onPressed: _bam(
+          'xuat',
+          widget.onExport,
+          'Chưa xuất được dữ liệu. Hãy thử lại hoặc chọn thư mục khác.',
+        ),
         child: const Text('Xuất dữ liệu'),
       ),
       TsuButton(
-        onPressed: _busy
-            ? null
-            : () => _run(
-                widget.onUpdate,
-                'Chưa mở được trang tải. Hãy kiểm tra kết nối mạng rồi thử lại.',
-              ),
+        onPressed: _bam(
+          'cap-nhat',
+          widget.onUpdate,
+          'Chưa mở được trang tải. Hãy kiểm tra kết nối mạng rồi thử lại.',
+        ),
         child: const Text('Cập nhật ngay'),
       ),
     ],
