@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Theme thanh điều hướng (NavigationBar, NavigationRail) và các cặp `*Container` của ColorScheme, an toàn tương phản

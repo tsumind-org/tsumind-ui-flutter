@@ -40,7 +40,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 - **Loại**: thư viện (gói Dart/Flutter `tsumind_ui`, trước là `tsudev_ui`; gói tương thích `compat/tsudev_ui` đã bỏ ở TM11), dùng chung cho qulythuchi, tsuscan, sound-db, app-la-ban,
   lotus-share qua git dependency ghim tag/commit.
-- **Stack**: Flutter 3.47.8 (Dart 3.13), không gọi mạng ngoài (ADR-0008). Chi tiết: `docs/adr/0001-*.md`.
+- **Stack**: Flutter 3.50.3, không gọi mạng ngoài (ADR-0008). Chi tiết: `docs/adr/0001-*.md`.
 - **Thứ tự nền tảng** (ADR-0009, `LANGUAGE_SELECTION.md` 5.3): không áp dụng (thư viện, không phát hành theo nền tảng); không job
   dựng/đóng gói Linux/macOS/iOS. Chi tiết `docs/ARCHITECTURE.md`.
 - **Đường mạng** (ADR-0008): khai ở `network-egress.json`; từ 1.0.0 chỉ còn mạng nội bộ qua `tsulink`.

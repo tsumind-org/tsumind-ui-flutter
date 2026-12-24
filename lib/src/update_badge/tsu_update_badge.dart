@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Huy hiệu "bản cũ": chấm than ở góc dưới phải biểu tượng app (APP_INTEGRITY.md mục 2.6).

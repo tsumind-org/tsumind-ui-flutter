@@ -4,6 +4,8 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+- CI dựng bằng Flutter 3.50.3 (HD-0241). Import `flutter/material.dart` tạm bỏ qua cảnh báo lỗi thời; chuyển sang gói `material_ui` phải làm cùng lúc với mọi app dùng gói này.
+
 ## [2.0.0] - 24/12/2026
 
 Bản MAJOR: gỡ API theo ADR-0047 của bộ quy ước (không donate, ủng hộ, đồng hành).
