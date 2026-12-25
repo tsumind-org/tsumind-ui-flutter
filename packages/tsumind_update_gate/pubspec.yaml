@@ -2,7 +2,7 @@
 name: tsumind_update_gate
 description: >-
   Đọc bản kê phiên bản có chữ ký của TsuMIND, khoá app bằng hộp thoại "Cần cập nhật ứng dụng" khi kênh của app có bản mới.
-version: 1.0.1
+version: 1.1.0
 repository: https://github.com/tsumind-org/tsumind-ui-flutter
 publish_to: none
 
@@ -16,8 +16,13 @@ dependencies:
   cryptography: ^2.7.0
   tsumind_ui:
     path: ../..
+  windows_taskbar: 1.1.2 # huy hiệu trên nút thanh tác vụ (APP_INTEGRITY 2.6), không gọi mạng
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/taskbar/

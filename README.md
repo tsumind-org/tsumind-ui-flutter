@@ -149,7 +149,9 @@ App khai `tsumind.com` ở `update_hosts` của `network-egress.json`.
 - Phiên bản sai khuôn (`v26.12.2401`, `26.12.2401+7`) làm cổng tắt: test phát hành của app `MUST` kiểm `gate.isActive`.
 - App tự vẽ thanh tiêu đề thì đặt thanh đó NGOÀI cổng, để vẫn thu nhỏ và đóng được cửa sổ.
 - App có dịch vụ nền thì nghe `gate` (là `ChangeNotifier`) và dừng dịch vụ khi `gate.isLocked`.
-- Gói chưa gồm huy hiệu bản cũ (mục 2.6) và hộp thoại "Phiên bản không chính thức" (mục 2.3).
+- Truyền `logo:` (vuông) để hộp thoại khoá hiện logo kèm huy hiệu bản cũ (mục 2.6). Trên Windows, gói tự vẽ huy hiệu ở nút thanh tác vụ. App có khay
+  thì tự đổi biểu tượng khay theo `gate.soBanCham`.
+- Gói chưa gồm hộp thoại "Phiên bản không chính thức" (mục 2.3).
 
 ## Phát triển
 

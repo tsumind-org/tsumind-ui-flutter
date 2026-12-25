@@ -97,6 +97,18 @@ class TsuVersionManifest {
     return ung.isEmpty ? null : ung.last;
   }
 
+  /// Các bản đã phát hành trên đúng kênh và nền tảng, dùng đếm số bản chậm (2.6). Bỏ phần tử không phải chuỗi.
+  List<String> recent({
+    required String product,
+    required String channel,
+    required String platform,
+  }) {
+    final c = _at(_at(_at(_products, product), 'channels'), channel);
+    final p = _at(_at(c, 'platforms'), platform);
+    final r = p?['recent'] ?? c?['recent'];
+    return r is List<Object?> ? r.whereType<String>().toList() : const [];
+  }
+
   static Map<String, Object?>? _at(Map<String, Object?>? m, String k) {
     final v = m?[k];
     return v is Map<String, Object?> ? v : null;

@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tsumind_ui/tsumind_ui.dart' show TsuButton;
+import 'package:tsumind_ui/tsumind_ui.dart' show TsuButton, TsuUpdateBadge;
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 import 'support.dart';
@@ -44,6 +44,8 @@ void main() {
     TsuGateAction? xuat,
     DateTime Function()? now,
     bool appLocked = false,
+    Widget? logo,
+    TsuTaskbarDraw? taskbar,
   }) => MaterialApp(
     builder: (_, child) => TsuUpdateGateView(
       gate: g,
@@ -51,6 +53,8 @@ void main() {
       onExport: xuat ?? (_) {},
       now: now,
       appLocked: appLocked,
+      logo: logo,
+      drawTaskbar: taskbar ?? (_, _) async {},
       child: child!,
     ),
     home: Scaffold(
@@ -116,6 +120,60 @@ void main() {
     expect(find.semantics.byLabel('Chức năng app'), findsNothing);
     expect(find.semantics.byLabel('Cập nhật ngay'), findsOneWidget);
     h.dispose();
+  });
+
+  testWidgets('huy hiệu bản cũ ở hộp thoại và thanh tác vụ', (t) async {
+    final ve = <(String?, String)>[];
+    Future<void> taskbar(String? icon, String nhan) async =>
+        ve.add((icon?.split('/').last, nhan));
+    Future<TsuSignedManifest> muc(List<String> recent) => k.ky(
+      banKe({
+        'github': {'latest': recent.first, 'recent': recent},
+      }),
+    );
+    final mot = (await t.runAsync(() => muc(['26.12.2501'])))!;
+    final hai = (await t.runAsync(() => muc(['26.12.2502', '26.12.2501'])))!;
+    var tra = mot;
+    final g = cong(k, NguonGia(() async => tra));
+    await t.pumpWidget(app(g, logo: const FlutterLogo(), taskbar: taskbar));
+    await cho(t, g);
+    expect(t.widget<TsuUpdateBadge>(find.byType(TsuUpdateBadge)).soBanCham, 1);
+    expect(ve.last, ('badge-update-warning.ico', TsuUpdateBadge.nhanCu));
+
+    tra = hai;
+    await cho(t, g);
+    expect(t.widget<TsuUpdateBadge>(find.byType(TsuUpdateBadge)).soBanCham, 2);
+    expect(ve.last, ('badge-update-critical.ico', TsuUpdateBadge.nhanRatCu));
+
+    // Chỉ mất tiêu điểm: không vẽ. Cửa sổ ẩn rồi hiện: Windows bỏ huy hiệu, phải vẽ lại.
+    final lan = ve.length;
+    void doi(List<AppLifecycleState> ds) =>
+        ds.forEach(t.binding.handleAppLifecycleStateChanged);
+    doi([AppLifecycleState.inactive, AppLifecycleState.resumed]);
+    expect(ve.length, lan);
+    doi([
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]);
+    expect(ve.length, lan + 1);
+
+    tra = khongMoi;
+    await cho(t, g);
+    expect(find.byType(TsuUpdateBadge), findsNothing);
+    expect(ve.last.$1, isNull, reason: 'hết chậm thì gỡ huy hiệu');
+  });
+
+  testWidgets('cổng kiểm xong trước khi dựng giao diện: vẫn vẽ huy hiệu', (
+    t,
+  ) async {
+    final ve = <String?>[];
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.runAsync(g.check);
+    await t.pumpWidget(app(g, taskbar: (icon, _) async => ve.add(icon)));
+    expect(ve, hasLength(1));
+    expect(ve.single, isNotNull);
   });
 
   testWidgets('không có bản mới: app dùng bình thường', (t) async {
@@ -343,7 +401,7 @@ void main() {
     addTearDown(t.view.reset);
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     final g = cong(k, NguonGia(() async => coMoi));
-    await t.pumpWidget(app(g));
+    await t.pumpWidget(app(g, logo: const FlutterLogo()));
     await cho(t, g);
     expect(t.takeException(), isNull);
     await t.ensureVisible(find.text('Cập nhật ngay'));

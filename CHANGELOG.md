@@ -4,6 +4,13 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [2.2.0] - 25/12/2026
+
+### Thêm
+
+- `tsumind_update_gate` 1.1.0: huy hiệu bản cũ (APP_INTEGRITY 2.6). `TsuUpdateGate.soBanCham` đếm số bản chậm từ bản kê; `TsuUpdateGateView(logo:)` hiện
+  logo kèm huy hiệu ở hộp thoại khoá; Windows có huy hiệu ở nút thanh tác vụ (thêm thư viện `windows_taskbar`, MIT, không gọi mạng).
+
 ## [2.1.1] - 25/12/2026
 
 ### Thêm
