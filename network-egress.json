@@ -2,10 +2,14 @@
   "v": 1,
   "product": "tsumind_ui",
   "kind": "library",
-  "update_hosts": [],
+  "update_hosts": [
+    "tsumind.com"
+  ],
   "store": [],
   "local_network": true,
-  "allow_open_in_browser": ["tsumind.com"],
+  "allow_open_in_browser": [
+    "tsumind.com"
+  ],
   "exceptions": [],
   "os_components": [],
   "scan_exclude": []
