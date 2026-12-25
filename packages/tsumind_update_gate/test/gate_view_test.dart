@@ -245,6 +245,22 @@ void main() {
       }
     });
 
+    test('đọc lỗi tạm thời: khoá, lượt sau đọc được thì mở', () async {
+      var loi = true;
+      var luot = 0;
+      final g = goi(() async {
+        luot++;
+        return loi ? throw PlatformException(code: 'signers') : [khoa];
+      });
+      await g.check();
+      expect(g.isLocked, isTrue);
+      loi = false;
+      await g.check();
+      expect(g.isLocked, isFalse);
+      await g.check();
+      expect(luot, 2, reason: 'đọc được rồi thì không đọc nữa');
+    });
+
     test('không ghim vân tay, hoặc không phải Android: không kiểm', () async {
       for (final g in [
         cong(k, NguonGia(() async => khongMoi), platform: 'android'),

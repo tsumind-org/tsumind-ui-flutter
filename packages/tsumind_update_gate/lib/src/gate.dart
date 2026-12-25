@@ -106,19 +106,19 @@ class TsuUpdateGate extends ChangeNotifier {
     }
   }
 
-  /// Chữ ký gói không đổi khi app đang chạy nên chỉ kiểm một lần.
+  /// Chữ ký gói không đổi khi app đang chạy nên đọc được một lần là đủ. Đọc lỗi thì khoá, lượt [check] sau đọc lại.
   Future<void> _kiemChuKy() async {
     if (_certs.isEmpty || _daKiemChuKy) return;
-    _daKiemChuKy = true;
     var dung = false;
     try {
       final ky = await _readSigners();
+      _daKiemChuKy = true;
       dung = ky.isNotEmpty && ky.every((c) => _certs.contains(c.toLowerCase()));
     } on Object catch (e) {
       debugPrint('Cổng cập nhật: không đọc được chữ ký (${e.runtimeType})');
     }
-    if (dung || _disposed) return;
-    _unofficial = true;
+    if (_disposed || _unofficial == !dung) return;
+    _unofficial = !dung;
     notifyListeners();
   }
 
