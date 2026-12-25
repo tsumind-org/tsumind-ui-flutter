@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'gate.dart';
+import 'taskbar_badge.dart';
 
 /// Đưa nút Quay lại của Android vào lớp khoá khi app đang khoá: đóng hộp thoại đang mở, hoặc ẩn app ở màn gốc. Không có nó thì nút
 /// Quay lại đóng nhầm màn của app nằm dưới lớp khoá. Truyền vào `MaterialApp.router(backButtonDispatcher:)`.
@@ -49,6 +50,8 @@ class TsuUpdateGateView extends StatefulWidget {
     required this.onUpdate,
     required this.onExport,
     this.appLocked = false,
+    this.logo,
+    this.drawTaskbar = drawTsuTaskbarBadge,
     required this.child,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
@@ -67,6 +70,12 @@ class TsuUpdateGateView extends StatefulWidget {
   /// App đang ở màn khoá bằng PIN hoặc sinh trắc học: tạm chưa phủ hộp thoại, để nút Xuất dữ liệu không vượt màn khoá đó. Mở khoá
   /// xong là hộp thoại hiện ngay. App MUST NOT để chức năng nào dùng được khi cờ này bật.
   final bool appLocked;
+
+  /// Logo vuông của app, hiện ở đầu hộp thoại khoá kèm huy hiệu bản cũ (APP_INTEGRITY 2.6).
+  final Widget? logo;
+
+  /// Vẽ huy hiệu trên nút thanh tác vụ Windows; nền tảng khác không làm gì. Chỉ thay trong test.
+  final TsuTaskbarDraw drawTaskbar;
   final Widget child;
   final DateTime Function() _now;
 
@@ -85,13 +94,40 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.gate.addListener(_veThanhTacVu);
     _timer = Timer.periodic(TsuUpdateGateView.recheckEvery, (_) => _check());
     _check();
   }
 
   @override
+  void didUpdateWidget(TsuUpdateGateView old) {
+    super.didUpdateWidget(old);
+    if (old.gate == widget.gate) return;
+    old.gate.removeListener(_veThanhTacVu);
+    widget.gate.addListener(_veThanhTacVu);
+    _veThanhTacVu();
+  }
+
+  void _veThanhTacVu() {
+    final cham = widget.gate.soBanCham;
+    final icon = tsuTaskbarIcon(
+      cham,
+      highContrast: WidgetsBinding
+          .instance
+          .platformDispatcher
+          .accessibilityFeatures
+          .highContrast,
+    );
+    unawaited(widget.drawTaskbar(icon, tsuTaskbarLabel(cham)));
+  }
+
+  @override
+  void didChangeAccessibilityFeatures() => _veThanhTacVu();
+
+  @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.gate.removeListener(_veThanhTacVu);
     _timer?.cancel();
     if (widget.gate.onBack == _back) widget.gate.onBack = null;
     super.dispose();
@@ -107,6 +143,8 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
       case AppLifecycleState.hidden || AppLifecycleState.paused:
         _hiddenAt ??= widget._now();
       case AppLifecycleState.resumed:
+        // Windows không nhận huy hiệu khi cửa sổ đang ẩn: vẽ lại lúc cửa sổ hiện.
+        if (widget.gate.soBanCham > 0) _veThanhTacVu();
         final tu = _hiddenAt;
         _hiddenAt = null;
         if (tu != null &&
@@ -152,6 +190,8 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
                     pageBuilder: (_, _, _) => _LockedPage(
                       moi: moi.text,
                       cu: '${widget.gate.current}',
+                      logo: widget.logo,
+                      soBanCham: () => widget.gate.soBanCham,
                       onUpdate: (c) => widget.onUpdate(c),
                       onExport: (c) => widget.onExport(c),
                     ),
@@ -169,12 +209,16 @@ class _LockedPage extends StatefulWidget {
   const _LockedPage({
     required this.moi,
     required this.cu,
+    required this.logo,
+    required this.soBanCham,
     required this.onUpdate,
     required this.onExport,
   });
 
   final String moi;
   final String cu;
+  final Widget? logo;
+  final int Function() soBanCham;
   final TsuGateAction onUpdate;
   final TsuGateAction onExport;
 
@@ -213,7 +257,21 @@ class _LockedPageState extends State<_LockedPage> {
 
   Widget _dialog(BuildContext context) => TsuDialog(
     solidBody: _error != null,
-    title: const Text('Cần cập nhật ứng dụng'),
+    title: widget.logo == null
+        ? const Text('Cần cập nhật ứng dụng')
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TsuUpdateBadge(
+                soBanCham: widget.soBanCham(),
+                size: 56,
+                child: widget.logo!,
+              ),
+              const SizedBox(height: 12),
+              const Text('Cần cập nhật ứng dụng'),
+            ],
+          ),
     content: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,

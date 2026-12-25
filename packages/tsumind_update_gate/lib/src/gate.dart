@@ -1,7 +1,8 @@
 import 'dart:convert';
+import 'dart:math' show max;
 
 import 'package:flutter/foundation.dart';
-import 'package:tsumind_ui/tsumind_ui.dart' show TsuKeyValueStore;
+import 'package:tsumind_ui/tsumind_ui.dart' show TsuKeyValueStore, demBanCham;
 
 import 'app_version.dart';
 import 'manifest.dart';
@@ -42,6 +43,7 @@ class TsuUpdateGate extends ChangeNotifier {
   final DateTime Function() _now;
 
   TsuAppVersion? _required;
+  int _soBanCham = 0;
 
   /// Bản kê tải được gần nhất: ghi kho lỗi (ổ đầy) thì lượt mất mạng sau vẫn không tụt về bản đệm cũ.
   TsuSignedManifest? _last;
@@ -51,6 +53,9 @@ class TsuUpdateGate extends ChangeNotifier {
   /// Bản phải cập nhật lên; khác `null` là app đang bị khoá.
   TsuAppVersion? get requiredVersion => _required;
   bool get isLocked => _required != null;
+
+  /// Số bản app đang chậm, cho huy hiệu bản cũ (2.6): 0 không huy hiệu, 1 vàng, từ 2 đỏ.
+  int get soBanCham => _soBanCham;
 
   /// Nút Quay lại khi đang khoá; `null` khi không khoá. Do `TsuUpdateGateView` đặt.
   @internal
@@ -132,8 +137,23 @@ class TsuUpdateGate extends ChangeNotifier {
       channel: channel,
       platform: platform,
     );
-    if (_disposed || v?.text == _required?.text) return;
+    // Đang khoá thì chậm ít nhất 1 bản: bản kê thiếu `recent`, hoặc bản mới là bản thử không nằm trong đó.
+    final cham = v == null
+        ? 0
+        : max(
+            1,
+            demBanCham(
+              current: current!.text,
+              recent: m.recent(
+                product: product,
+                channel: channel,
+                platform: platform,
+              ),
+            ),
+          );
+    if (_disposed || (v?.text == _required?.text && cham == _soBanCham)) return;
     _required = v;
+    _soBanCham = cham;
     notifyListeners();
   }
 

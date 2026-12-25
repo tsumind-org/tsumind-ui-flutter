@@ -8,3 +8,4 @@ export 'src/gate.dart';
 export 'src/gate_view.dart';
 export 'src/manifest.dart';
 export 'src/source.dart';
+export 'src/taskbar_badge.dart' show TsuTaskbarDraw;

@@ -237,6 +237,45 @@ void main() {
         expect((await kiem(kenh)).isLocked, isFalse, reason: '$kenh');
       }
     });
+    test('đếm số bản chậm cho huy hiệu', () async {
+      Future<int> dem(Map<String, Object?> muc, {String? ban}) async {
+        final g = cong(
+          k,
+          NguonGia(() => k.ky(banKe({'github': muc}))),
+          version: ban ?? '26.12.2401',
+        );
+        await g.check();
+        return g.soBanCham;
+      }
+
+      const r = ['26.12.2502', '26.12.2501', '26.12.2401'];
+      expect(await dem({'latest': '26.12.2401', 'recent': r.sublist(2)}), 0);
+      expect(await dem({'latest': '26.12.2501', 'recent': r.sublist(1)}), 1);
+      expect(await dem({'latest': '26.12.2502', 'recent': r}), 2);
+      expect(await dem({'latest': '26.12.2502'}), 1, reason: 'thiếu recent');
+      expect(await dem({'latest': '26.12.2502', 'recent': 'hỏng'}), 1);
+      expect(
+        await dem({
+          'latest': '26.12.2502',
+          'recent': r,
+          'platforms': {
+            'windows': {'latest': '26.12.2501', 'recent': r.sublist(1)},
+          },
+        }),
+        1,
+        reason: 'ưu tiên mục của nền tảng',
+      );
+      expect(
+        await dem({
+          'latest': '26.12.2401',
+          'recent': r.sublist(2),
+          'latest_pre': '26.12.2501-beta.2',
+        }, ban: '26.12.2501-beta.1'),
+        1,
+        reason: 'bản thử mới không nằm trong recent',
+      );
+    });
+
     test('bản tự dựng không gọi mạng', () async {
       final n = NguonGia(() => k.ky(banKe(moi)));
       final g = cong(k, n, version: '0');
