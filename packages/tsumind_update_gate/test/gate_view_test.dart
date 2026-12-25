@@ -233,6 +233,55 @@ void main() {
     expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
   });
 
+  testWidgets('MaterialApp thường: nút Quay lại không đóng màn của app', (
+    t,
+  ) async {
+    final g = cong(k, NguonGia(() async => coMoi));
+    final nghe = TsuGateBackObserver(g)..attach();
+    addTearDown(() => WidgetsBinding.instance.removeObserver(nghe));
+    final he = <String>[];
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (c) async {
+        he.add(c.method);
+        return null;
+      },
+    );
+    addTearDown(
+      () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await t.pumpWidget(
+      app(
+        g,
+        xuat: (c) => showDialog<void>(
+          context: c,
+          builder: (_) => const Text('Hỏi mật khẩu'),
+        ),
+      ),
+    );
+    final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    unawaited(
+      nav.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('Biểu mẫu dở')),
+      ),
+    );
+    await cho(t, g);
+    await t.tap(find.text('Xuất dữ liệu'));
+    await t.pumpAndSettle();
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Hỏi mật khẩu'), findsNothing);
+    expect(he, isNot(contains('SystemNavigator.pop')));
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(he, contains('SystemNavigator.pop'));
+    expect(nav.canPop(), isTrue, reason: 'màn đang nhập dở còn nguyên');
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+  });
+
   testWidgets('app đang khoá PIN: chờ mở khoá rồi mới phủ', (t) async {
     final g = cong(k, NguonGia(() async => coMoi));
     await t.pumpWidget(app(g, appLocked: true));

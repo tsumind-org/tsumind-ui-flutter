@@ -2,7 +2,7 @@
 name: tsumind_update_gate
 description: >-
   Đọc bản kê phiên bản có chữ ký của TsuMIND, khoá app bằng hộp thoại "Cần cập nhật ứng dụng" khi kênh của app có bản mới.
-version: 1.0.0
+version: 1.0.1
 repository: https://github.com/tsumind-org/tsumind-ui-flutter
 publish_to: none
 

@@ -2,6 +2,7 @@ import 'dart:async';
 
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'gate.dart';
@@ -18,6 +19,24 @@ class TsuGateBackButtonDispatcher extends RootBackButtonDispatcher {
 }
 
 typedef TsuGateAction = FutureOr<void> Function(BuildContext context);
+
+/// Như [TsuGateBackButtonDispatcher] cho app dùng `MaterialApp` không có router. Gọi [attach] TRƯỚC `runApp`: Flutter hỏi các bộ nghe
+/// theo thứ tự đăng ký, đăng ký sau thì app đã đóng màn của mình rồi.
+class TsuGateBackObserver with WidgetsBindingObserver {
+  TsuGateBackObserver(this.gate);
+  final TsuUpdateGate gate;
+
+  void attach() => WidgetsBinding.instance.addObserver(this);
+
+  @override
+  Future<bool> didPopRoute() async {
+    final back = gate.onBack;
+    if (back == null) return false;
+    // Màn gốc của lớp khoá: tự ẩn app rồi báo đã xử lý, không để sự kiện rơi xuống app.
+    if (!await back()) await SystemNavigator.pop();
+    return true;
+  }
+}
 
 /// Bọc toàn bộ giao diện app, đặt trong `MaterialApp.builder`.
 ///
@@ -74,9 +93,11 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
-    widget.gate.onBack = null;
+    if (widget.gate.onBack == _back) widget.gate.onBack = null;
     super.dispose();
   }
+
+  Future<bool> _back() async => await _nav.currentState?.maybePop() ?? false;
 
   void _check() => unawaited(widget.gate.check());
 
@@ -109,9 +130,7 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
         _phu = khoa ? moi.text : null;
         _nav = GlobalKey<NavigatorState>();
       }
-      widget.gate.onBack = khoa
-          ? () async => await _nav.currentState?.maybePop() ?? false
-          : null;
+      widget.gate.onBack = khoa ? _back : null;
       return Stack(
         fit: StackFit.expand,
         children: [
