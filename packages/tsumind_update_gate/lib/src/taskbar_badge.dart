@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:tsumind_ui/tsumind_ui.dart' show TsuUpdateBadge;
 import 'package:windows_taskbar/windows_taskbar.dart';
 
@@ -21,6 +22,8 @@ String tsuTaskbarLabel(int soBanCham) =>
 /// Chỉ Windows có nút thanh tác vụ nhận huy hiệu. Lỗi không bao giờ chặn app: huy hiệu chỉ là chỉ báo.
 Future<void> drawTsuTaskbarBadge(String? icon, String label) async {
   if (kIsWeb || !Platform.isWindows) return;
+  // Cửa sổ chỉ hiện sau khung hình đầu; Windows bỏ huy hiệu vẽ trước lúc đó.
+  await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
   try {
     if (icon == null) {
       await WindowsTaskbar.resetOverlayIcon();
