@@ -95,6 +95,8 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.gate.addListener(_veThanhTacVu);
+    // Cổng đã kiểm xong trước khi dựng giao diện thì không báo lại nữa.
+    if (widget.gate.soBanCham > 0) _veThanhTacVu();
     _timer = Timer.periodic(TsuUpdateGateView.recheckEvery, (_) => _check());
     _check();
   }
@@ -143,9 +145,10 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
       case AppLifecycleState.hidden || AppLifecycleState.paused:
         _hiddenAt ??= widget._now();
       case AppLifecycleState.resumed:
-        // Windows không nhận huy hiệu khi cửa sổ đang ẩn: vẽ lại lúc cửa sổ hiện.
-        if (widget.gate.soBanCham > 0) _veThanhTacVu();
         final tu = _hiddenAt;
+        // Windows không nhận huy hiệu khi cửa sổ đang ẩn: vẽ lại lúc cửa sổ hiện. Chỉ mất tiêu điểm thì không vẽ, vì
+        // windows_taskbar không giải phóng biểu tượng sau mỗi lần vẽ.
+        if (tu != null && widget.gate.soBanCham > 0) _veThanhTacVu();
         _hiddenAt = null;
         if (tu != null &&
             widget._now().difference(tu) >=

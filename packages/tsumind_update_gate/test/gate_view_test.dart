@@ -145,16 +145,35 @@ void main() {
     expect(t.widget<TsuUpdateBadge>(find.byType(TsuUpdateBadge)).soBanCham, 2);
     expect(ve.last, ('badge-update-critical.ico', TsuUpdateBadge.nhanRatCu));
 
-    // Cửa sổ ẩn rồi hiện: Windows bỏ huy hiệu, phải vẽ lại.
+    // Chỉ mất tiêu điểm: không vẽ. Cửa sổ ẩn rồi hiện: Windows bỏ huy hiệu, phải vẽ lại.
     final lan = ve.length;
-    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    void doi(List<AppLifecycleState> ds) =>
+        ds.forEach(t.binding.handleAppLifecycleStateChanged);
+    doi([AppLifecycleState.inactive, AppLifecycleState.resumed]);
+    expect(ve.length, lan);
+    doi([
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]);
     expect(ve.length, lan + 1);
 
     tra = khongMoi;
     await cho(t, g);
     expect(find.byType(TsuUpdateBadge), findsNothing);
     expect(ve.last.$1, isNull, reason: 'hết chậm thì gỡ huy hiệu');
+  });
+
+  testWidgets('cổng kiểm xong trước khi dựng giao diện: vẫn vẽ huy hiệu', (
+    t,
+  ) async {
+    final ve = <String?>[];
+    final g = cong(k, NguonGia(() async => coMoi));
+    await t.runAsync(g.check);
+    await t.pumpWidget(app(g, taskbar: (icon, _) async => ve.add(icon)));
+    expect(ve, hasLength(1));
+    expect(ve.single, isNotNull);
   });
 
   testWidgets('không có bản mới: app dùng bình thường', (t) async {
@@ -382,7 +401,7 @@ void main() {
     addTearDown(t.view.reset);
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     final g = cong(k, NguonGia(() async => coMoi));
-    await t.pumpWidget(app(g));
+    await t.pumpWidget(app(g, logo: const FlutterLogo()));
     await cho(t, g);
     expect(t.takeException(), isNull);
     await t.ensureVisible(find.text('Cập nhật ngay'));
