@@ -1,4 +1,4 @@
-# NỘP DUYỆT CỬA HÀNG VÀ NỀN TẢNG - QUY TRÌNH AGENT ĐIỀN BIỂU MẪU (v1.4.0)
+# NỘP DUYỆT CỬA HÀNG VÀ NỀN TẢNG - QUY TRÌNH AGENT ĐIỀN BIỂU MẪU (v1.5.0)
 
 > Quyết định chủ dự án 19/11/2026: agent của từng dự án `MUST` có quy trình **đề xuất chủ dự án mở một phiên riêng**
 > trong đó agent **tự mở trình duyệt và tự điền** từng trường của các biểu mẫu nộp duyệt (Google Play Console,
@@ -27,6 +27,9 @@ Vì vậy trong mọi biểu mẫu, hồ sơ, mô tả cửa hàng, ghi chú ph�
   không - chính sách nội dung do AI tạo của Google Play) thì trả lời **đúng hành vi thật của bản nộp**, đối chiếu mã như
   mọi trường khác (mục 0, mục 3). App không có tính năng đó ⇒ "Không", và có mã làm nguồn. Khai sai về tính năng là lý do
   bị gỡ app, ngược với mục tiêu được duyệt; không chắc ⇒ dừng, hỏi 👤.
+- Ô khai **hình ảnh, video do AI tạo** ở trang cửa hàng (Google Play, trang trợ giúp 17262077): trả lời theo nguồn gốc thật của từng tệp trong
+  `assets/store/`. Ảnh chụp app thật hoặc ảnh do script của repo vẽ thì không gắn nhãn; ảnh từ công cụ tạo ảnh AI `MUST` gắn nhãn. Tệp hồ sơ ghi
+  nguồn gốc từng ảnh; không biết nguồn gốc thì thay ảnh khác, không đoán.
 
 ## 1. Khi nào agent đề xuất mở phiên nộp duyệt
 
@@ -77,7 +80,7 @@ Lệch ⇒ sửa nguồn rồi mới điền.
 **Công cụ:** trình duyệt do agent điều khiển được (tiện ích Claude in Chrome, hoặc Playwright/Chrome DevTools MCP chạy
 hồ sơ trình duyệt riêng). Trên máy Windows + WSL của TsuMIND, trình duyệt mặc định cho phiên nộp là
 **Microsoft Edge** với **hồ sơ riêng** (`--user-data-dir` trỏ thư mục `tsudev-edge-nop-duyet`, không dùng hồ sơ cá
-nhân của 👤): agent mở Edge có cổng gỡ lỗi từ xa và điều khiển bằng Playwright `connectOverCDP` (hoặc Playwright
+nhân của 👤; thư mục này là ngoại lệ có điều kiện của `SECURITY_BASELINE.md` mục 12.14: nộp xong thì đăng xuất và xoá): agent mở Edge có cổng gỡ lỗi từ xa và điều khiển bằng Playwright `connectOverCDP` (hoặc Playwright
 `channel: "msedge"`). Cách nối đã kiểm chứng (cổng, chế độ mạng WSL) ghi vào AKB `dieu-phoi` ngay phiên đầu tiên làm
 được, các phiên sau `akb search "edge cdp"`. Phiên nộp chạy **một kênh, một sản phẩm** để vừa ngữ cảnh.
 
@@ -135,6 +138,17 @@ Lý do từ chối nhận được ⇒ chép nguyên văn vào `logs/store/<kenh
 - Đăng ký package name + chứng chỉ ký cho APK ngoài Play (xác minh nhà phát triển Android - `DISTRIBUTION_TRUST.md`
   mục 1.3).
 
+**Chuẩn bị theo thứ tự phụ thuộc** (đo khi tạo app Tsu Lịch 25/12/2026, phiếu HD-0269):
+
+1. Trang quyền riêng tư `tsumind.com/privacy/<ma>` trả 200 trước phiên điền: thiếu thì tờ An toàn dữ liệu chỉ lưu nháp được.
+2. Chốt tên gói trước bước tạo app: tạo app là đăng ký luôn tên gói, không đổi được về sau.
+3. App phát thêm ngoài Play: tắt mục "tự động bảo vệ" (bật sẵn, chèn mã của Google vào app).
+4. Xem thẻ của app nằm ở danh mục nào rồi mới chọn danh mục (thẻ "Lịch" ở Năng suất).
+5. Có danh sách người thử kín trước ngày muốn phát hành ít nhất 14 ngày.
+
+Thao tác trên trang: ô chọn thì đưa con trỏ vào rồi nhấn phím cách (`check()` của Playwright có lúc không ăn); chờ trang bằng độ dài chữ đứng yên,
+không dựa vào `progressbar`; đặt giới hạn thời gian cho lệnh chụp ảnh; nhận hộp thoại `beforeunload` khi rời trang còn thay đổi chưa lưu.
+
 ### 4.1.1. Lịch Play Console + quy trình agent thao tác (MUST - chủ dự án 05/12/2026, phiếu DP-0008)
 
 **Mốc**: `MUST NOT` gửi bản, sửa hồ sơ hay đổi bất kỳ trường nào trên Google Play Console **trước 26/12/2026**, ở mọi repo có app
@@ -151,7 +165,13 @@ quyền truy cập cho người duyệt) sai với bản mới - gom một đợ
    `network-egress.json`, manifest gộp của bản release (vd. `processReleaseMainManifest`: không quyền `INTERNET` ⇒ An toàn dữ liệu
    "không thu thập, không chia sẻ"). Đọc trang trợ giúp chính thức của Google cho mỗi mục khai trong chính phiên đó, ghi ngày đọc
    vào cột "Ngày đối chiếu chính sách". Khai báo `MUST` khớp hành vi thật của đúng bản gửi, không theo trí nhớ hay hồ sơ cũ.
-3. **Mở trình duyệt** (mục 2 "Công cụ"), 👤 tự đăng nhập. Agent `MUST NOT` lưu cookie/phiên/hồ sơ đăng nhập ra tệp trong repo hay
+   **Câu hỏi chung: tải bản kê phiên bản từ `tsumind.com` có để lại dữ liệu người dùng không?** (đọc mã `main` của `tsumind` ngày 24/12/2026,
+   DP-0010). App chỉ gửi yêu cầu `GET` tới bản kê, không kèm định danh; app có gửi header
+   `X-Tsu-App` (`APP_INTEGRITY.md` I5) thì header đó chỉ gồm sản phẩm, phiên bản, kênh, nền tảng. Mã phục vụ (`pages/api/versions`, `content-service`) không đọc, không ghi và
+   không chuyển tiếp địa chỉ IP hay định danh; cấu hình Worker `tsumind` không bật ghi log hay đẩy log. Cloudflare vẫn thấy địa chỉ IP khi truyền dữ
+   liệu, như mọi dịch vụ mạng. Trước khi khai: đọc lại định nghĩa "thu thập" trên trang của Google, và xem trên trang quản trị Cloudflare rằng Workers Logs
+   của `tsumind` đang tắt (mã không cho biết thiết lập bật tay).
+3. **Mở trình duyệt** (mục 2 "Công cụ"): agent tự mở hồ sơ trình duyệt riêng, 👤 chỉ đăng nhập và nhập mã xác minh. Agent `MUST NOT` lưu cookie/phiên/hồ sơ đăng nhập ra tệp trong repo hay
    ngoài hồ sơ trình duyệt riêng, không chụp màn hình có thông tin tài khoản vào repo.
 4. **Điền**: agent tự điền/sửa/xoá/thêm từng trường theo bảng bước 2; mỗi màn lưu xong thì đọc lại giá trị trên trang và đối chiếu.
 5. **Trước bước không đảo ngược** - "Gửi để xem xét"/"Phát hành", xoá bản phát hành hay kênh thử, đổi định danh gói, đổi giá/sản
