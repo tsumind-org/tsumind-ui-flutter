@@ -6,6 +6,7 @@ import 'package:tsumind_ui/tsumind_ui.dart' show TsuKeyValueStore, demBanCham;
 
 import 'app_version.dart';
 import 'manifest.dart';
+import 'package_signer.dart';
 import 'source.dart';
 
 /// Quyết định khoá: bản kê (vừa tải hoặc đã đệm) có bản mới hơn trên kênh của app.
@@ -22,8 +23,11 @@ class TsuUpdateGate extends ChangeNotifier {
     TsuManifestSource? source,
     this._keys = tsuVersionKeys,
     this._now = DateTime.now,
+    String officialCerts = tsuApkCerts,
+    this._readSigners = readTsuPackageSigners,
   }) : current = TsuAppVersion.tryParse(version),
-       _source = source ?? HttpTsuManifestSource();
+       _source = source ?? HttpTsuManifestSource(),
+       _certs = platform == 'android' ? tsuParseCerts(officialCerts) : const {};
 
   static const cacheKey = 'tsu.version_manifest';
 
@@ -41,9 +45,13 @@ class TsuUpdateGate extends ChangeNotifier {
   final TsuManifestSource _source;
   final Map<String, String> _keys;
   final DateTime Function() _now;
+  final Set<String> _certs;
+  final TsuSignerReader _readSigners;
 
   TsuAppVersion? _required;
   int _soBanCham = 0;
+  bool _unofficial = false;
+  bool _daKiemChuKy = false;
 
   /// Bản kê tải được gần nhất: ghi kho lỗi (ổ đầy) thì lượt mất mạng sau vẫn không tụt về bản đệm cũ.
   TsuSignedManifest? _last;
@@ -52,7 +60,10 @@ class TsuUpdateGate extends ChangeNotifier {
 
   /// Bản phải cập nhật lên; khác `null` là app đang bị khoá.
   TsuAppVersion? get requiredVersion => _required;
-  bool get isLocked => _required != null;
+
+  /// Gói app không ký bằng khoá chính thức, hoặc không đọc được chữ ký (APP_INTEGRITY 2.3). Chỉ có trên Android.
+  bool get isUnofficial => _unofficial;
+  bool get isLocked => _required != null || _unofficial;
 
   /// Số bản app đang chậm, cho huy hiệu bản cũ (2.6): 0 không huy hiệu, 1 vàng, từ 2 đỏ.
   int get soBanCham => _soBanCham;
@@ -66,6 +77,7 @@ class TsuUpdateGate extends ChangeNotifier {
       _running ??= _check().whenComplete(() => _running = null);
 
   Future<void> _check() async {
+    await _kiemChuKy();
     if (!isActive) return;
     final dem = await _cached();
     TsuSignedManifest? tai;
@@ -92,6 +104,22 @@ class TsuUpdateGate extends ChangeNotifier {
     } on Object catch (e) {
       debugPrint('Cổng cập nhật: không ghi được bản đệm (${e.runtimeType})');
     }
+  }
+
+  /// Chữ ký gói không đổi khi app đang chạy nên chỉ kiểm một lần.
+  Future<void> _kiemChuKy() async {
+    if (_certs.isEmpty || _daKiemChuKy) return;
+    _daKiemChuKy = true;
+    var dung = false;
+    try {
+      final ky = await _readSigners();
+      dung = ky.isNotEmpty && ky.every((c) => _certs.contains(c.toLowerCase()));
+    } on Object catch (e) {
+      debugPrint('Cổng cập nhật: không đọc được chữ ký (${e.runtimeType})');
+    }
+    if (dung || _disposed) return;
+    _unofficial = true;
+    notifyListeners();
   }
 
   Future<TsuVersionManifest> _verify(TsuSignedManifest s) =>

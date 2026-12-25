@@ -141,6 +141,9 @@ MaterialApp(
 
 App khai `tsumind.com` ở `update_hosts` của `network-egress.json`.
 
+- Android: bản phát hành dựng với `--dart-define=TSU_APK_CERT_SHA256=<vân tay SHA-256 chứng thư ký>` (nhiều vân tay cách nhau dấu phẩy: khoá APK và khoá
+  Play App Signing). Bản dựng thử không truyền. App có kênh cửa hàng truyền `onDownloadOfficial` mở trang tải ở `tsumind.com`. App tự dừng việc chạy nền theo
+  `gate.isLocked`, không theo `requiredVersion`.
 - App có màn khoá PIN đặt `appLocked: true` khi màn đó đang hiện, để nút "Xuất dữ liệu" không vượt PIN.
 - App dùng `MaterialApp.router` truyền `backButtonDispatcher: TsuGateBackButtonDispatcher(gate)`, để nút Quay lại của Android tác động vào lớp
   khoá chứ không đóng màn đang mở của app phía dưới. App dùng `routerConfig:` thì tách thành `routerDelegate`, `routeInformationParser`,
