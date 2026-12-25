@@ -4,6 +4,14 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [2.3.0] - 25/12/2026
+
+### Thêm
+
+- `tsumind_update_gate` 1.2.0: khoá bản không chính thức trên Android (APP_INTEGRITY 2.3). Bản phát hành ghim vân tay chứng thư bằng
+  `--dart-define=TSU_APK_CERT_SHA256`; gói ký bằng khoá khác, hoặc không đọc được chữ ký, thì hiện "Phiên bản không chính thức" với đúng hai nút. Không truyền
+  thì không kiểm. Gói con thành plugin Android (Java), không thêm quyền, không gọi mạng.
+
 ## [2.2.0] - 25/12/2026
 
 ### Thêm

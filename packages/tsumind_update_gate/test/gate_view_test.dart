@@ -42,6 +42,7 @@ void main() {
     TsuUpdateGate g, {
     TsuGateAction? capNhat,
     TsuGateAction? xuat,
+    TsuGateAction? taiChinhThuc,
     DateTime Function()? now,
     bool appLocked = false,
     Widget? logo,
@@ -51,6 +52,7 @@ void main() {
       gate: g,
       onUpdate: capNhat ?? (_) {},
       onExport: xuat ?? (_) {},
+      onDownloadOfficial: taiChinhThuc,
       now: now,
       appLocked: appLocked,
       logo: logo,
@@ -174,6 +176,100 @@ void main() {
     await t.pumpWidget(app(g, taskbar: (icon, _) async => ve.add(icon)));
     expect(ve, hasLength(1));
     expect(ve.single, isNotNull);
+  });
+
+  group('phiên bản không chính thức (APP_INTEGRITY 2.3)', () {
+    final khoa = 'ab' * 32;
+    final la = 'cd' * 32;
+    TsuUpdateGate goi(
+      TsuSignerReader doc, {
+      String platform = 'android',
+      TsuSignedManifest? ke,
+    }) => cong(
+      k,
+      NguonGia(() async => ke ?? khongMoi),
+      platform: platform,
+      officialCerts: khoa.toUpperCase(),
+      readSigners: doc,
+    );
+
+    testWidgets('chữ ký khớp: không khoá', (t) async {
+      final g = goi(() async => [khoa]);
+      await t.pumpWidget(app(g));
+      await cho(t, g);
+      expect((g.isUnofficial, g.isLocked), (false, false));
+      expect(find.text('Phiên bản không chính thức'), findsNothing);
+    });
+
+    testWidgets('chữ ký khác: khoá, đúng câu chữ, đúng hai nút', (t) async {
+      final viec = <String>[];
+      final truoc = bamApp;
+      final g = goi(() async => [la], ke: coMoi);
+      await t.pumpWidget(
+        app(
+          g,
+          capNhat: (_) => viec.add('cập nhật'),
+          xuat: (_) => viec.add('xuất'),
+          taiChinhThuc: (_) => viec.add('tải'),
+        ),
+      );
+      await cho(t, g);
+      expect(find.text('Phiên bản không chính thức'), findsOneWidget);
+      expect(find.text('Cần cập nhật ứng dụng'), findsNothing);
+      expect(
+        find.text(
+          'Ứng dụng này đã bị sửa đổi hoặc không được tải từ nguồn chính thức nên không thể kết nối với hệ thống '
+          'TsuMIND. Hãy tải bản chính thức tại tsumind.com.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(TsuButton), findsNWidgets(2));
+      await t.tap(find.text('Chức năng app'), warnIfMissed: false);
+      expect(bamApp, truoc);
+      await t.tap(find.text('Tải bản chính thức'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Xuất dữ liệu'));
+      await t.pumpAndSettle();
+      expect(viec, ['tải', 'xuất']);
+    });
+
+    test('không đọc được, không có, hoặc thừa người ký: khoá', () async {
+      for (final doc in <TsuSignerReader>[
+        () async => throw PlatformException(code: 'signers'),
+        () async => const [],
+        () async => [khoa, la],
+      ]) {
+        final g = goi(doc);
+        await g.check();
+        expect(g.isUnofficial, isTrue);
+      }
+    });
+
+    test('đọc lỗi tạm thời: khoá, lượt sau đọc được thì mở', () async {
+      var loi = true;
+      var luot = 0;
+      final g = goi(() async {
+        luot++;
+        return loi ? throw PlatformException(code: 'signers') : [khoa];
+      });
+      await g.check();
+      expect(g.isLocked, isTrue);
+      loi = false;
+      await g.check();
+      expect(g.isLocked, isFalse);
+      await g.check();
+      expect(luot, 2, reason: 'đọc được rồi thì không đọc nữa');
+    });
+
+    test('không ghim vân tay, hoặc không phải Android: không kiểm', () async {
+      for (final g in [
+        cong(k, NguonGia(() async => khongMoi), platform: 'android'),
+        goi(() async => fail('đã đọc chữ ký'), platform: 'windows'),
+      ]) {
+        await g.check();
+        expect(g.isLocked, isFalse);
+      }
+    });
   });
 
   testWidgets('không có bản mới: app dùng bình thường', (t) async {

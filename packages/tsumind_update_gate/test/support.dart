@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:cryptography/dart.dart';
+import 'package:flutter_test/flutter_test.dart' show fail;
 import 'package:tsumind_ui/tsumind_ui.dart' show InMemoryKeyValueStore;
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
@@ -73,6 +74,8 @@ TsuUpdateGate cong(
   String channel = 'github',
   String platform = 'windows',
   DateTime? luc,
+  String officialCerts = '',
+  TsuSignerReader? readSigners,
 }) => TsuUpdateGate(
   product: 'app',
   channel: channel,
@@ -82,4 +85,6 @@ TsuUpdateGate cong(
   source: nguon,
   keys: k.keys,
   now: () => luc ?? gio,
+  officialCerts: officialCerts,
+  readSigners: readSigners ?? () async => fail('không được đọc chữ ký'),
 );

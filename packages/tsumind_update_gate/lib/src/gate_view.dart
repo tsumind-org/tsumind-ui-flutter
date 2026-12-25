@@ -49,6 +49,7 @@ class TsuUpdateGateView extends StatefulWidget {
     required this.gate,
     required this.onUpdate,
     required this.onExport,
+    this.onDownloadOfficial,
     this.appLocked = false,
     this.logo,
     this.drawTaskbar = drawTsuTaskbarBadge,
@@ -63,6 +64,10 @@ class TsuUpdateGateView extends StatefulWidget {
 
   /// Mở trang tải hoặc chạy luồng cập nhật của kênh. `context` nằm trên lớp khoá, dùng được cho `showDialog`.
   final TsuGateAction onUpdate;
+
+  /// Mở trang tải bản chính thức ở `tsumind.com` khi gói app không chính thức. `null` thì dùng [onUpdate]; app có kênh cửa hàng MUST
+  /// truyền, vì cửa hàng không cài đè được gói ký bằng khoá khác.
+  final TsuGateAction? onDownloadOfficial;
 
   /// Xuất dữ liệu của người dùng ra tệp họ chọn. `context` như [onUpdate].
   final TsuGateAction onExport;
@@ -165,10 +170,16 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
     listenable: widget.gate,
     builder: (context, _) {
       final moi = widget.gate.requiredVersion;
-      final khoa = moi != null && !widget.appLocked;
+      final giaMao = widget.gate.isUnofficial;
+      final khoa = widget.gate.isLocked && !widget.appLocked;
+      final phu = !khoa
+          ? null
+          : giaMao
+          ? 'khong-chinh-thuc'
+          : moi!.text;
       // Mỗi lần phủ lại là một Navigator mới, không giữ hộp thoại của lần trước.
-      if (_phu != (khoa ? moi.text : null)) {
-        _phu = khoa ? moi.text : null;
+      if (_phu != phu) {
+        _phu = phu;
         _nav = GlobalKey<NavigatorState>();
       }
       widget.gate.onBack = khoa ? _back : null;
@@ -191,11 +202,20 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
                   key: _nav,
                   onGenerateRoute: (_) => PageRouteBuilder<void>(
                     pageBuilder: (_, _, _) => _LockedPage(
-                      moi: moi.text,
-                      cu: '${widget.gate.current}',
+                      tieuDe: giaMao
+                          ? 'Phiên bản không chính thức'
+                          : 'Cần cập nhật ứng dụng',
+                      than: giaMao
+                          ? 'Ứng dụng này đã bị sửa đổi hoặc không được tải từ nguồn chính thức nên không thể kết nối với '
+                                'hệ thống TsuMIND. Hãy tải bản chính thức tại tsumind.com.'
+                          : 'Đã có phiên bản ${moi!.text}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản '
+                                '${widget.gate.current} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.',
+                      nutChinh: giaMao ? 'Tải bản chính thức' : 'Cập nhật ngay',
                       logo: widget.logo,
                       soBanCham: () => widget.gate.soBanCham,
-                      onUpdate: (c) => widget.onUpdate(c),
+                      onUpdate: (c) => giaMao
+                          ? (widget.onDownloadOfficial ?? widget.onUpdate)(c)
+                          : widget.onUpdate(c),
                       onExport: (c) => widget.onExport(c),
                     ),
                   ),
@@ -210,16 +230,18 @@ class _TsuUpdateGateViewState extends State<TsuUpdateGateView>
 
 class _LockedPage extends StatefulWidget {
   const _LockedPage({
-    required this.moi,
-    required this.cu,
+    required this.tieuDe,
+    required this.than,
+    required this.nutChinh,
     required this.logo,
     required this.soBanCham,
     required this.onUpdate,
     required this.onExport,
   });
 
-  final String moi;
-  final String cu;
+  final String tieuDe;
+  final String than;
+  final String nutChinh;
   final Widget? logo;
   final int Function() soBanCham;
   final TsuGateAction onUpdate;
@@ -261,7 +283,7 @@ class _LockedPageState extends State<_LockedPage> {
   Widget _dialog(BuildContext context) => TsuDialog(
     solidBody: _error != null,
     title: widget.logo == null
-        ? const Text('Cần cập nhật ứng dụng')
+        ? Text(widget.tieuDe)
         : Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -272,17 +294,14 @@ class _LockedPageState extends State<_LockedPage> {
                 child: widget.logo!,
               ),
               const SizedBox(height: 12),
-              const Text('Cần cập nhật ứng dụng'),
+              Text(widget.tieuDe),
             ],
           ),
     content: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Đã có phiên bản ${widget.moi}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản ${widget.cu} '
-          'không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.',
-        ),
+        Text(widget.than),
         if (_error case final loi?)
           Padding(
             padding: const EdgeInsets.only(top: 12),
@@ -312,7 +331,7 @@ class _LockedPageState extends State<_LockedPage> {
           widget.onUpdate,
           'Chưa mở được trang tải. Hãy kiểm tra kết nối mạng rồi thử lại.',
         ),
-        child: const Text('Cập nhật ngay'),
+        child: Text(widget.nutChinh),
       ),
     ],
   );
