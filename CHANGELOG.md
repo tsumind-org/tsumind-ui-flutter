@@ -4,6 +4,12 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [2.1.1] - 25/12/2026
+
+### Thêm
+
+- `tsumind_update_gate` 1.0.1: `TsuGateBackObserver` cho app dùng `MaterialApp` không có router, để nút Quay lại của Android tác động vào lớp khoá.
+
 ## [2.1.0] - 25/12/2026
 
 ### Thêm
