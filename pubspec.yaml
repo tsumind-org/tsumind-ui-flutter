@@ -14,7 +14,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  qr: ^3.0.2
+  qr: ^4.0.1
   url_launcher: ^6.3.0
 
 dev_dependencies:
