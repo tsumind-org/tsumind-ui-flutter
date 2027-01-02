@@ -45,8 +45,8 @@ class TsuPopupMenuButton<T> extends StatelessWidget {
       offset: offset,
       color: c.surface,
       surfaceTintColor: Colors.transparent,
-      shadowColor: c.shadowMd.last.color,
-      elevation: 8,
+      elevation: 0,
+      shadowColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(TsuAppMetrics.radiusControl),
         side: BorderSide(color: c.border),
@@ -57,7 +57,7 @@ class TsuPopupMenuButton<T> extends StatelessWidget {
   }
 }
 
-/// Danh sách chọn một giá trị, thay `DropdownButton`: khung như nút phụ (nền bề mặt, viền điều khiển, `shadow-sm`),
+/// Danh sách chọn một giá trị, thay `DropdownButton`: khung như nút phụ (nền bề mặt, viền điều khiển),
 /// phần thả ra nền đặc.
 class TsuDropdown<T> extends StatelessWidget {
   const TsuDropdown({
@@ -93,7 +93,6 @@ class TsuDropdown<T> extends StatelessWidget {
         color: c.surface,
         borderRadius: r,
         border: Border.all(color: c.borderControl),
-        boxShadow: enabled ? c.shadowSm : const [],
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(

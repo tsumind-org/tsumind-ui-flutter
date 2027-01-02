@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'tsu_app_ui_theme.dart';
 import 'tsu_surfaces.dart';
 
-/// Hộp thoại kính mờ của chuẩn giao diện app, thay `AlertDialog` giữ nguyên `title`/`content`/`actions`.
+/// Hộp thoại nền đặc của chuẩn giao diện app, thay `AlertDialog` giữ nguyên `title`/`content`/`actions`.
 ///
 /// Dùng với `showDialog(builder: (_) => TsuDialog(...))`. Hộp thoại có ô nhập, dòng lỗi hoặc chữ màu trạng thái ⇒
 /// đặt [solidBody] `true`: phần thân nằm trên nền đặc `bg-surface` (mục 5.1), tiêu đề và nút vẫn trên kính.
@@ -110,7 +110,6 @@ class TsuDialog extends StatelessWidget {
           child: TsuGlass(
             borderRadius: r,
             border: true,
-            shadows: c.shadowLg,
             child: ClipRRect(borderRadius: r, child: column),
           ),
         ),

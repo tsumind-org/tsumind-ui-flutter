@@ -1,11 +1,9 @@
-import 'dart:ui' show ImageFilter;
-
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'tsu_app_ui_theme.dart';
 
-/// Thẻ, bảng, danh sách: nền đặc, viền 1px, `shadow-sm`. KHÔNG kính, KHÔNG gradient (mục 5.1).
+/// Thẻ, bảng, danh sách: nền đặc, viền 1px. KHÔNG bóng, KHÔNG kính, KHÔNG gradient (mục 5.1).
 class TsuCard extends StatelessWidget {
   const TsuCard({
     super.key,
@@ -36,7 +34,6 @@ class TsuCard extends StatelessWidget {
         color: c.surface,
         borderRadius: r,
         border: Border.all(color: c.border),
-        boxShadow: c.shadowSm,
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -47,8 +44,7 @@ class TsuCard extends StatelessWidget {
   }
 }
 
-/// Bề mặt kính mờ: CHỈ cho thanh đầu, menu thả, hộp thoại (mục 5.1). Nền đặc `surface` khi hiệu ứng tắt hoặc tương
-/// phản cao (`MediaQuery.highContrast`). Không lồng [TsuGlass] trong [TsuGlass].
+/// Nền đặc của thanh đầu, menu thả, hộp thoại. Giữ tên cũ để app không phải đổi mã; kiểu phẳng (ADR-0074) không làm mờ.
 class TsuGlass extends StatelessWidget {
   const TsuGlass({
     super.key,
@@ -62,74 +58,25 @@ class TsuGlass extends StatelessWidget {
   final Widget child;
   final BorderRadius borderRadius;
 
-  /// Bật viền mảnh: kính dùng `glass-border`, nền đặc dùng `border`.
+  /// Bật viền 1px `border-control` để tách khỏi nền phía sau.
   final bool? border;
+
+  /// Chỉ còn để tương thích, KHÔNG còn tác dụng: kiểu phẳng không có bóng.
   final List<BoxShadow>? shadows;
 
-  /// `true` ⇒ luôn nền đặc (vd. thân hộp thoại có ô nhập).
+  /// Chỉ còn để tương thích, KHÔNG còn tác dụng: nền luôn đặc.
   final bool forceSolid;
 
   @override
   Widget build(BuildContext context) {
     final c = TsuAppUiTheme.of(context).colors;
-    final solid = forceSolid || TsuAppUiTheme.solidOf(context);
-    final side = (border ?? false)
-        ? Border.all(color: solid ? c.border : c.glassBorder)
-        : null;
-    final deco = BoxDecoration(
-      color: solid ? c.surface : c.glass,
-      borderRadius: borderRadius,
-      border: side,
-    );
-    final box = DecoratedBox(decoration: deco, child: child);
-    final blurred = solid
-        ? box
-        : ClipRRect(
-            borderRadius: borderRadius,
-            child: BackdropFilter(
-              filter: ImageFilter.blur(
-                sigmaX: TsuAppMetrics.glassBlur,
-                sigmaY: TsuAppMetrics.glassBlur,
-              ),
-              child: box,
-            ),
-          );
-    if (shadows == null || shadows!.isEmpty) return blurred;
-    // Bóng chỉ vẽ BÊN NGOÀI viền (như CSS), để không xuyên qua nền kính bán trong suốt.
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Positioned.fill(
-          child: IgnorePointer(
-            child: ClipPath(
-              clipper: _OutsideClipper(borderRadius),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: borderRadius,
-                  boxShadow: shadows,
-                ),
-              ),
-            ),
-          ),
-        ),
-        blurred,
-      ],
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: borderRadius,
+        border: (border ?? false) ? Border.all(color: c.borderControl) : null,
+      ),
+      child: child,
     );
   }
-}
-
-class _OutsideClipper extends CustomClipper<Path> {
-  _OutsideClipper(this.radius);
-  final BorderRadius radius;
-
-  @override
-  Path getClip(Size size) => Path.combine(
-    PathOperation.difference,
-    Path()
-      ..addRect(Rect.fromLTWH(-400, -400, size.width + 800, size.height + 800)),
-    Path()..addRRect(radius.toRRect(Offset.zero & size)),
-  );
-
-  @override
-  bool shouldReclip(_OutsideClipper old) => old.radius != radius;
 }

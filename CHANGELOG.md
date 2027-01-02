@@ -4,6 +4,14 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+### Đổi
+
+- Giao diện app chuyển sang kiểu phẳng hoàn toàn (ADR-0074 của bộ quy ước): nút một màu, bề mặt nền đặc, không gradient, không bóng, không kính mờ.
+  Nút và ô bo 6px, thẻ và hộp thoại bo 8px. Rê chuột và nhấn đổi màu nền, nút không còn xê dịch. Menu và hộp thoại tách khỏi nền bằng viền.
+- `TsuAppColors` thêm `primaryHover`, `primaryActive`, `surfaceHover`, `surfaceActive`, `dangerHover`, `dangerActive`. Hàm dựng `TsuAppColors(...)` nhận
+  `primaryHover`, `primaryActive` thay cho `primaryFrom`, `primaryTo`, `primaryShadow`; app dùng `tokens`, `fromPrimary`, `fromScheme` không phải sửa.
+- `glassEffects`, `solidOf`, `glass*`, `shadow*`, `primaryFrom`, `primaryTo` còn đó cho mã cũ biên dịch được nhưng không còn tác dụng. App bỏ công tắc "Hiệu ứng".
+
 ## [2.3.0] - 25/12/2026
 
 ### Thêm

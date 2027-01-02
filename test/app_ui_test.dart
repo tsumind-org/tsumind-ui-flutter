@@ -37,54 +37,44 @@ Widget host(
 }
 
 void main() {
-  group('TsuAppColors - chữ trên nút đủ 4.5:1 ở mọi điểm gradient', () {
+  group('TsuAppColors - chữ trên nút đủ 4.5:1 ở mọi trạng thái', () {
     test('quét 360 sắc độ x 5 độ đậm x Sáng/Tối', () {
       for (final b in Brightness.values) {
         for (var h = 0; h < 360; h += 5) {
           for (final l in [0.15, 0.3, 0.5, 0.7, 0.9]) {
             final p = HSLColor.fromAHSL(1, h.toDouble(), 0.8, l).toColor();
             final c = TsuAppColors.fromPrimary(p, b);
-            for (final end in [c.primary, c.primaryFrom, c.primaryTo]) {
+            for (final end in [c.primary, c.primaryHover, c.primaryActive]) {
               expect(
                 tsuContrast(c.onPrimary, end),
                 greaterThanOrEqualTo(4.5),
                 reason: 'h=$h l=$l $b ${end.toARGB32().toRadixString(16)}',
               );
             }
-            expect(
-              tsuContrast(c.onDanger, c.danger),
-              greaterThanOrEqualTo(4.5),
-            );
+            for (final bg in [c.danger, c.dangerHover, c.dangerActive]) {
+              expect(tsuContrast(c.onDanger, bg), greaterThanOrEqualTo(4.5));
+            }
           }
         }
       }
     });
 
-    test('bộ token mặc định khớp bộ quy ước (Sáng: tối dần xuống, Tối: sáng dần lên)', () {
+    test('bộ token mặc định: phẳng, rê chuột và nhấn đổi dần một chiều', () {
       final l = TsuAppColors.tokens(Brightness.light);
       expect(l.onPrimary, const Color(0xFFFFFFFF));
-      expect(l.primaryFrom, l.primary);
-      expect(
-        l.primaryTo.computeLuminance(),
-        lessThan(l.primary.computeLuminance()),
-      );
       final d = TsuAppColors.tokens(Brightness.dark);
       expect(d.onPrimary, const Color(0xFF0A0A0A));
-      expect(d.primaryTo, d.primary);
-      expect(
-        d.primaryFrom.computeLuminance(),
-        greaterThan(d.primary.computeLuminance()),
-      );
-      expect(l.primaryShadow.a, closeTo(0.26, 0.005));
-    });
-
-    test('chữ chính trên kính đạt 4.5:1 ở điểm xấu nhất (nền sau trắng tinh / đen tuyền)', () {
-      for (final b in Brightness.values) {
-        final c = TsuAppColors.tokens(b);
-        for (final back in [const Color(0xFFFFFFFF), const Color(0xFF000000)]) {
-          final over = Color.alphaBlend(c.glass, back);
-          expect(tsuContrast(c.textPrimary, over), greaterThanOrEqualTo(4.5));
-          expect(tsuContrast(c.textSecondary, over), greaterThanOrEqualTo(4.5));
+      double lum(Color c) => c.computeLuminance();
+      expect(lum(l.primaryHover), lessThan(lum(l.primary)));
+      expect(lum(l.primaryActive), lessThan(lum(l.primaryHover)));
+      expect(lum(d.primaryHover), greaterThan(lum(d.primary)));
+      expect(lum(d.primaryActive), greaterThan(lum(d.primaryHover)));
+      for (final c in [l, d]) {
+        expect([c.primaryFrom, c.primaryTo], [c.primary, c.primary]);
+        expect([...c.shadowSm, ...c.shadowMd, ...c.shadowLg], isEmpty);
+        expect(c.glass, c.surface);
+        for (final bg in [c.surface, c.surfaceHover, c.surfaceActive]) {
+          expect(tsuContrast(c.textPrimary, bg), greaterThanOrEqualTo(7));
         }
       }
     });
@@ -168,29 +158,16 @@ void main() {
       expect(rings(), 1);
     });
 
-    testWidgets('nhấn hạ 1px, rê chuột nâng bóng', (tester) async {
-      await tester.pumpWidget(
-        host(TsuButton(onPressed: () {}, child: const Text('Đi'))),
+    testWidgets('rê chuột, nhấn đổi màu nền; nút không xê dịch, không bóng', (
+      tester,
+    ) async {
+      // Test chạy ở nền Android (chế độ chạm); máy tính có chuột thì Flutter hiện trạng thái rê chuột.
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      addTearDown(
+        () => FocusManager.instance.highlightStrategy =
+            FocusHighlightStrategy.automatic,
       );
-      final base = tester.getTopLeft(find.byType(TsuButton)).dy;
-      final g = await tester.startGesture(tester.getCenter(find.text('Đi')));
-      await tester.pump();
-      final shifted = tester.widget<Transform>(
-        find
-            .descendant(
-              of: find.byType(TsuButton),
-              matching: find.byType(Transform),
-            )
-            .first,
-      );
-      expect(shifted.transform.getTranslation().y, 1);
-      expect(tester.getTopLeft(find.byType(TsuButton)).dy, base);
-      await g.up();
-
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      await mouse.moveTo(tester.getCenter(find.text('Đi')));
-      await tester.pump();
       BoxDecoration deco() =>
           tester
                   .widget<Container>(
@@ -203,7 +180,46 @@ void main() {
                   )
                   .decoration!
               as BoxDecoration;
-      expect(deco().boxShadow!.length, greaterThan(2));
+      for (final v in TsuButtonVariant.values) {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(
+          host(
+            TsuButton(variant: v, onPressed: () {}, child: const Text('Đi')),
+          ),
+        );
+        final c = TsuAppUiTheme.of(tester.element(find.byType(TsuButton)))
+            .colors;
+        final (rest, hover, down) = switch (v) {
+          TsuButtonVariant.primary => (
+            c.primary,
+            c.primaryHover,
+            c.primaryActive,
+          ),
+          TsuButtonVariant.secondary => (
+            c.surface,
+            c.surfaceHover,
+            c.surfaceActive,
+          ),
+          TsuButtonVariant.danger => (c.danger, c.dangerHover, c.dangerActive),
+        };
+        expect({rest, hover, down}, hasLength(3));
+        final at = tester.getTopLeft(find.text('Đi'));
+        expect(deco().color, rest);
+
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        await mouse.addPointer(location: Offset.zero);
+        await mouse.moveTo(tester.getCenter(find.text('Đi')));
+        await tester.pump();
+        expect(deco().color, hover);
+        await mouse.down(tester.getCenter(find.text('Đi')));
+        await tester.pump(const Duration(milliseconds: 150));
+        expect(deco().color, down);
+        expect(tester.getTopLeft(find.text('Đi')), at);
+        expect(deco().boxShadow, isNull);
+        expect(deco().gradient, isNull);
+        await mouse.up();
+        await mouse.removePointer();
+      }
     });
 
     testWidgets(
@@ -234,28 +250,15 @@ void main() {
     );
   });
 
-  group('Kính mờ và nền đặc', () {
-    testWidgets('mặc định: thanh đầu và hộp thoại có làm mờ', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: ThemeData(
-            extensions: [
-              TsuAppUiTheme.fromColorScheme(const ColorScheme.light()),
-            ],
-          ),
-          home: const Scaffold(
-            appBar: TsuAppBar(title: Text('Tên app')),
-            body: SizedBox(),
-          ),
-        ),
-      );
-      expect(find.byType(BackdropFilter), findsOneWidget);
-    });
-
+  group('Bề mặt phẳng', () {
     testWidgets(
-      'tương phản cao hoặc tắt Hiệu ứng ⇒ nền đặc, không BackdropFilter',
+      'thanh đầu, hộp thoại nền đặc, không làm mờ, kể cả khi app cũ bật Hiệu ứng',
       (tester) async {
-        for (final (glass, hc) in [(true, true), (false, false)]) {
+        for (final (glass, hc) in [
+          (true, false),
+          (true, true),
+          (false, false),
+        ]) {
           await tester.pumpWidget(const SizedBox());
           await tester.pumpWidget(
             MediaQuery(
