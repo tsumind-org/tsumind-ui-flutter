@@ -4,20 +4,19 @@ import 'package:flutter/material.dart';
 import '../theme/tsu_nav_theme.dart' show tsuContrast;
 
 /// Màu và giá trị hiệu ứng của chuẩn giao diện app TsuMIND - tsumind-standards `DESIGN_SYSTEM.md` mục 5.1,
-/// ADR-0033, khối `app` của `design-tokens.json` (phiếu HD-0138).
+/// ADR-0074 (phẳng hoàn toàn: không gradient, không bóng, không kính mờ), khối `app` của `design-tokens.json`.
 ///
-/// Giá trị bo góc, bóng, kính, viền sáng nút nằm CỐ ĐỊNH ở đây: repo app KHÔNG tự đặt lại (mục 5.1).
+/// Giá trị bo góc nằm CỐ ĐỊNH ở đây: repo app KHÔNG tự đặt lại (mục 5.1).
 /// Chỉ màu chính khác nhau giữa các app; [TsuAppColors.fromScheme] nhận màu bất kỳ (màu hệ thống, màu tự chọn, OLED, Yaru)
-/// và tự chọn màu chữ trên nút sao cho đủ 4.5:1 ở MỌI điểm của gradient.
+/// và tự chọn màu chữ trên nút sao cho đủ 4.5:1 ở cả ba trạng thái thường, rê chuột, nhấn.
 @immutable
 class TsuAppColors {
   const TsuAppColors({
     required this.brightness,
     required this.primary,
-    required this.primaryFrom,
-    required this.primaryTo,
+    required this.primaryHover,
+    required this.primaryActive,
     required this.onPrimary,
-    required this.primaryShadow,
     required this.surface,
     required this.border,
     required this.borderControl,
@@ -77,17 +76,14 @@ class TsuAppColors {
   }) {
     final opaque = primary.withValues(alpha: 1);
     final on = _bestOn(opaque);
-    // Chữ sáng ⇒ gradient tối dần xuống dưới; chữ tối ⇒ sáng dần lên trên: độ tương phản chỉ tăng so với [primary].
-    final lightText = on == _white;
-    final from = lightText ? opaque : _shift(opaque, 0.12);
-    final to = lightText ? _shift(opaque, -0.13) : opaque;
+    // Chữ sáng ⇒ nền tối dần khi rê chuột, nhấn; chữ tối ⇒ nền sáng dần: độ tương phản chỉ tăng so với [primary].
+    final step = on == _white ? -1 : 1;
     return TsuAppColors(
       brightness: brightness,
       primary: opaque,
-      primaryFrom: from,
-      primaryTo: to,
+      primaryHover: _shift(opaque, 0.06 * step),
+      primaryActive: _shift(opaque, 0.12 * step),
       onPrimary: on,
-      primaryShadow: opaque.withValues(alpha: 0.26),
       surface: surface,
       border: border,
       borderControl: borderControl,
@@ -102,13 +98,25 @@ class TsuAppColors {
   final Brightness brightness;
   final Color primary;
 
-  /// Hai đầu gradient dọc của nút chính (`primary-from` → `primary-to`).
-  final Color primaryFrom;
-  final Color primaryTo;
+  /// Nền nút chính khi rê chuột và khi nhấn (`primary-hover`, `primary-active`).
+  final Color primaryHover;
+  final Color primaryActive;
 
-  /// Chữ trên nút chính; đạt ≥ 4.5:1 trên cả [primaryFrom] và [primaryTo].
+  /// Chữ trên nút chính; đạt ≥ 4.5:1 trên [primary], [primaryHover] và [primaryActive].
   final Color onPrimary;
-  final Color primaryShadow;
+
+  /// Chỉ còn để tương thích: nút không còn gradient, hai đầu đều bằng [primary].
+  Color get primaryFrom => primary;
+  Color get primaryTo => primary;
+
+  /// Chỉ còn để tương thích: nút không còn bóng, luôn trong suốt.
+  Color get primaryShadow => const Color(0x00000000);
+
+  /// Nền nút phụ khi rê chuột và khi nhấn: [surface] pha một chút màu chữ.
+  Color get surfaceHover =>
+      Color.alphaBlend(textPrimary.withValues(alpha: 0.05), surface);
+  Color get surfaceActive =>
+      Color.alphaBlend(textPrimary.withValues(alpha: 0.09), surface);
   final Color surface;
   final Color border;
   final Color borderControl;
@@ -118,93 +126,29 @@ class TsuAppColors {
   final Color onDanger;
   final Color focusRing;
 
+  /// Nền nút nguy hiểm khi rê chuột và khi nhấn; chữ [onDanger] vẫn đạt ≥ 4.5:1.
+  Color get dangerHover => _shift(danger, onDanger == _white ? -0.06 : 0.06);
+  Color get dangerActive => _shift(danger, onDanger == _white ? -0.12 : 0.12);
+
   bool get isLight => brightness == Brightness.light;
 
-  /// Nền kính (`app.<chế độ>.glass`): bề mặt trộn 82 % độ đục.
-  Color get glass => surface.withValues(alpha: 0.82);
+  /// Chỉ còn để tương thích: kiểu phẳng không có kính, luôn bằng [surface].
+  Color get glass => surface;
 
-  /// Viền kính (`app.<chế độ>.glass-border`).
-  Color get glassBorder =>
-      isLight ? const Color(0xCCFFFFFF) : const Color(0x1AFFFFFF);
+  /// Chỉ còn để tương thích: luôn bằng [border].
+  Color get glassBorder => border;
 
-  /// Viền sáng trong 1px của nút chính (`app.*.button-edge`).
-  Color get buttonEdge => const Color(0x61FFFFFF);
+  /// Chỉ còn để tương thích: nút không còn viền sáng, luôn trong suốt.
+  Color get buttonEdge => const Color(0x00000000);
 
-  /// `shadow-sm` cho thẻ, nút phụ.
-  List<BoxShadow> get shadowSm => isLight
-      ? const [
-          BoxShadow(
-            color: Color(0x0F0F172A),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-          BoxShadow(
-            color: Color(0x0D0F172A),
-            blurRadius: 6,
-            offset: Offset(0, 2),
-          ),
-        ]
-      : const [
-          BoxShadow(
-            color: Color(0x80000000),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ];
+  /// Chỉ còn để tương thích: kiểu phẳng không có bóng, luôn rỗng.
+  List<BoxShadow> get shadowSm => const [];
 
-  /// `shadow-md` cho menu, nút khi rê chuột.
-  List<BoxShadow> get shadowMd => isLight
-      ? const [
-          BoxShadow(
-            color: Color(0x0F0F172A),
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-          BoxShadow(
-            color: Color(0x1A0F172A),
-            blurRadius: 24,
-            offset: Offset(0, 10),
-          ),
-        ]
-      : const [
-          BoxShadow(
-            color: Color(0x66000000),
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-          BoxShadow(
-            color: Color(0x73000000),
-            blurRadius: 24,
-            offset: Offset(0, 10),
-          ),
-        ];
+  /// Chỉ còn để tương thích: kiểu phẳng không có bóng, luôn rỗng.
+  List<BoxShadow> get shadowMd => const [];
 
-  /// `shadow-lg` cho hộp thoại.
-  List<BoxShadow> get shadowLg => isLight
-      ? const [
-          BoxShadow(
-            color: Color(0x140F172A),
-            blurRadius: 8,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Color(0x330F172A),
-            blurRadius: 48,
-            offset: Offset(0, 24),
-          ),
-        ]
-      : const [
-          BoxShadow(
-            color: Color(0x80000000),
-            blurRadius: 8,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Color(0x99000000),
-            blurRadius: 48,
-            offset: Offset(0, 24),
-          ),
-        ];
+  /// Chỉ còn để tương thích: kiểu phẳng không có bóng, luôn rỗng.
+  List<BoxShadow> get shadowLg => const [];
 
   static const _white = Color(0xFFFFFFFF);
   static const _nearBlack = Color(0xFF0A0A0A);
@@ -228,19 +172,19 @@ class TsuAppColors {
 /// Giá trị cố định của khối `app` (không phụ thuộc màu).
 abstract final class TsuAppMetrics {
   /// `app.radius.control`: nút, ô nhập, menu.
-  static const double radiusControl = 10;
+  static const double radiusControl = 6;
 
   /// `app.radius.lg`: thẻ, hộp thoại.
-  static const double radiusCard = 14;
+  static const double radiusCard = 8;
 
-  /// `app.glass-blur`.
-  static const double glassBlur = 16;
+  /// Chỉ còn để tương thích: kiểu phẳng không làm mờ.
+  static const double glassBlur = 0;
 
   /// Chiều cao tối thiểu của nút (vùng chạm ≥ 44).
   static const double buttonHeight = 44;
 }
 
-/// Gắn vào `ThemeData.extensions` để mọi widget `Tsu*` của chuẩn giao diện dùng chung một bộ màu và công tắc hiệu ứng.
+/// Gắn vào `ThemeData.extensions` để mọi widget `Tsu*` của chuẩn giao diện dùng chung một bộ màu.
 /// Không gắn thì widget tự suy ra từ `ColorScheme` hiện tại.
 @immutable
 class TsuAppUiTheme extends ThemeExtension<TsuAppUiTheme> {
@@ -258,8 +202,7 @@ class TsuAppUiTheme extends ThemeExtension<TsuAppUiTheme> {
 
   final TsuAppColors colors;
 
-  /// `false` ⇒ thanh đầu, menu, hộp thoại dùng nền đặc, không làm mờ (công tắc "Hiệu ứng" của app).
-  /// Tương phản cao của hệ điều hành luôn ép nền đặc, bất kể giá trị này.
+  /// Chỉ còn để tương thích, KHÔNG còn tác dụng: mọi bề mặt luôn là nền đặc. App nên bỏ công tắc "Hiệu ứng".
   final bool glassEffects;
 
   /// Lấy từ `Theme`, thiếu thì suy từ `ColorScheme`.
@@ -269,10 +212,8 @@ class TsuAppUiTheme extends ThemeExtension<TsuAppUiTheme> {
         TsuAppUiTheme.fromColorScheme(theme.colorScheme);
   }
 
-  /// Có phải dựng nền đặc, không làm mờ không.
-  static bool solidOf(BuildContext context) =>
-      !of(context).glassEffects ||
-      MediaQuery.maybeHighContrastOf(context) == true;
+  /// Chỉ còn để tương thích: kiểu phẳng luôn dựng nền đặc.
+  static bool solidOf(BuildContext context) => true;
 
   @override
   TsuAppUiTheme copyWith({TsuAppColors? colors, bool? glassEffects}) =>

@@ -41,7 +41,6 @@ class TsuAppBar extends StatelessWidget implements PreferredSizeWidget {
         (ModalRoute.of(context)?.canPop ?? false)) {
       lead = const BackButton();
     }
-    final solid = TsuAppUiTheme.solidOf(context);
     return SizedBox(
       height: kToolbarHeight + top,
       child: Stack(
@@ -52,7 +51,7 @@ class TsuAppBar extends StatelessWidget implements PreferredSizeWidget {
             right: 0,
             bottom: 0,
             height: 1,
-            child: ColoredBox(color: solid ? c.border : c.glassBorder),
+            child: ColoredBox(color: c.border),
           ),
           Padding(
             padding: EdgeInsets.only(top: top, left: 8, right: 8),

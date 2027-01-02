@@ -6,20 +6,20 @@ import 'tsu_app_ui_theme.dart';
 
 /// Kiểu nút của chuẩn giao diện app (`DESIGN_SYSTEM.md` mục 5.1).
 enum TsuButtonVariant {
-  /// Nút chính: gradient dọc, viền sáng trong, bóng mềm. Mỗi màn MỘT nút chính.
+  /// Nút chính: nền một màu `primary`. Mỗi màn MỘT nút chính.
   primary,
 
-  /// Nút phụ: nền bề mặt, viền điều khiển, `shadow-sm`.
+  /// Nút phụ: nền bề mặt, viền điều khiển.
   secondary,
 
-  /// Nút nguy hiểm: màu `danger` đặc, không gradient.
+  /// Nút nguy hiểm: nền một màu `danger`.
   danger,
 }
 
 /// Nút của chuẩn giao diện app, thay `FilledButton`, `FilledButton.icon`, `OutlinedButton`.
 ///
-/// Trạng thái: rê chuột nâng bóng, nhấn hạ 1px và bỏ bóng, focus bàn phím có vòng `focus-ring`, vô hiệu
-/// (`onPressed == null`) mờ 0.5 và không bóng. Màu lấy từ [TsuAppUiTheme]; truyền [color] để đổi màu chính cho riêng nút
+/// Trạng thái: rê chuột và nhấn đổi màu nền, nút không xê dịch; focus bàn phím có vòng `focus-ring`; vô hiệu
+/// (`onPressed == null`) mờ 0.5. Màu lấy từ [TsuAppUiTheme]; truyền [color] để đổi màu chính cho riêng nút
 /// (chữ trên nút tự chọn lại cho đủ 4.5:1).
 class TsuButton extends StatefulWidget {
   const TsuButton({
@@ -76,50 +76,24 @@ class _TsuButtonState extends State<TsuButton> {
     final c = widget.color == null
         ? base
         : TsuAppColors.fromPrimary(widget.color!, base.brightness);
-    final r = BorderRadius.circular(TsuAppMetrics.radiusControl);
 
-    final (Color fg, BoxDecoration deco) = switch (widget.variant) {
+    final hover = _enabled && _hover;
+    final down = _enabled && _pressed;
+    final (Color fg, Color bg, Color edge) = switch (widget.variant) {
       TsuButtonVariant.primary => (
         c.onPrimary,
-        BoxDecoration(
-          borderRadius: r,
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [c.primaryFrom, c.primaryTo],
-          ),
-          boxShadow: !_enabled || _pressed
-              ? const []
-              : [
-                  ...(_hover ? c.shadowMd : c.shadowSm),
-                  BoxShadow(
-                    color: c.primaryShadow,
-                    blurRadius: _hover ? 20 : 14,
-                    offset: Offset(0, _hover ? 8 : 6),
-                  ),
-                ],
-        ),
+        down ? c.primaryActive : (hover ? c.primaryHover : c.primary),
+        Colors.transparent,
       ),
       TsuButtonVariant.secondary => (
         c.textPrimary,
-        BoxDecoration(
-          borderRadius: r,
-          color: c.surface,
-          border: Border.all(color: c.borderControl),
-          boxShadow: !_enabled || _pressed
-              ? const []
-              : (_hover ? c.shadowMd : c.shadowSm),
-        ),
+        down ? c.surfaceActive : (hover ? c.surfaceHover : c.surface),
+        c.borderControl,
       ),
       TsuButtonVariant.danger => (
         c.onDanger,
-        BoxDecoration(
-          borderRadius: r,
-          color: c.danger,
-          boxShadow: !_enabled || _pressed
-              ? const []
-              : (_hover ? c.shadowMd : c.shadowSm),
-        ),
+        down ? c.dangerActive : (hover ? c.dangerHover : c.danger),
+        Colors.transparent,
       ),
     };
 
@@ -148,19 +122,12 @@ class _TsuButtonState extends State<TsuButton> {
         minWidth: 64,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-      decoration: deco,
-      foregroundDecoration: widget.variant == TsuButtonVariant.primary
-          ? BoxDecoration(
-              borderRadius: r,
-              border: Border.all(color: c.buttonEdge),
-            )
-          : null,
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(TsuAppMetrics.radiusControl),
+        border: Border.all(color: edge),
+      ),
       child: label,
-    );
-
-    body = Transform.translate(
-      offset: Offset(0, _pressed && _enabled ? 1 : 0),
-      child: body,
     );
 
     if (_focus && _enabled) {

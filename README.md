@@ -55,25 +55,25 @@ Trên Android và iOS, app tự khai phần cấu hình mà [`url_launcher`](htt
 
 ## Chuẩn giao diện app (`DESIGN_SYSTEM.md` mục 5.1)
 
-Repo app KHÔNG tự đặt gradient, bóng, độ mờ: dùng widget của gói. Gắn một lần vào theme:
+Kiểu phẳng hoàn toàn (ADR-0074): nền một màu, nút một màu, không gradient, không bóng, không kính mờ. Dùng widget của gói, không tự vẽ. Gắn một lần vào theme:
 
 ```dart
 final scheme = ColorScheme.fromSeed(seedColor: myColor, brightness: brightness);
 ThemeData(
   colorScheme: scheme,
-  extensions: [TsuAppUiTheme.fromColorScheme(scheme, glassEffects: effectsOn)],
+  extensions: [TsuAppUiTheme.fromColorScheme(scheme)],
 );
 ```
 
 | Thay | Bằng |
 | --- | --- |
 | `FilledButton`, `FilledButton.icon`, `OutlinedButton` | `TsuButton`, `TsuButton.icon` (`variant`: `primary`, `secondary`, `danger`) |
-| `AppBar` | `TsuAppBar` (kính; truyền logo + tên ở `title`) |
+| `AppBar` | `TsuAppBar` (truyền logo + tên ở `title`) |
 | `AlertDialog` | `TsuDialog` (`title`/`content`/`actions` giữ nguyên; `solidBody: true` khi có ô nhập hoặc chữ màu trạng thái) |
 | `PopupMenuButton`, `DropdownButton` | `TsuPopupMenuButton`, `TsuDropdown` |
 | `Card` | `TsuCard` |
 
-`MediaQuery.highContrast` hoặc `glassEffects: false` ⇒ nền đặc, không làm mờ. Màu chính bất kỳ vẫn đủ tương phản chữ trên nút.
+`glassEffects` và các trường bóng, kính, gradient chỉ còn để mã cũ biên dịch được, không còn tác dụng. Màu chính bất kỳ vẫn đủ tương phản chữ trên nút.
 
 ## Huy hiệu "bản cũ" (`APP_INTEGRITY.md` mục 2.6)
 
