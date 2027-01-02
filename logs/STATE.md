@@ -20,6 +20,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 02/01/2027 - **v3.0.0**: giao diện app phẳng hoàn toàn theo ADR-0074 (PR #86). Số lớn vì hàm dựng `TsuAppColors(...)` đổi tham số; app dùng `tokens`, `fromPrimary`,
+  `fromScheme` không phải sửa mã. Golden 2 sản phẩm x Sáng/Tối đã xem. Bước tiếp: app Flutter nâng ghim lên v3.0.0 ở lần phát hành kế, chụp lại golden của app.
+
 - 24/12/2026 - **v2.0.0**: gỡ `TsuSupportButton`, `TsuSupportDialog`, `TsuSupport` theo ADR-0047 (PR #72). Bước tiếp: gộp xong thì gắn thẻ; app nâng ghim lên v2.0.0 ở lần phát hành kế.
 - 17/12/2026 - **HD9R xong (v1.2.0)**: `TsuUpdateBadge` + `demBanCham` + ảnh huy hiệu trong gói. Bước tiếp: app Flutter nâng ghim v1.2.0
   (việc của phiên từng repo). Phiếu còn mở: INT1, MUI1, HH1, SEC2, SEC3, GH1, LG4. 👤 còn nợ: ngoại lệ tsuguard (THREAT_MODEL), ruleset

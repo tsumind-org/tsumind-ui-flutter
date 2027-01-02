@@ -4,6 +4,8 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và SemVer.
 
 ## [Chưa phát hành]
 
+## [3.0.0] - 02/01/2027
+
 ### Đổi
 
 - Giao diện app chuyển sang kiểu phẳng hoàn toàn (ADR-0074 của bộ quy ước): nút một màu, bề mặt nền đặc, không gradient, không bóng, không kính mờ.
